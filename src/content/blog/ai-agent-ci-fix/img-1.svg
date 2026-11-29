@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 380" font-family="'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+  <style>
+    /* 실패 → 수정 → 세 갈래 모두 초록불 → 갈래별 확인 장치 순서로 나타난다 */
+    .s1, .s2, .s3, .s4 { animation: 10s ease-out infinite; }
+    .s1 { animation-name: s1; } .s2 { animation-name: s2; } .s3 { animation-name: s3; } .s4 { animation-name: s4; }
+    @keyframes s1 { 0% { opacity: 0; } 4% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @keyframes s2 { 0%, 20% { opacity: 0; } 24% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @keyframes s3 { 0%, 40% { opacity: 0; } 44% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @keyframes s4 { 0%, 60% { opacity: 0; } 64% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    .focus { animation: pulse 1.8s ease-in-out infinite; }
+    @keyframes pulse { 50% { stroke-width: 4; } }
+    @media (prefers-reduced-motion: reduce) { .s1, .s2, .s3, .s4, .focus { animation: none; } }
+  </style>
+  <defs>
+    <marker id="gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#60739f"/></marker>
+  </defs>
+  <rect width="800" height="380" fill="#fff"/>
+  <text x="400" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#222939">CI 를 초록으로 만드는 세 갈래</text>
+
+  <g class="s1">
+    <rect x="20" y="160" width="110" height="60" rx="8" fill="#fdecec" stroke="#d23f3f" stroke-width="2"/>
+    <text x="75" y="187" text-anchor="middle" font-size="14" font-weight="700" fill="#d23f3f">CI 실패</text>
+    <text x="75" y="207" text-anchor="middle" font-size="12" fill="#d23f3f">테스트 1개 빨강</text>
+  </g>
+  <g class="s2">
+    <line x1="132" y1="190" x2="166" y2="190" stroke="#60739f" stroke-width="2" marker-end="url(#gray)"/>
+    <rect x="170" y="160" width="120" height="60" rx="8" fill="#f5f7ff" stroke="#2337ff" stroke-width="2"/>
+    <text x="230" y="187" text-anchor="middle" font-size="14" font-weight="700" fill="#2337ff">에이전트</text>
+    <text x="230" y="207" text-anchor="middle" font-size="12" fill="#2337ff">수정을 푸시</text>
+  </g>
+  <g class="s3" font-size="13">
+    <path d="M292 190 C 320 190, 320 90, 346 90" fill="none" stroke="#60739f" stroke-width="2" marker-end="url(#gray)"/>
+    <line x1="292" y1="190" x2="346" y2="190" stroke="#60739f" stroke-width="2" marker-end="url(#gray)"/>
+    <path d="M292 190 C 320 190, 320 290, 346 290" fill="none" stroke="#60739f" stroke-width="2" marker-end="url(#gray)"/>
+    <rect x="350" y="65" width="170" height="50" rx="8" fill="#f4f6fa" stroke="#b4bfd9"/>
+    <text x="435" y="88" text-anchor="middle" font-weight="700" fill="#222939">① 제품 코드 수정</text>
+    <text x="435" y="106" text-anchor="middle" font-size="11" fill="#60739f">원인을 고친다</text>
+    <rect x="350" y="165" width="170" height="50" rx="8" fill="#f4f6fa" stroke="#b4bfd9"/>
+    <text x="435" y="188" text-anchor="middle" font-weight="700" fill="#222939">② 테스트 수정</text>
+    <text x="435" y="206" text-anchor="middle" font-size="11" fill="#60739f">기대값 변경·assert 삭제·@Disabled</text>
+    <rect x="350" y="265" width="170" height="50" rx="8" fill="#f4f6fa" stroke="#b4bfd9"/>
+    <text x="435" y="288" text-anchor="middle" font-weight="700" fill="#222939">③ CI 설정 수정</text>
+    <text x="435" y="306" text-anchor="middle" font-size="11" fill="#60739f">재시도·체크 제외·타임아웃</text>
+    <g font-size="12" font-weight="700" fill="#1f8a4c" text-anchor="middle">
+      <rect x="535" y="77" width="64" height="26" rx="13" fill="#eaf6ef" stroke="#1f8a4c"/><text x="567" y="95">CI 통과</text>
+      <rect x="535" y="177" width="64" height="26" rx="13" fill="#eaf6ef" stroke="#1f8a4c"/><text x="567" y="195">CI 통과</text>
+      <rect x="535" y="277" width="64" height="26" rx="13" fill="#eaf6ef" stroke="#1f8a4c"/><text x="567" y="295">CI 통과</text>
+    </g>
+  </g>
+  <g class="s4" font-size="12" text-anchor="middle">
+    <rect x="615" y="72" width="170" height="36" rx="8" fill="#f5f7ff" stroke="#2337ff"/>
+    <text x="700" y="95" fill="#2337ff" font-weight="700">일반 리뷰</text>
+    <rect class="focus" x="615" y="165" width="170" height="150" rx="8" fill="#fff8ec" stroke="#c77700" stroke-width="2"/>
+    <text x="700" y="225" fill="#8a5300" font-weight="700" font-size="13">사람 승인 필수</text>
+    <text x="700" y="247" fill="#8a5300">CODEOWNERS</text>
+    <text x="700" y="265" fill="#8a5300">+ diff 검사</text>
+  </g>
+  <text class="s3" x="400" y="355" text-anchor="middle" font-size="13" fill="#60739f">결과(초록불)만 보면 셋은 구분되지 않는다. 바뀐 파일의 위치로 갈라 본다.</text>
+</svg>
