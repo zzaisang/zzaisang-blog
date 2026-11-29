@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 380" font-family="'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+  <style>
+    /* ①~④가 차례로 나타난다. 대기 화살표의 점선 흐름 = 기다리는 방향 */
+    .s1, .s2, .s3, .s4, .s5, .s6 { animation: 10s ease-out infinite; }
+    .s1 { animation-name: s1; } .s2 { animation-name: s2; } .s3 { animation-name: s3; }
+    .s4 { animation-name: s4; } .s5 { animation-name: s5; } .s6 { animation-name: s6; }
+    @keyframes s1 { 0% { opacity: 0; } 4% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @keyframes s2 { 0%, 12% { opacity: 0; } 16% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @keyframes s3 { 0%, 24% { opacity: 0; } 28% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @keyframes s4 { 0%, 32% { opacity: 0; } 36% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @keyframes s5 { 0%, 40% { opacity: 0; } 44% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @keyframes s6 { 0%, 60% { opacity: 0; } 64% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    .flow { stroke-dasharray: 5 4; animation: flow 0.8s linear infinite; }
+    @keyframes flow { to { stroke-dashoffset: -9; } }
+    @media (prefers-reduced-motion: reduce) { .s1, .s2, .s3, .s4, .s5, .s6, .flow { animation: none; } }
+  </style>
+  <defs>
+    <marker id="red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d23f3f"/></marker>
+    <marker id="gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#60739f"/></marker>
+  </defs>
+  <rect width="800" height="380" fill="#fff"/>
+  <text x="400" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#222939">orders 테이블의 락 대기열</text>
+
+  <!-- 테이블 -->
+  <rect x="20" y="80" width="110" height="90" rx="8" fill="#f4f6fa" stroke="#b4bfd9"/>
+  <text x="75" y="120" text-anchor="middle" font-size="14" font-weight="700" fill="#222939">orders</text>
+  <text x="75" y="142" text-anchor="middle" font-size="12" fill="#60739f">테이블 락</text>
+  <text x="300" y="66" text-anchor="middle" font-size="12" fill="#60739f">락을 잡은 세션</text>
+  <text x="560" y="66" text-anchor="middle" font-size="12" fill="#60739f">기다리는 세션 (먼저 온 순서)</text>
+  <line x1="290" y1="74" x2="290" y2="180" stroke="#e5e9f0" stroke-width="2"/>
+
+  <!-- ① A -->
+  <g class="s1">
+    <rect x="145" y="80" width="135" height="90" rx="8" fill="#fff8ec" stroke="#c77700" stroke-width="2"/>
+    <text x="212" y="108" text-anchor="middle" font-size="14" font-weight="700" fill="#8a5300">A · 긴 트랜잭션</text>
+    <text x="212" y="130" text-anchor="middle" font-size="12" fill="#8a5300">ACCESS SHARE</text>
+    <text x="212" y="150" text-anchor="middle" font-size="12" fill="#8a5300">보유 중</text>
+  </g>
+  <!-- ② B -->
+  <g class="s2">
+    <rect x="300" y="80" width="150" height="90" rx="8" fill="#fdecec" stroke="#d23f3f" stroke-width="2"/>
+    <text x="375" y="108" text-anchor="middle" font-size="14" font-weight="700" fill="#d23f3f">B · ALTER TABLE</text>
+    <text x="375" y="130" text-anchor="middle" font-size="12" fill="#d23f3f">ACCESS EXCLUSIVE</text>
+    <text x="375" y="150" text-anchor="middle" font-size="12" fill="#d23f3f">요청 · A 를 기다림</text>
+    <line class="flow" x1="298" y1="186" x2="214" y2="186" stroke="#d23f3f" stroke-width="2" marker-end="url(#red)"/>
+  </g>
+  <!-- ③ C, D, E -->
+  <g class="s3">
+    <rect x="470" y="95" width="90" height="60" rx="8" fill="#f5f7ff" stroke="#2337ff"/>
+    <text x="515" y="120" text-anchor="middle" font-size="13" font-weight="700" fill="#2337ff">C</text>
+    <text x="515" y="140" text-anchor="middle" font-size="12" fill="#222939">SELECT</text>
+    <line class="flow" x1="514" y1="160" x2="514" y2="186" stroke="#60739f" stroke-width="2"/>
+    <line class="flow" x1="514" y1="186" x2="380" y2="186" stroke="#60739f" stroke-width="2" marker-end="url(#gray)"/>
+  </g>
+  <g class="s4">
+    <rect x="575" y="95" width="90" height="60" rx="8" fill="#f5f7ff" stroke="#2337ff"/>
+    <text x="620" y="120" text-anchor="middle" font-size="13" font-weight="700" fill="#2337ff">D</text>
+    <text x="620" y="140" text-anchor="middle" font-size="12" fill="#222939">SELECT</text>
+  </g>
+  <g class="s5">
+    <rect x="680" y="95" width="90" height="60" rx="8" fill="#f5f7ff" stroke="#2337ff"/>
+    <text x="725" y="120" text-anchor="middle" font-size="13" font-weight="700" fill="#2337ff">E …</text>
+    <text x="725" y="140" text-anchor="middle" font-size="12" fill="#222939">SELECT</text>
+  </g>
+  <!-- ④ lock_timeout -->
+  <g class="s6">
+    <line x1="310" y1="88" x2="440" y2="162" stroke="#d23f3f" stroke-width="4"/>
+    <line x1="440" y1="88" x2="310" y2="162" stroke="#d23f3f" stroke-width="4"/>
+    <rect x="315" y="196" width="120" height="24" rx="12" fill="#fdecec" stroke="#d23f3f"/>
+    <text x="375" y="213" text-anchor="middle" font-size="12" font-weight="700" fill="#d23f3f">3초 뒤 실패·롤백</text>
+    <rect x="470" y="196" width="300" height="24" rx="12" fill="#eaf6ef" stroke="#1f8a4c"/>
+    <text x="620" y="213" text-anchor="middle" font-size="12" font-weight="700" fill="#1f8a4c">B 가 빠지자 C, D, E 는 A 와 함께 바로 실행</text>
+  </g>
+
+  <!-- 단계 설명 -->
+  <g font-size="13" fill="#222939">
+    <text class="s1" x="40" y="262"><tspan font-weight="700" fill="#8a5300">①</tspan> A 가 orders 를 읽는 트랜잭션을 열어 둔다 (ACCESS SHARE)</text>
+    <text class="s2" x="40" y="290"><tspan font-weight="700" fill="#d23f3f">②</tspan> B 의 ALTER 가 ACCESS EXCLUSIVE 를 요청한다. A 와 충돌해 기다린다</text>
+    <text class="s3" x="40" y="318"><tspan font-weight="700" fill="#2337ff">③</tspan> 평범한 SELECT 는 A 와는 충돌하지 않지만, 먼저 줄 선 B 와 충돌해 그 뒤에 쌓인다</text>
+    <text class="s6" x="40" y="346"><tspan font-weight="700" fill="#1f8a4c">④</tspan> lock_timeout = 3s 이면 B 가 먼저 포기하고, 쌓였던 SELECT 가 풀린다</text>
+  </g>
+</svg>
