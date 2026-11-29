@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" font-family="'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+  <rect width="800" height="420" fill="#fff"/>
+  <style>
+    /* 60초 창이 오른쪽으로 미끄러지며 이전 윈도우와 겹치는 부분이 줄어든다 */
+    .slide { animation: slide 8s linear infinite; }
+    @keyframes slide { 0% { transform: translateX(-75px); } 100% { transform: translateX(225px); } }
+    @media (prefers-reduced-motion: reduce) { .slide { animation: none; } }
+  </style>
+
+  <!-- 위: 고정 윈도우 -->
+  <text x="40" y="34" font-size="16" font-weight="700" fill="#222939">고정 윈도우: 경계에서 한도의 2배가 통과한다</text>
+  <rect x="100" y="60" width="300" height="100" fill="#f4f6fa" stroke="#e5e9f0"/>
+  <rect x="400" y="60" width="300" height="100" fill="#f4f6fa" stroke="#e5e9f0"/>
+  <text x="250" y="82" text-anchor="middle" font-size="13" fill="#60739f">0:00 ~ 1:00 (한도 100)</text>
+  <text x="550" y="82" text-anchor="middle" font-size="13" fill="#60739f">1:00 ~ 2:00 (한도 100)</text>
+  <rect x="385" y="100" width="12" height="60" fill="#1f8a4c"/>
+  <rect x="403" y="100" width="12" height="60" fill="#1f8a4c"/>
+  <text x="378" y="128" text-anchor="end" font-size="13" fill="#1f8a4c" font-weight="700">0:59 100건 통과</text>
+  <text x="422" y="128" font-size="13" fill="#1f8a4c" font-weight="700">1:01 100건 통과</text>
+  <path d="M385,172 L385,180 L415,180 L415,172" fill="none" stroke="#d23f3f" stroke-width="2"/>
+  <text x="400" y="200" text-anchor="middle" font-size="14" fill="#d23f3f" font-weight="700">2초 사이에 200건</text>
+  <g font-size="12" fill="#60739f" text-anchor="middle">
+    <text x="100" y="176">0:00</text><text x="700" y="176">2:00</text>
+  </g>
+
+  <line x1="40" y1="222" x2="760" y2="222" stroke="#e5e9f0"/>
+
+  <!-- 아래: 슬라이딩 카운터 -->
+  <text x="40" y="254" font-size="16" font-weight="700" fill="#222939">슬라이딩 카운터: 60초 창과 겹친 만큼만 이전 윈도우를 센다</text>
+  <rect x="100" y="280" width="300" height="70" fill="#f4f6fa" stroke="#e5e9f0"/>
+  <rect x="400" y="280" width="300" height="70" fill="#f4f6fa" stroke="#e5e9f0"/>
+  <text x="250" y="320" text-anchor="middle" font-size="13" fill="#60739f">이전 윈도우 100건</text>
+  <text x="550" y="320" text-anchor="middle" font-size="13" fill="#60739f">현재 윈도우</text>
+  <g class="slide">
+    <rect x="175" y="272" width="300" height="86" fill="#2337ff" fill-opacity="0.10" stroke="#2337ff" stroke-width="2"/>
+    <line x1="475" y1="266" x2="475" y2="364" stroke="#2337ff" stroke-width="3"/>
+    <text x="475" y="380" text-anchor="middle" font-size="13" fill="#2337ff" font-weight="700">지금</text>
+  </g>
+  <text x="400" y="408" text-anchor="middle" font-size="14" fill="#222939">추정치 = 이전 윈도우 × 겹친 비율 + 현재 윈도우</text>
+</svg>
