@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 340" font-family="'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+  <rect width="800" height="340" fill="#fff"/>
+  <style>
+    /* ① 분기 → ② A 초록 → ③ B 초록 → ④ 합치면 빨강 */
+    .s1, .s2, .s3, .s4 { animation: 10s ease-out infinite; }
+    .s1 { animation-name: s1; } .s2 { animation-name: s2; } .s3 { animation-name: s3; } .s4 { animation-name: s4; }
+    @keyframes s1 { 0% { opacity: 0; } 4% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @keyframes s2 { 0%, 20% { opacity: 0; } 24% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @keyframes s3 { 0%, 40% { opacity: 0; } 44% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @keyframes s4 { 0%, 60% { opacity: 0; } 64% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .s1, .s2, .s3, .s4 { animation: none; } }
+  </style>
+  <text x="400" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#222939">각각 초록, 합치면 빨강</text>
+
+  <!-- main -->
+  <line x1="60" y1="180" x2="740" y2="180" stroke="#60739f" stroke-width="3"/>
+  <circle cx="110" cy="180" r="9" fill="#60739f"/>
+  <text x="60" y="210" font-size="13" font-weight="700" fill="#60739f">main</text>
+
+  <!-- ① 분기 -->
+  <g class="s1" fill="none" stroke-width="3">
+    <path d="M110,180 C170,180 170,90 230,90 L420,90" stroke="#2337ff"/>
+    <path d="M110,180 C170,180 170,270 230,270 L420,270" stroke="#c77700"/>
+    <text x="150" y="70" font-size="13" font-weight="700" fill="#2337ff" stroke="none">① 브랜치 A</text>
+    <text x="150" y="304" font-size="13" font-weight="700" fill="#8a5300" stroke="none">① 브랜치 B</text>
+  </g>
+  <!-- ② A -->
+  <g class="s2">
+    <circle cx="300" cy="90" r="9" fill="#2337ff"/>
+    <text x="300" y="124" text-anchor="middle" font-size="12" fill="#222939">생성자에 PointClient 추가</text>
+    <rect x="360" y="74" width="120" height="32" rx="6" fill="#eaf6ef" stroke="#1f8a4c" stroke-width="1.5"/>
+    <text x="420" y="95" text-anchor="middle" font-size="13" font-weight="700" fill="#1f8a4c">② CI 통과</text>
+  </g>
+  <!-- ③ B -->
+  <g class="s3">
+    <circle cx="300" cy="270" r="9" fill="#c77700"/>
+    <text x="300" y="250" text-anchor="middle" font-size="12" fill="#222939">필요한 빈만 띄우는 새 테스트</text>
+    <rect x="360" y="254" width="120" height="32" rx="6" fill="#eaf6ef" stroke="#1f8a4c" stroke-width="1.5"/>
+    <text x="420" y="275" text-anchor="middle" font-size="13" font-weight="700" fill="#1f8a4c">③ CI 통과</text>
+  </g>
+  <!-- ④ 합침 -->
+  <g class="s4">
+    <path d="M480,90 C540,90 540,180 600,180" fill="none" stroke="#2337ff" stroke-width="3"/>
+    <path d="M480,270 C540,270 540,180 600,180" fill="none" stroke="#c77700" stroke-width="3"/>
+    <circle cx="600" cy="180" r="12" fill="#d23f3f"/>
+    <rect x="560" y="206" width="200" height="56" rx="6" fill="#fdecec" stroke="#d23f3f" stroke-width="1.5"/>
+    <text x="660" y="229" text-anchor="middle" font-size="13" font-weight="700" fill="#d23f3f">④ 합치면 테스트 실패</text>
+    <text x="660" y="250" text-anchor="middle" font-size="12" fill="#d23f3f">PointClient 빈 없음</text>
+    <text x="660" y="140" text-anchor="middle" font-size="12" fill="#60739f">텍스트 충돌 없음 · git 은 통과</text>
+  </g>
+</svg>
