@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" font-family="'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+  <rect width="800" height="420" fill="#fff"/>
+  <style>
+    /* 두 시나리오를 같은 단계(sN)로 나란히 재생 */
+    .s1, .s2, .s3, .s4 { animation: 10s ease-out infinite; }
+    .s1 { animation-name: s1; } .s2 { animation-name: s2; } .s3 { animation-name: s3; } .s4 { animation-name: s4; }
+    @keyframes s1 { 0% { opacity: 0; } 4% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @keyframes s2 { 0%, 20% { opacity: 0; } 24% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @keyframes s3 { 0%, 40% { opacity: 0; } 44% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @keyframes s4 { 0%, 60% { opacity: 0; } 64% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .s1, .s2, .s3, .s4 { animation: none; } }
+  </style>
+  <text x="200" y="34" text-anchor="middle" font-size="16" font-weight="700" fill="#d23f3f">unique 인덱스 없음</text>
+  <text x="600" y="34" text-anchor="middle" font-size="16" font-weight="700" fill="#1f8a4c">unique 인덱스 있음</text>
+  <line x1="400" y1="20" x2="400" y2="400" stroke="#e5e9f0" stroke-width="2"/>
+  <g font-size="13" font-weight="700" fill="#60739f" text-anchor="middle">
+    <text x="120" y="64">요청 A</text><text x="280" y="64">요청 B</text>
+    <text x="520" y="64">요청 A</text><text x="680" y="64">요청 B</text>
+  </g>
+
+  <!-- ① 둘 다 없음 판정 -->
+  <g class="s1" font-size="13" text-anchor="middle">
+    <rect x="50" y="80" width="140" height="40" rx="6" fill="#f4f6fa" stroke="#60739f"/><text x="120" y="105" fill="#222939">① 조회: 없음</text>
+    <rect x="210" y="80" width="140" height="40" rx="6" fill="#f4f6fa" stroke="#60739f"/><text x="280" y="105" fill="#222939">① 조회: 없음</text>
+    <rect x="450" y="80" width="140" height="40" rx="6" fill="#f4f6fa" stroke="#60739f"/><text x="520" y="105" fill="#222939">① 조회: 없음</text>
+    <rect x="610" y="80" width="140" height="40" rx="6" fill="#f4f6fa" stroke="#60739f"/><text x="680" y="105" fill="#222939">① 조회: 없음</text>
+  </g>
+  <!-- ② 둘 다 insert -->
+  <g class="s2" font-size="13" text-anchor="middle">
+    <rect x="50" y="140" width="140" height="40" rx="6" fill="#f5f7ff" stroke="#2337ff"/><text x="120" y="165" fill="#2337ff">② insert</text>
+    <rect x="210" y="140" width="140" height="40" rx="6" fill="#f5f7ff" stroke="#2337ff"/><text x="280" y="165" fill="#2337ff">② insert</text>
+    <rect x="450" y="140" width="140" height="40" rx="6" fill="#f5f7ff" stroke="#2337ff"/><text x="520" y="165" fill="#2337ff">② insert 성공</text>
+    <rect x="610" y="140" width="140" height="40" rx="6" fill="#f5f7ff" stroke="#2337ff"/><text x="680" y="165" fill="#2337ff">② insert 시도</text>
+  </g>
+  <!-- ③ 결과 -->
+  <g class="s3" font-size="13" text-anchor="middle">
+    <rect x="50" y="200" width="300" height="40" rx="6" fill="#fdecec" stroke="#d23f3f" stroke-width="1.5"/><text x="200" y="225" fill="#d23f3f" font-weight="700">③ 둘 다 성공 · 막을 장치 없음</text>
+    <rect x="610" y="200" width="140" height="40" rx="6" fill="#fff8ec" stroke="#c77700" stroke-width="1.5"/><text x="680" y="225" fill="#8a5300" font-weight="700">③ E11000 중복 키</text>
+  </g>
+  <!-- ④ 최종 -->
+  <g class="s4" font-size="13" text-anchor="middle">
+    <rect x="610" y="260" width="140" height="40" rx="6" fill="#eaf6ef" stroke="#1f8a4c" stroke-width="1.5"/><text x="680" y="285" fill="#1f8a4c" font-weight="700">④ 재조회</text>
+    <g font-size="12">
+      <rect x="95" y="320" width="100" height="44" rx="4" fill="#fdecec" stroke="#d23f3f"/><text x="145" y="347" fill="#d23f3f">sourceId: 7</text>
+      <rect x="205" y="320" width="100" height="44" rx="4" fill="#fdecec" stroke="#d23f3f"/><text x="255" y="347" fill="#d23f3f">sourceId: 7</text>
+      <rect x="550" y="320" width="100" height="44" rx="4" fill="#eaf6ef" stroke="#1f8a4c"/><text x="600" y="347" fill="#1f8a4c">sourceId: 7</text>
+    </g>
+    <text x="200" y="390" fill="#d23f3f" font-weight="700">④ 문서 2개 · 단건 조회 깨짐</text>
+    <text x="600" y="390" fill="#1f8a4c" font-weight="700">④ 문서 1개</text>
+    <text x="600" y="410" font-size="11" fill="#60739f">조건이 맞으면 ③ 대신 서버가 update 로 처리</text>
+  </g>
+</svg>
