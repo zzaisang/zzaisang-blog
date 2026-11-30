@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 426" font-family="'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+  <rect width="800" height="426" fill="#fff"/>
+  <style>
+    /* 전환 단계가 ①부터 차례로 나타난다 */
+    .s1, .s2, .s3, .s4, .s5, .s6 { animation: 10s ease-out infinite; }
+    .s1 { animation-name: s1; } .s2 { animation-name: s2; } .s3 { animation-name: s3; } .s4 { animation-name: s4; } .s5 { animation-name: s5; } .s6 { animation-name: s6; }
+    @keyframes s1 { 0% { opacity: 0; } 4% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @keyframes s2 { 0%, 12% { opacity: 0; } 16% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @keyframes s3 { 0%, 24% { opacity: 0; } 28% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @keyframes s4 { 0%, 36% { opacity: 0; } 40% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @keyframes s5 { 0%, 48% { opacity: 0; } 52% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @keyframes s6 { 0%, 60% { opacity: 0; } 64% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .s1, .s2, .s3, .s4, .s5, .s6 { animation: none; } }
+  </style>
+  <text x="400" y="32" text-anchor="middle" font-size="16" font-weight="700" fill="#222939">무중단 전환 순서</text>
+  <line x1="60" y1="70" x2="60" y2="386" stroke="#e5e9f0" stroke-width="3"/>
+  <g class="s1">
+    <circle cx="60" cy="82" r="7" fill="#2337ff"/>
+    <rect x="90" y="60" width="420" height="44" rx="6" fill="#f5f7ff" stroke="#2337ff" stroke-width="1.5"/>
+    <text x="106" y="87" font-size="14" font-weight="700" fill="#2337ff">① 새 경로 추가</text>
+    <text x="250" y="87" font-size="13" fill="#222939">내부 API · 멱등 가드</text>
+    <text x="530" y="87" font-size="12" fill="#60739f">기존 컨슈머 유지</text>
+  </g>
+  <g class="s2">
+    <circle cx="60" cy="138" r="7" fill="#2337ff"/>
+    <rect x="90" y="116" width="420" height="44" rx="6" fill="#f5f7ff" stroke="#2337ff" stroke-width="1.5"/>
+    <text x="106" y="143" font-size="14" font-weight="700" fill="#2337ff">② 외부 차단</text>
+    <text x="250" y="143" font-size="13" fill="#222939">게이트웨이에서 내부 API 막기</text>
+    <text x="530" y="143" font-size="12" fill="#60739f">기존 컨슈머 유지</text>
+  </g>
+  <g class="s3">
+    <circle cx="60" cy="194" r="7" fill="#2337ff"/>
+    <rect x="90" y="172" width="420" height="44" rx="6" fill="#f5f7ff" stroke="#2337ff" stroke-width="1.5"/>
+    <text x="106" y="199" font-size="14" font-weight="700" fill="#2337ff">③ producer 교체</text>
+    <text x="250" y="199" font-size="13" fill="#222939">보내는 쪽을 동기 호출로</text>
+    <text x="530" y="199" font-size="12" fill="#60739f">남은 메시지는 컨슈머가 처리</text>
+  </g>
+  <g class="s4">
+    <circle cx="60" cy="250" r="7" fill="#1f8a4c"/>
+    <rect x="90" y="228" width="420" height="44" rx="6" fill="#eaf6ef" stroke="#1f8a4c" stroke-width="1.5"/>
+    <text x="106" y="255" font-size="14" font-weight="700" fill="#1f8a4c">④ 랙 0 확인</text>
+    <text x="250" y="255" font-size="13" fill="#222939">새 메시지가 더 쌓이지 않음</text>
+    <text x="530" y="255" font-size="12" fill="#60739f">컨슈머 삭제 가능</text>
+  </g>
+  <g class="s5">
+    <circle cx="60" cy="306" r="7" fill="#c77700"/>
+    <rect x="90" y="284" width="420" height="44" rx="6" fill="#fff8ec" stroke="#c77700" stroke-width="1.5"/>
+    <text x="106" y="311" font-size="14" font-weight="700" fill="#8a5300">⑤ 커넥터 pause</text>
+    <text x="250" y="311" font-size="13" fill="#222939">조회 시 upsert 만으로 충분한지</text>
+    <text x="530" y="311" font-size="12" fill="#60739f">pause 중에도 WAL 은 쌓임</text>
+  </g>
+  <g class="s6">
+    <circle cx="60" cy="362" r="7" fill="#1f8a4c"/>
+    <rect x="90" y="340" width="420" height="44" rx="6" fill="#eaf6ef" stroke="#1f8a4c" stroke-width="1.5"/>
+    <text x="106" y="367" font-size="14" font-weight="700" fill="#1f8a4c">⑥ 인프라 정리</text>
+    <text x="250" y="367" font-size="13" fill="#222939">커넥터 → 복제 슬롯 → 브로커</text>
+    <text x="530" y="367" font-size="12" fill="#60739f">슬롯을 빠뜨리지 않기</text>
+  </g>
+</svg>

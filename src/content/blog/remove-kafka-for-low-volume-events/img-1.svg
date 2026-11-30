@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 340" font-family="'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+  <rect width="800" height="340" fill="#fff"/>
+  <style>
+    /* 전환 후: 브로커 박스가 사라지고 직접 호출 화살표가 흐른다 */
+    .fade { animation: fade 6s ease-in-out infinite; }
+    .flow { stroke-dasharray: 5 4; animation: flow 0.8s linear infinite; }
+    @keyframes fade { 0%, 25% { opacity: 1; } 45%, 85% { opacity: 0; } 100% { opacity: 1; } }
+    @keyframes flow { to { stroke-dashoffset: -9; } }
+    @media (prefers-reduced-motion: reduce) { .fade { animation: none; opacity: 0.15; } .flow { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#60739f"/></marker>
+    <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f8a4c"/></marker>
+  </defs>
+
+  <!-- 전환 전 -->
+  <text x="30" y="40" font-size="15" font-weight="700" fill="#222939">전환 전</text>
+  <rect x="60" y="60" width="170" height="64" rx="8" fill="#f4f6fa" stroke="#60739f" stroke-width="1.5"/>
+  <text x="145" y="98" text-anchor="middle" font-size="15" font-weight="700" fill="#222939">서비스 A</text>
+  <rect x="315" y="56" width="170" height="72" rx="8" fill="#fff8ec" stroke="#c77700" stroke-width="1.5"/>
+  <text x="400" y="88" text-anchor="middle" font-size="15" font-weight="700" fill="#8a5300">Kafka</text>
+  <text x="400" y="110" text-anchor="middle" font-size="12" fill="#8a5300">Connect · 레지스트리 · 슬롯</text>
+  <rect x="570" y="60" width="170" height="64" rx="8" fill="#f4f6fa" stroke="#60739f" stroke-width="1.5"/>
+  <text x="655" y="98" text-anchor="middle" font-size="15" font-weight="700" fill="#222939">서비스 B</text>
+  <line x1="232" y1="92" x2="311" y2="92" stroke="#60739f" stroke-width="2" marker-end="url(#ag)"/>
+  <line x1="487" y1="92" x2="566" y2="92" stroke="#60739f" stroke-width="2" marker-end="url(#ag)"/>
+  <text x="272" y="82" text-anchor="middle" font-size="11" fill="#60739f">발행</text>
+  <text x="527" y="82" text-anchor="middle" font-size="11" fill="#60739f">구독</text>
+  <text x="400" y="152" text-anchor="middle" font-size="12" fill="#d23f3f">fire-and-forget · 브로커 장애 시 유실 가능</text>
+
+  <line x1="30" y1="174" x2="770" y2="174" stroke="#e5e9f0"/>
+
+  <!-- 전환 후 -->
+  <text x="30" y="206" font-size="15" font-weight="700" fill="#222939">전환 후</text>
+  <rect x="60" y="226" width="170" height="64" rx="8" fill="#f5f7ff" stroke="#2337ff" stroke-width="1.5"/>
+  <text x="145" y="264" text-anchor="middle" font-size="15" font-weight="700" fill="#2337ff">서비스 A</text>
+  <line class="flow" x1="232" y1="258" x2="566" y2="258" stroke="#1f8a4c" stroke-width="2.5" marker-end="url(#ab)"/>
+  <g class="fade">
+    <rect x="315" y="222" width="170" height="72" rx="8" fill="#fff8ec" stroke="#c77700" stroke-width="1.5" stroke-dasharray="6 4" fill-opacity="1"/>
+    <text x="400" y="263" text-anchor="middle" font-size="15" font-weight="700" fill="#8a5300">Kafka</text>
+  </g>
+  <rect x="570" y="226" width="170" height="64" rx="8" fill="#f5f7ff" stroke="#2337ff" stroke-width="1.5"/>
+  <text x="655" y="264" text-anchor="middle" font-size="15" font-weight="700" fill="#2337ff">서비스 B</text>
+  <text x="400" y="318" text-anchor="middle" font-size="12" font-weight="700" fill="#1f8a4c">동기 호출 + 멱등 가드 (같은 트랜잭션 저장 · 조회 시 upsert)</text>
+</svg>
