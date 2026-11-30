@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" font-family="'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+  <rect width="800" height="300" fill="#fff"/>
+  <style>
+    /* restart_lsn 은 멈춰 있고 현재 LSN 만 오른쪽으로 가며 보존 구간이 자란다 */
+    .grow { stroke-dasharray: 480 480; animation: grow 8s linear infinite; }
+    .head { animation: head 8s linear infinite; }
+    @keyframes grow { 0% { stroke-dashoffset: 400; } 85%, 100% { stroke-dashoffset: 0; } }
+    @keyframes head { 0% { transform: translateX(-400px); } 85%, 100% { transform: translateX(0); } }
+    @media (prefers-reduced-motion: reduce) { .grow, .head { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2337ff"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d23f3f"/></marker>
+  </defs>
+  <text x="400" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#222939">소비자가 멈춘 슬롯이 WAL 을 붙잡는 모습</text>
+
+  <!-- WAL 세그먼트 줄 -->
+  <g stroke="#e5e9f0" stroke-width="1.5" fill="#f4f6fa">
+    <rect x="60" y="130" width="60" height="44"/><rect x="120" y="130" width="60" height="44"/><rect x="180" y="130" width="60" height="44"/>
+    <rect x="240" y="130" width="60" height="44"/><rect x="300" y="130" width="60" height="44"/><rect x="360" y="130" width="60" height="44"/>
+    <rect x="420" y="130" width="60" height="44"/><rect x="480" y="130" width="60" height="44"/><rect x="540" y="130" width="60" height="44"/>
+    <rect x="600" y="130" width="60" height="44"/><rect x="660" y="130" width="60" height="44"/>
+  </g>
+  <text x="90" y="157" text-anchor="middle" font-size="11" fill="#60739f">삭제됨</text>
+  <text x="150" y="157" text-anchor="middle" font-size="11" fill="#60739f">삭제됨</text>
+
+  <!-- 보존 구간 (자라는 막대) -->
+  <line class="grow" x1="240" y1="152" x2="720" y2="152" stroke="#fdecec" stroke-width="40" opacity="0.9"/>
+  <text x="480" y="157" text-anchor="middle" font-size="13" font-weight="700" fill="#d23f3f">지울 수 없는 WAL (계속 커짐)</text>
+
+  <!-- restart_lsn (고정) -->
+  <line x1="240" y1="76" x2="240" y2="126" stroke="#d23f3f" stroke-width="2.5" marker-end="url(#ar)"/>
+  <text x="240" y="66" text-anchor="middle" font-size="13" font-weight="700" fill="#d23f3f">슬롯 restart_lsn (멈춤)</text>
+
+  <!-- 현재 LSN (이동) -->
+  <g class="head">
+    <line x1="720" y1="104" x2="720" y2="126" stroke="#2337ff" stroke-width="2.5" marker-end="url(#ab)"/>
+    <text x="720" y="96" text-anchor="middle" font-size="13" font-weight="700" fill="#2337ff">현재 WAL 위치</text>
+  </g>
+
+  <!-- 축 -->
+  <line x1="60" y1="200" x2="740" y2="200" stroke="#60739f"/>
+  <text x="740" y="220" text-anchor="end" font-size="12" fill="#60739f">LSN 증가 →</text>
+  <text x="60" y="220" font-size="12" fill="#60739f">오래된 WAL</text>
+
+  <g font-size="13" fill="#222939">
+    <text x="60" y="252">보존량 = pg_wal_lsn_diff(pg_current_wal_lsn(), restart_lsn)</text>
+    <text x="60" y="276" fill="#60739f">쓰기가 계속되는 한 소비자가 돌아오거나 슬롯을 지울 때까지 줄지 않는다</text>
+  </g>
+</svg>
