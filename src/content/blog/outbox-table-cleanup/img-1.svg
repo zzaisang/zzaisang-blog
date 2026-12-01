@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 350" font-family="'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+  <style>
+    /* ① DELETE 뒤 죽은 튜플 → ② 오래된 파티션 DETACH → ③ DROP으로 파일째 사라짐 */
+    .s1, .s2, .s3 { animation: 10s ease-out infinite; }
+    .s1 { animation-name: s1; } .s2 { animation-name: s2; } .s3 { animation-name: s3; }
+    @keyframes s1 { 0% { opacity: 0; } 4% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @keyframes s2 { 0%, 30% { opacity: 0; } 34% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @keyframes s3 { 0%, 60% { opacity: 0; } 64% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .s1, .s2, .s3 { animation: none; } }
+  </style>
+  <rect width="800" height="350" fill="#fff"/>
+  <line x1="400" y1="20" x2="400" y2="335" stroke="#e5e9f0"/>
+
+  <!-- 왼쪽: 배치 삭제 -->
+  <text x="200" y="40" text-anchor="middle" font-size="16" font-weight="700" fill="#222939">배치 삭제 (DELETE)</text>
+  <rect x="70" y="65" width="260" height="210" rx="8" fill="#f4f6fa" stroke="#b4bfd9"/>
+  <text x="200" y="88" text-anchor="middle" font-size="12" fill="#60739f">notification_outbox 파일</text>
+  <g font-size="12" fill="#222939">
+    <rect x="90" y="100" width="220" height="24" rx="4" fill="#fff" stroke="#b4bfd9"/><text x="100" y="117">PENDING · 12-02</text>
+    <rect x="90" y="130" width="220" height="24" rx="4" fill="#fff" stroke="#b4bfd9"/><text x="100" y="147">PUBLISHED · 11-30</text>
+    <rect x="90" y="160" width="220" height="24" rx="4" fill="#fff" stroke="#b4bfd9"/><text x="100" y="177">PUBLISHED · 11-25</text>
+    <rect x="90" y="190" width="220" height="24" rx="4" fill="#fff" stroke="#b4bfd9"/><text x="100" y="207">PUBLISHED · 11-17</text>
+    <rect x="90" y="220" width="220" height="24" rx="4" fill="#fff" stroke="#b4bfd9"/><text x="100" y="237">STALE · 11-16</text>
+  </g>
+  <g class="s1" font-size="12">
+    <rect x="90" y="190" width="220" height="24" rx="4" fill="#fdecec" stroke="#d23f3f" stroke-dasharray="4 3"/>
+    <text x="100" y="207" fill="#d23f3f">죽은 튜플</text>
+    <rect x="90" y="220" width="220" height="24" rx="4" fill="#fdecec" stroke="#d23f3f" stroke-dasharray="4 3"/>
+    <text x="100" y="237" fill="#d23f3f">죽은 튜플</text>
+    <text x="200" y="305" text-anchor="middle" font-size="13" font-weight="700" fill="#d23f3f">① 행은 지워졌지만 자리는 남는다</text>
+    <text x="200" y="327" text-anchor="middle" font-size="12" fill="#60739f">VACUUM이 돌아야 재사용, 파일 크기는 그대로</text>
+  </g>
+
+  <!-- 오른쪽: 파티션 삭제 -->
+  <text x="600" y="40" text-anchor="middle" font-size="16" font-weight="700" fill="#222939">파티션 삭제 (DROP)</text>
+  <g font-size="12" fill="#222939" text-anchor="middle">
+    <rect x="470" y="65" width="260" height="40" rx="6" fill="#f5f7ff" stroke="#2337ff"/><text x="600" y="90">2026_12_02</text>
+    <rect x="470" y="115" width="260" height="40" rx="6" fill="#f4f6fa" stroke="#b4bfd9"/><text x="600" y="140">2026_11_25</text>
+    <rect x="470" y="165" width="260" height="40" rx="6" fill="#f4f6fa" stroke="#b4bfd9"/><text x="600" y="190">2026_11_19</text>
+  </g>
+  <!-- 가장 오래된 파티션: 제자리 → 떨어져 나감 → 사라짐 -->
+  <g font-size="12" text-anchor="middle">
+    <rect x="470" y="215" width="260" height="40" rx="6" fill="#fff8ec" stroke="#c77700"/><text x="600" y="240" fill="#8a5300">2026_11_18 (보관 기간 지남)</text>
+  </g>
+  <g class="s2" font-size="12" text-anchor="middle">
+    <rect x="466" y="211" width="268" height="48" rx="8" fill="#fff" stroke="#fff"/>
+    <rect x="500" y="245" width="260" height="40" rx="6" fill="#fff8ec" stroke="#c77700" stroke-dasharray="5 4"/>
+    <text x="630" y="270" fill="#8a5300">2026_11_18 (DETACH)</text>
+    <text x="600" y="305" font-size="13" font-weight="700" fill="#8a5300">② DETACH ... CONCURRENTLY로 떼어 낸다</text>
+  </g>
+  <g class="s3" font-size="12" text-anchor="middle">
+    <rect x="495" y="240" width="270" height="50" rx="8" fill="#fff" stroke="#fff"/>
+    <text x="630" y="270" fill="#1f8a4c" font-weight="700">DROP TABLE — 파일째 삭제</text>
+    <text x="600" y="327" font-size="13" font-weight="700" fill="#1f8a4c">③ 디스크가 바로 줄고 죽은 튜플도 없다</text>
+  </g>
+</svg>
