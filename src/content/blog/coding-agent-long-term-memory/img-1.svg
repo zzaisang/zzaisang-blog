@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" font-family="'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+  <style>
+    /* ①~④가 차례로 나타난다: 기억이 낡고, 사용 전 검증이 막는다 */
+    .s1, .s2, .s3, .s4 { animation: 10s ease-out infinite; }
+    .s1 { animation-name: s1; } .s2 { animation-name: s2; } .s3 { animation-name: s3; } .s4 { animation-name: s4; }
+    @keyframes s1 { 0% { opacity: 0; } 4% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @keyframes s2 { 0%, 20% { opacity: 0; } 24% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @keyframes s3 { 0%, 40% { opacity: 0; } 44% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @keyframes s4 { 0%, 60% { opacity: 0; } 64% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .s1, .s2, .s3, .s4 { animation: none; } }
+  </style>
+  <defs>
+    <marker id="gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#60739f"/></marker>
+  </defs>
+  <rect width="800" height="400" fill="#fff"/>
+  <text x="400" y="32" text-anchor="middle" font-size="16" font-weight="700" fill="#222939">기억은 적힌 순간의 사실이다. 쓰기 전에 코드로 확인한다</text>
+
+  <g font-size="12" fill="#222939">
+    <g class="s1">
+      <rect x="25" y="60" width="170" height="150" rx="10" fill="#f5f7ff" stroke="#2337ff" stroke-width="2"/>
+      <text x="41" y="86" font-size="14" font-weight="700" fill="#2337ff">① 세션 1</text>
+      <text x="41" y="112">코드를 읽고</text>
+      <text x="41" y="132">기억에 적는다</text>
+      <text x="41" y="160" font-family="monospace">charge()를 거친다</text>
+    </g>
+    <g class="s2">
+      <path d="M197 135 L218 135" stroke="#60739f" stroke-width="2" marker-end="url(#gray)"/>
+      <rect x="220" y="60" width="170" height="150" rx="10" fill="#fff8ec" stroke="#c77700" stroke-width="2"/>
+      <text x="236" y="86" font-size="14" font-weight="700" fill="#8a5300">② 2주 뒤</text>
+      <text x="236" y="112">리팩터링으로</text>
+      <text x="236" y="132" font-family="monospace">charge() → pay()</text>
+      <text x="236" y="160" fill="#8a5300">기억은 그대로</text>
+    </g>
+    <g class="s3">
+      <path d="M392 135 L413 135" stroke="#60739f" stroke-width="2" marker-end="url(#gray)"/>
+      <rect x="415" y="60" width="170" height="150" rx="10" fill="#f4f6fa" stroke="#60739f" stroke-width="2"/>
+      <text x="431" y="86" font-size="14" font-weight="700" fill="#60739f">③ 세션 3</text>
+      <text x="431" y="112">기억을 읽는다</text>
+      <text x="431" y="132" font-family="monospace">"charge()를 거친다"</text>
+      <text x="431" y="160">아직 믿지 않는다</text>
+    </g>
+    <g class="s4">
+      <path d="M587 135 L608 135" stroke="#60739f" stroke-width="2" marker-end="url(#gray)"/>
+      <rect x="610" y="60" width="170" height="150" rx="10" fill="#eaf6ef" stroke="#1f8a4c" stroke-width="3"/>
+      <text x="626" y="86" font-size="14" font-weight="700" fill="#1f8a4c">④ 사용 전 검증</text>
+      <text x="626" y="112">코드에서 검색</text>
+      <text x="626" y="132" font-family="monospace">charge() → 없음</text>
+      <text x="626" y="160">pay()로 행동하고</text>
+      <text x="626" y="180">기억을 고친다</text>
+    </g>
+  </g>
+
+  <!-- 기억 파일 -->
+  <rect x="25" y="240" width="755" height="54" rx="8" fill="#f4f6fa" stroke="#b4bfd9"/>
+  <text x="41" y="263" font-size="12" font-weight="700" fill="#60739f">기억 파일</text>
+  <text x="41" y="283" font-size="13" fill="#222939">결제 모듈은 PaymentService.charge()를 거친다 · 적은 날짜 · 이유</text>
+
+  <g font-size="13">
+    <text class="s3" x="25" y="330" fill="#d23f3f">검증 없이 믿으면: 없는 함수를 찾거나, 옛 구조를 되살리는 코드를 쓴다.</text>
+    <text class="s4" x="25" y="358" fill="#1f8a4c">검증을 끼우면: 낡은 기억은 확인할 단서로만 쓰이고, 기억도 최신으로 돌아온다.</text>
+  </g>
+</svg>
