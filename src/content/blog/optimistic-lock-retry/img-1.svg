@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" font-family="'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+  <style>
+    /* ①~④가 차례로 나타난다: 시도마다 새 트랜잭션 상자가 열린다 */
+    .s1, .s2, .s3, .s4 { animation: 10s ease-out infinite; }
+    .s1 { animation-name: s1; } .s2 { animation-name: s2; } .s3 { animation-name: s3; } .s4 { animation-name: s4; }
+    @keyframes s1 { 0% { opacity: 0; } 4% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @keyframes s2 { 0%, 20% { opacity: 0; } 24% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @keyframes s3 { 0%, 40% { opacity: 0; } 44% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @keyframes s4 { 0%, 60% { opacity: 0; } 64% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .s1, .s2, .s3, .s4 { animation: none; } }
+  </style>
+  <defs>
+    <marker id="blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2337ff"/></marker>
+  </defs>
+  <rect width="800" height="400" fill="#fff"/>
+  <text x="400" y="32" text-anchor="middle" font-size="16" font-weight="700" fill="#222939">재시도 루프는 트랜잭션 바깥에서, 시도마다 새 트랜잭션을 연다</text>
+
+  <rect x="30" y="52" width="740" height="262" rx="12" fill="none" stroke="#60739f" stroke-dasharray="6 5"/>
+  <text x="48" y="76" font-size="13" font-weight="700" fill="#60739f">재시도 루프 (트랜잭션 없음)</text>
+
+  <!-- ① 시도 1 -->
+  <g class="s1" font-size="13" fill="#222939">
+    <rect x="55" y="92" width="290" height="200" rx="10" fill="#fdecec" stroke="#d23f3f" stroke-width="2"/>
+    <text x="75" y="120" font-size="15" font-weight="700" fill="#d23f3f">① 시도 1 · 새 트랜잭션</text>
+    <text x="75" y="146" fill="#60739f">새 영속성 컨텍스트</text>
+    <text x="75" y="172">SELECT → version 0</text>
+    <text x="75" y="196" fill="#8a5300">(그사이 다른 요청이 커밋 → 1)</text>
+    <text x="75" y="222">UPDATE … WHERE version = 0</text>
+    <text x="75" y="246">→ 0행 갱신, 충돌 예외</text>
+    <text x="75" y="272" font-weight="700" fill="#d23f3f">롤백, 컨텍스트 폐기</text>
+  </g>
+
+  <!-- ② 백오프 -->
+  <g class="s2">
+    <path d="M350 192 L448 192" stroke="#2337ff" stroke-width="2.5" marker-end="url(#blue)"/>
+    <text x="399" y="178" text-anchor="middle" font-size="13" font-weight="700" fill="#2337ff">② 백오프</text>
+    <text x="399" y="214" text-anchor="middle" font-size="12" fill="#2337ff">+ 지터</text>
+  </g>
+
+  <!-- ③ 시도 2 -->
+  <g class="s3" font-size="13" fill="#222939">
+    <rect x="455" y="92" width="290" height="200" rx="10" fill="#eaf6ef" stroke="#1f8a4c" stroke-width="2"/>
+    <text x="475" y="120" font-size="15" font-weight="700" fill="#1f8a4c">③ 시도 2 · 새 트랜잭션</text>
+    <text x="475" y="146" fill="#60739f">새 영속성 컨텍스트</text>
+    <text x="475" y="172">SELECT → version 1</text>
+    <text x="475" y="196" fill="#60739f">(1차 캐시가 아니라 DB에서 읽음)</text>
+    <text x="475" y="222">UPDATE … WHERE version = 1</text>
+    <text x="475" y="246">→ 1행 갱신</text>
+    <text x="475" y="272" font-weight="700" fill="#1f8a4c">커밋</text>
+  </g>
+
+  <!-- ④ 결과 -->
+  <g class="s4" font-size="14" fill="#222939">
+    <text x="48" y="350"><tspan font-weight="700" fill="#2337ff">④</tspan> 성공하면 루프를 빠져나온다. 상한을 넘기면 409 Conflict 같은 명확한 실패를 돌려준다.</text>
+  </g>
+  <text x="48" y="380" font-size="13" fill="#60739f">트랜잭션 안에서 반복하면 ③이 1차 캐시의 version 0을 다시 보고, 트랜잭션은 이미 rollback-only다.</text>
+</svg>
