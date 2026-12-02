@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" font-family="'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+  <style>
+    /* ①~④가 차례로 나타난다: i가 커질수록 들어올 확률 막대가 짧아진다 */
+    .s1, .s2, .s3, .s4 { animation: 10s ease-out infinite; }
+    .s1 { animation-name: s1; } .s2 { animation-name: s2; } .s3 { animation-name: s3; } .s4 { animation-name: s4; }
+    @keyframes s1 { 0% { opacity: 0; } 4% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @keyframes s2 { 0%, 20% { opacity: 0; } 24% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @keyframes s3 { 0%, 40% { opacity: 0; } 44% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @keyframes s4 { 0%, 60% { opacity: 0; } 64% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .s1, .s2, .s3, .s4 { animation: none; } }
+  </style>
+  <rect width="800" height="420" fill="#fff"/>
+  <text x="400" y="32" text-anchor="middle" font-size="16" font-weight="700" fill="#222939">저장소 k = 4칸이 꽉 찬 뒤, i번째 원소는 k/i 확률로 들어온다</text>
+
+  <!-- 저장소 4칸 -->
+  <g font-size="20" font-weight="700" fill="#222939" text-anchor="middle">
+    <rect x="60" y="60" width="120" height="70" rx="8" fill="#f4f6fa" stroke="#b4bfd9"/><text x="120" y="103">#1</text>
+    <rect x="200" y="60" width="120" height="70" rx="8" fill="#f4f6fa" stroke="#b4bfd9"/><text x="260" y="103">#2</text>
+    <rect x="340" y="60" width="120" height="70" rx="8" fill="#f4f6fa" stroke="#b4bfd9"/><text x="400" y="103">#3</text>
+    <rect x="480" y="60" width="120" height="70" rx="8" fill="#f4f6fa" stroke="#b4bfd9"/><text x="540" y="103">#4</text>
+  </g>
+  <text x="625" y="90" font-size="13" fill="#60739f">메모리 = 칸 4개</text>
+  <text x="625" y="110" font-size="13" fill="#60739f">+ 본 개수(seen)</text>
+
+  <!-- ① #5가 2번 칸 교체 -->
+  <g class="s1" text-anchor="middle">
+    <rect x="200" y="60" width="120" height="70" rx="8" fill="#eaf6ef" stroke="#1f8a4c" stroke-width="3"/>
+    <text x="260" y="103" font-size="20" font-weight="700" fill="#1f8a4c">#5</text>
+  </g>
+  <!-- ② #8이 4번 칸 교체 -->
+  <g class="s2" text-anchor="middle">
+    <rect x="480" y="60" width="120" height="70" rx="8" fill="#eaf6ef" stroke="#1f8a4c" stroke-width="3"/>
+    <text x="540" y="103" font-size="20" font-weight="700" fill="#1f8a4c">#8</text>
+  </g>
+
+  <line x1="40" y1="160" x2="760" y2="160" stroke="#e5e9f0"/>
+  <text x="60" y="188" font-size="13" fill="#60739f">들어올 확률 k/i</text>
+
+  <!-- 확률 막대: 최대 폭 300 = 100% -->
+  <g font-size="14" fill="#222939">
+    <g class="s1">
+      <text x="60" y="226"><tspan font-weight="700" fill="#2337ff">①</tspan> i = 5</text>
+      <rect x="170" y="210" width="240" height="22" rx="4" fill="#2337ff"/>
+      <text x="490" y="226">4/5 = 80% · 들어옴, 무작위 칸 교체</text>
+    </g>
+    <g class="s2">
+      <text x="60" y="268"><tspan font-weight="700" fill="#2337ff">②</tspan> i = 8</text>
+      <rect x="170" y="252" width="150" height="22" rx="4" fill="#2337ff"/>
+      <text x="490" y="268">4/8 = 50% · 들어옴, 무작위 칸 교체</text>
+    </g>
+    <g class="s3">
+      <text x="60" y="310"><tspan font-weight="700" fill="#2337ff">③</tspan> i = 20</text>
+      <rect x="170" y="294" width="60" height="22" rx="4" fill="#2337ff"/>
+      <text x="490" y="310">4/20 = 20% · <tspan fill="#d23f3f">이번엔 버려짐</tspan></text>
+    </g>
+    <g class="s4">
+      <text x="60" y="352"><tspan font-weight="700" fill="#2337ff">④</tspan> i = 100</text>
+      <rect x="170" y="336" width="12" height="22" rx="3" fill="#2337ff"/>
+      <text x="490" y="352">4/100 = 4% · <tspan fill="#d23f3f">대부분 버려짐</tspan></text>
+    </g>
+  </g>
+  <rect x="170" y="200" width="300" height="168" fill="none" stroke="#e5e9f0" stroke-dasharray="4 4"/>
+  <text x="400" y="400" text-anchor="middle" font-size="13" fill="#8a5300">뒤로 갈수록 들어오기 어렵고, 먼저 들어온 원소는 밀려날 기회가 많다. 둘이 상쇄돼 모두 k/n이 된다.</text>
+</svg>
