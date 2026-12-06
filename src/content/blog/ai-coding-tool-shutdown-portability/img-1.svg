@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" font-family="'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+<style>
+.s1, .s2, .s3, .s4 { animation: 10s ease-out infinite; }
+.s1 { animation-name: s1; }
+.s2 { animation-name: s2; }
+.s3 { animation-name: s3; }
+.s4 { animation-name: s4; }
+@keyframes s1 { 0% { opacity: 0; } 4% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+@keyframes s2 { 0%, 20% { opacity: 0; } 24% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+@keyframes s3 { 0%, 40% { opacity: 0; } 44% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+@keyframes s4 { 0%, 60% { opacity: 0; } 64% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) { .s1, .s2, .s3, .s4 { animation: none; } }
+</style>
+<defs>
+<marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#60739f"/></marker>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d23f3f"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f8a4c"/></marker>
+<marker id="ae" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2337ff"/></marker>
+</defs>
+<rect width="800" height="400" fill="#fff"/>
+<text x="400" y="30" font-size="16" fill="#222939" text-anchor="middle" font-weight="bold">도구가 사라질 때 지워지는 쪽과 남는 쪽</text>
+<rect x="30" y="55" width="340" height="300" rx="10" fill="#fff" stroke="#e5e9f0" stroke-width="1.5"/>
+<text x="200" y="82" font-size="14" fill="#60739f" text-anchor="middle" font-weight="bold">도구 안에만 있는 것</text>
+<rect x="430" y="55" width="340" height="300" rx="10" fill="#fff" stroke="#e5e9f0" stroke-width="1.5"/>
+<text x="600" y="82" font-size="14" fill="#60739f" text-anchor="middle" font-weight="bold">저장소에 있는 것</text>
+<rect x="50" y="100" width="300" height="62" rx="8" fill="#f4f6fa" stroke="#e5e9f0" stroke-width="1.5"/>
+<text x="70" y="126" font-size="14" fill="#222939" text-anchor="start" font-weight="bold">세션 기록</text>
+<text x="70" y="148" font-size="12" fill="#60739f" text-anchor="start" font-weight="normal">프롬프트·계획·활동 로그</text>
+<rect x="50" y="180" width="300" height="62" rx="8" fill="#f4f6fa" stroke="#e5e9f0" stroke-width="1.5"/>
+<text x="70" y="206" font-size="14" fill="#222939" text-anchor="start" font-weight="bold">도구 설정</text>
+<text x="70" y="228" font-size="12" fill="#60739f" text-anchor="start" font-weight="normal">환경 변수·셋업 스크립트·메모리</text>
+<rect x="50" y="260" width="300" height="62" rx="8" fill="#f4f6fa" stroke="#e5e9f0" stroke-width="1.5"/>
+<text x="70" y="286" font-size="14" fill="#222939" text-anchor="start" font-weight="bold">고유 연동</text>
+<text x="70" y="308" font-size="12" fill="#60739f" text-anchor="start" font-weight="normal">예약 작업·클라우드 실행 환경</text>
+<rect x="450" y="100" width="300" height="62" rx="8" fill="#f4f6fa" stroke="#e5e9f0" stroke-width="1.5"/>
+<text x="470" y="126" font-size="14" fill="#222939" text-anchor="start" font-weight="bold">AGENTS.md</text>
+<text x="470" y="148" font-size="12" fill="#60739f" text-anchor="start" font-weight="normal">에이전트 규칙</text>
+<rect x="450" y="180" width="300" height="62" rx="8" fill="#f4f6fa" stroke="#e5e9f0" stroke-width="1.5"/>
+<text x="470" y="206" font-size="14" fill="#222939" text-anchor="start" font-weight="bold">스크립트·CI</text>
+<text x="470" y="228" font-size="12" fill="#60739f" text-anchor="start" font-weight="normal">빌드·테스트·린트 관문</text>
+<rect x="450" y="260" width="300" height="62" rx="8" fill="#f4f6fa" stroke="#e5e9f0" stroke-width="1.5"/>
+<text x="470" y="286" font-size="14" fill="#222939" text-anchor="start" font-weight="bold">커밋·PR</text>
+<text x="470" y="308" font-size="12" fill="#60739f" text-anchor="start" font-weight="normal">결정 이유와 리뷰 기록</text>
+<g class="s1">
+<rect x="250" y="360" width="300" height="30" rx="6" fill="#fff8ec" stroke="#c77700" stroke-width="1.5"/>
+<text x="400" y="380" font-size="13" fill="#8a5300" text-anchor="middle" font-weight="bold">① 도구 종료 발표</text>
+</g>
+<g class="s2">
+<rect x="50" y="100" width="300" height="62" rx="8" fill="#fdecec" stroke="#d23f3f" stroke-width="2"/>
+<text x="70" y="126" font-size="14" fill="#d23f3f" text-anchor="start" font-weight="bold">세션 기록</text>
+<text x="70" y="148" font-size="12" fill="#60739f" text-anchor="start" font-weight="normal">프롬프트·계획·활동 로그</text>
+<text x="330" y="126" font-size="12" fill="#d23f3f" text-anchor="end" font-weight="bold">내보내기만 가능</text>
+<rect x="50" y="180" width="300" height="62" rx="8" fill="#fdecec" stroke="#d23f3f" stroke-width="2"/>
+<text x="70" y="206" font-size="14" fill="#d23f3f" text-anchor="start" font-weight="bold">도구 설정</text>
+<text x="70" y="228" font-size="12" fill="#60739f" text-anchor="start" font-weight="normal">환경 변수·셋업 스크립트·메모리</text>
+<text x="330" y="206" font-size="12" fill="#d23f3f" text-anchor="end" font-weight="bold">내보내기만 가능</text>
+<rect x="50" y="260" width="300" height="62" rx="8" fill="#fdecec" stroke="#d23f3f" stroke-width="2"/>
+<text x="70" y="286" font-size="14" fill="#d23f3f" text-anchor="start" font-weight="bold">고유 연동</text>
+<text x="70" y="308" font-size="12" fill="#60739f" text-anchor="start" font-weight="normal">예약 작업·클라우드 실행 환경</text>
+<text x="330" y="286" font-size="12" fill="#d23f3f" text-anchor="end" font-weight="bold">다시 만들어야 함</text>
+</g>
+<g class="s3">
+<rect x="450" y="100" width="300" height="62" rx="8" fill="#eaf6ef" stroke="#1f8a4c" stroke-width="2"/>
+<text x="470" y="126" font-size="14" fill="#1f8a4c" text-anchor="start" font-weight="bold">AGENTS.md</text>
+<text x="470" y="148" font-size="12" fill="#60739f" text-anchor="start" font-weight="normal">에이전트 규칙</text>
+<text x="730" y="126" font-size="12" fill="#1f8a4c" text-anchor="end" font-weight="bold">그대로 남음</text>
+<rect x="450" y="180" width="300" height="62" rx="8" fill="#eaf6ef" stroke="#1f8a4c" stroke-width="2"/>
+<text x="470" y="206" font-size="14" fill="#1f8a4c" text-anchor="start" font-weight="bold">스크립트·CI</text>
+<text x="470" y="228" font-size="12" fill="#60739f" text-anchor="start" font-weight="normal">빌드·테스트·린트 관문</text>
+<text x="730" y="206" font-size="12" fill="#1f8a4c" text-anchor="end" font-weight="bold">그대로 남음</text>
+<rect x="450" y="260" width="300" height="62" rx="8" fill="#eaf6ef" stroke="#1f8a4c" stroke-width="2"/>
+<text x="470" y="286" font-size="14" fill="#1f8a4c" text-anchor="start" font-weight="bold">커밋·PR</text>
+<text x="470" y="308" font-size="12" fill="#60739f" text-anchor="start" font-weight="normal">결정 이유와 리뷰 기록</text>
+<text x="730" y="286" font-size="12" fill="#1f8a4c" text-anchor="end" font-weight="bold">그대로 남음</text>
+</g>
+<g class="s4">
+<rect x="250" y="360" width="300" height="30" rx="6" fill="#eaf6ef" stroke="#1f8a4c" stroke-width="1.5"/>
+<text x="400" y="380" font-size="13" fill="#1f8a4c" text-anchor="middle" font-weight="bold">② 다음 도구는 저장소에서 다시 시작</text>
+</g>
+</svg>
