@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" font-family="'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+<style>
+.s1, .s2, .s3, .s4 { animation: 10s ease-out infinite; }
+.s1 { animation-name: s1; }
+.s2 { animation-name: s2; }
+.s3 { animation-name: s3; }
+.s4 { animation-name: s4; }
+@keyframes s1 { 0% { opacity: 0; } 4% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+@keyframes s2 { 0%, 20% { opacity: 0; } 24% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+@keyframes s3 { 0%, 40% { opacity: 0; } 44% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+@keyframes s4 { 0%, 60% { opacity: 0; } 64% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) { .s1, .s2, .s3, .s4 { animation: none; } }
+</style>
+<defs>
+<marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#60739f"/></marker>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d23f3f"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f8a4c"/></marker>
+<marker id="ae" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2337ff"/></marker>
+</defs>
+<rect width="800" height="400" fill="#fff"/>
+<text x="400" y="30" font-size="16" fill="#222939" text-anchor="middle" font-weight="bold">같은 에이전트 잡, 이벤트에 따라 읽는 설정이 갈린다</text>
+<text x="95" y="70" font-size="13" fill="#60739f" text-anchor="middle" font-weight="bold">이벤트</text>
+<text x="290" y="70" font-size="13" fill="#60739f" text-anchor="middle" font-weight="bold">신뢰 결정</text>
+<text x="500" y="70" font-size="13" fill="#60739f" text-anchor="middle" font-weight="bold">저장소 .codex 설정·MCP</text>
+<text x="695" y="70" font-size="13" fill="#60739f" text-anchor="middle" font-weight="bold">CI가 넣은 설정</text>
+<g class="s1">
+<rect x="20" y="118" width="150" height="64" rx="8" fill="#f4f6fa" stroke="#e5e9f0" stroke-width="1.5"/>
+<text x="95" y="146" font-size="14" fill="#222939" text-anchor="middle" font-weight="bold">main push</text>
+<text x="95" y="168" font-size="12" fill="#60739f" text-anchor="middle" font-weight="normal">리뷰를 거친 코드</text>
+</g>
+<g class="s2">
+<line x1="172" y1="150" x2="208" y2="150" stroke="#60739f" stroke-width="1.5" marker-end="url(#ab)"/>
+<rect x="210" y="126" width="160" height="48" rx="8" fill="#f5f7ff" stroke="#2337ff" stroke-width="1.5"/>
+<text x="290" y="155" font-size="13" fill="#2337ff" text-anchor="middle" font-weight="bold">codex exec --trust</text>
+</g>
+<g class="s3">
+<line x1="372" y1="150" x2="408" y2="150" stroke="#1f8a4c" stroke-width="2" marker-end="url(#ag)"/>
+<rect x="410" y="126" width="180" height="48" rx="8" fill="#eaf6ef" stroke="#1f8a4c" stroke-width="2"/>
+<text x="500" y="155" font-size="14" fill="#1f8a4c" text-anchor="middle" font-weight="bold">읽음</text>
+</g>
+<g class="s4">
+<line x1="592" y1="150" x2="618" y2="150" stroke="#60739f" stroke-width="1.5" marker-end="url(#ab)"/>
+<rect x="620" y="126" width="150" height="48" rx="8" fill="#eaf6ef" stroke="#1f8a4c" stroke-width="2"/>
+<text x="695" y="155" font-size="14" fill="#1f8a4c" text-anchor="middle" font-weight="bold">항상 읽음</text>
+</g>
+<g class="s1">
+<rect x="20" y="258" width="150" height="64" rx="8" fill="#f4f6fa" stroke="#e5e9f0" stroke-width="1.5"/>
+<text x="95" y="286" font-size="14" fill="#222939" text-anchor="middle" font-weight="bold">포크 PR</text>
+<text x="95" y="308" font-size="12" fill="#60739f" text-anchor="middle" font-weight="normal">PR 작성자가 쓴 코드</text>
+</g>
+<g class="s2">
+<line x1="172" y1="290" x2="208" y2="290" stroke="#60739f" stroke-width="1.5" marker-end="url(#ab)"/>
+<rect x="210" y="266" width="160" height="48" rx="8" fill="#f5f7ff" stroke="#2337ff" stroke-width="1.5"/>
+<text x="290" y="295" font-size="13" fill="#2337ff" text-anchor="middle" font-weight="bold">codex exec</text>
+</g>
+<g class="s3">
+<line x1="372" y1="290" x2="408" y2="290" stroke="#d23f3f" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="410" y="266" width="180" height="48" rx="8" fill="#fdecec" stroke="#d23f3f" stroke-width="2"/>
+<text x="500" y="295" font-size="14" fill="#d23f3f" text-anchor="middle" font-weight="bold">건너뜀</text>
+</g>
+<g class="s4">
+<line x1="592" y1="290" x2="618" y2="290" stroke="#60739f" stroke-width="1.5" marker-end="url(#ab)"/>
+<rect x="620" y="266" width="150" height="48" rx="8" fill="#eaf6ef" stroke="#1f8a4c" stroke-width="2"/>
+<text x="695" y="295" font-size="14" fill="#1f8a4c" text-anchor="middle" font-weight="bold">항상 읽음</text>
+</g>
+<g class="s3">
+<text x="500" y="345" font-size="13" fill="#d23f3f" text-anchor="middle" font-weight="normal">PR이 넣은 MCP·훅은 실행 안 됨</text>
+</g>
+<g class="s4">
+<text x="695" y="345" font-size="12" fill="#1f8a4c" text-anchor="middle" font-weight="normal">CODEX_HOME의 config.toml</text>
+<text x="400" y="380" font-size="13" fill="#8a5300" text-anchor="middle" font-weight="bold">AGENTS.md 지시문은 신뢰와 별개로 읽히므로 입력으로 의심한다</text>
+</g>
+</svg>
