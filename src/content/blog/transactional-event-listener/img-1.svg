@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 380" font-family="'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+<style>
+.s1, .s2, .s3, .s4, .s5 { animation: 10s ease-out infinite; }
+.s1 { animation-name: s1; }
+.s2 { animation-name: s2; }
+.s3 { animation-name: s3; }
+.s4 { animation-name: s4; }
+.s5 { animation-name: s5; }
+@keyframes s1 { 0% { opacity: 0; } 4% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+@keyframes s2 { 0%, 15% { opacity: 0; } 19% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+@keyframes s3 { 0%, 30% { opacity: 0; } 34% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+@keyframes s4 { 0%, 45% { opacity: 0; } 49% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+@keyframes s5 { 0%, 60% { opacity: 0; } 64% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) { .s1, .s2, .s3, .s4, .s5 { animation: none; } }
+</style>
+<defs>
+<marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#60739f"/></marker>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d23f3f"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f8a4c"/></marker>
+<marker id="ae" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2337ff"/></marker>
+</defs>
+<rect width="800" height="380" fill="#fff"/>
+<text x="400" y="30" font-size="16" fill="#222939" text-anchor="middle" font-weight="bold">리스너는 커밋 선을 기준으로 앞뒤에서 실행된다</text>
+<line x1="40" y1="110" x2="770" y2="110" stroke="#60739f" stroke-width="2" marker-end="url(#ab)"/>
+<text x="40" y="96" font-size="12" fill="#60739f" text-anchor="start" font-weight="normal">원래 트랜잭션 (주문 저장)</text>
+<line x1="430" y1="60" x2="430" y2="350" stroke="#2337ff" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="430" y="56" font-size="13" fill="#2337ff" text-anchor="middle" font-weight="bold">커밋</text>
+<g class="s1">
+<circle cx="150" cy="110" r="7" fill="#222939"/><rect x="70" y="140" width="170" height="52" rx="8" fill="#f4f6fa" stroke="#e5e9f0" stroke-width="1.5"/>
+<text x="155" y="162" font-size="13" fill="#222939" text-anchor="middle" font-weight="bold">① save + publishEvent</text>
+<text x="155" y="182" font-size="12" fill="#60739f" text-anchor="middle" font-weight="normal">이벤트는 등록만 됨</text>
+</g>
+<g class="s2">
+<circle cx="330" cy="110" r="7" fill="#c77700"/><rect x="245" y="140" width="170" height="52" rx="8" fill="#fff8ec" stroke="#c77700" stroke-width="1.5"/>
+<text x="330" y="162" font-size="13" fill="#8a5300" text-anchor="middle" font-weight="bold">② BEFORE_COMMIT</text>
+<text x="330" y="182" font-size="12" fill="#8a5300" text-anchor="middle" font-weight="normal">같은 트랜잭션 안</text>
+</g>
+<g class="s3">
+<rect x="424" y="96" width="12" height="28" fill="#2337ff"/><text x="440" y="96" font-size="12" fill="#2337ff" text-anchor="start" font-weight="bold">③ 커밋 완료</text>
+</g>
+<g class="s4">
+<circle cx="540" cy="110" r="7" fill="#1f8a4c"/><rect x="455" y="140" width="175" height="52" rx="8" fill="#eaf6ef" stroke="#1f8a4c" stroke-width="1.5"/>
+<text x="542" y="162" font-size="13" fill="#1f8a4c" text-anchor="middle" font-weight="bold">④ AFTER_COMMIT</text>
+<text x="542" y="182" font-size="12" fill="#1f8a4c" text-anchor="middle" font-weight="normal">알림·캐시 삭제</text>
+<rect x="455" y="220" width="175" height="46" rx="8" fill="#fdecec" stroke="#d23f3f" stroke-width="1.5"/>
+<text x="542" y="240" font-size="13" fill="#d23f3f" text-anchor="middle" font-weight="bold">save() 그대로 → 0건</text>
+<text x="542" y="257" font-size="11" fill="#d23f3f" text-anchor="middle" font-weight="normal">커밋이 이미 끝남</text>
+<rect x="455" y="280" width="175" height="46" rx="8" fill="#eaf6ef" stroke="#1f8a4c" stroke-width="1.5"/>
+<text x="542" y="300" font-size="13" fill="#1f8a4c" text-anchor="middle" font-weight="bold">REQUIRES_NEW → 1건</text>
+<text x="542" y="317" font-size="11" fill="#1f8a4c" text-anchor="middle" font-weight="normal">새 트랜잭션에서 커밋</text>
+</g>
+<g class="s5">
+<circle cx="710" cy="110" r="7" fill="#60739f"/><rect x="650" y="140" width="120" height="52" rx="8" fill="#f4f6fa" stroke="#60739f" stroke-width="1.5"/>
+<text x="710" y="162" font-size="13" fill="#222939" text-anchor="middle" font-weight="bold">⑤ AFTER_</text>
+<text x="710" y="182" font-size="12" fill="#222939" text-anchor="middle" font-weight="bold">COMPLETION</text>
+<text x="400" y="368" font-size="13" fill="#60739f" text-anchor="middle" font-weight="normal">롤백되면 ④는 실행되지 않고 AFTER_ROLLBACK·AFTER_COMPLETION만 실행된다</text>
+</g>
+</svg>
