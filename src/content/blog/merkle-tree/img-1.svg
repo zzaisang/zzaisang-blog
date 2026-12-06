@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" font-family="'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+<style>
+.s1, .s2, .s3, .s4, .s5 { animation: 10s ease-out infinite; }
+.s1 { animation-name: s1; }
+.s2 { animation-name: s2; }
+.s3 { animation-name: s3; }
+.s4 { animation-name: s4; }
+.s5 { animation-name: s5; }
+@keyframes s1 { 0% { opacity: 0; } 4% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+@keyframes s2 { 0%, 15% { opacity: 0; } 19% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+@keyframes s3 { 0%, 30% { opacity: 0; } 34% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+@keyframes s4 { 0%, 45% { opacity: 0; } 49% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+@keyframes s5 { 0%, 60% { opacity: 0; } 64% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) { .s1, .s2, .s3, .s4, .s5 { animation: none; } }
+</style>
+<defs>
+<marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#60739f"/></marker>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d23f3f"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f8a4c"/></marker>
+<marker id="ae" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2337ff"/></marker>
+</defs>
+<rect width="800" height="440" fill="#fff"/>
+<text x="400" y="30" font-size="16" fill="#222939" text-anchor="middle" font-weight="bold">리프 4의 행 하나가 바뀌었을 때, 비교는 다른 쪽으로만 내려간다</text>
+<line x1="117" y1="277.0" x2="70" y2="333.0" stroke="#c9d0dc" stroke-width="1.5"/>
+<line x1="117" y1="277.0" x2="164" y2="333.0" stroke="#c9d0dc" stroke-width="1.5"/>
+<line x1="305" y1="277.0" x2="258" y2="333.0" stroke="#c9d0dc" stroke-width="1.5"/>
+<line x1="305" y1="277.0" x2="352" y2="333.0" stroke="#c9d0dc" stroke-width="1.5"/>
+<line x1="493" y1="277.0" x2="446" y2="333.0" stroke="#c9d0dc" stroke-width="1.5"/>
+<line x1="493" y1="277.0" x2="540" y2="333.0" stroke="#c9d0dc" stroke-width="1.5"/>
+<line x1="681" y1="277.0" x2="634" y2="333.0" stroke="#c9d0dc" stroke-width="1.5"/>
+<line x1="681" y1="277.0" x2="728" y2="333.0" stroke="#c9d0dc" stroke-width="1.5"/>
+<line x1="211" y1="187.0" x2="117" y2="243.0" stroke="#c9d0dc" stroke-width="1.5"/>
+<line x1="211" y1="187.0" x2="305" y2="243.0" stroke="#c9d0dc" stroke-width="1.5"/>
+<line x1="587" y1="187.0" x2="493" y2="243.0" stroke="#c9d0dc" stroke-width="1.5"/>
+<line x1="587" y1="187.0" x2="681" y2="243.0" stroke="#c9d0dc" stroke-width="1.5"/>
+<line x1="399" y1="97.0" x2="211" y2="153.0" stroke="#c9d0dc" stroke-width="1.5"/>
+<line x1="399" y1="97.0" x2="587" y2="153.0" stroke="#c9d0dc" stroke-width="1.5"/>
+<rect x="364.0" y="63.0" width="70" height="34" rx="6" fill="#f4f6fa" stroke="#e5e9f0" stroke-width="1.5"/>
+<text x="399" y="85" font-size="13" fill="#222939" text-anchor="middle" font-weight="normal">루트</text>
+<rect x="176.0" y="153.0" width="70" height="34" rx="6" fill="#f4f6fa" stroke="#e5e9f0" stroke-width="1.5"/>
+<text x="211" y="175" font-size="13" fill="#222939" text-anchor="middle" font-weight="normal">해시</text>
+<rect x="552.0" y="153.0" width="70" height="34" rx="6" fill="#f4f6fa" stroke="#e5e9f0" stroke-width="1.5"/>
+<text x="587" y="175" font-size="13" fill="#222939" text-anchor="middle" font-weight="normal">해시</text>
+<rect x="82.0" y="243.0" width="70" height="34" rx="6" fill="#f4f6fa" stroke="#e5e9f0" stroke-width="1.5"/>
+<text x="117" y="265" font-size="13" fill="#222939" text-anchor="middle" font-weight="normal">해시</text>
+<rect x="270.0" y="243.0" width="70" height="34" rx="6" fill="#f4f6fa" stroke="#e5e9f0" stroke-width="1.5"/>
+<text x="305" y="265" font-size="13" fill="#222939" text-anchor="middle" font-weight="normal">해시</text>
+<rect x="458.0" y="243.0" width="70" height="34" rx="6" fill="#f4f6fa" stroke="#e5e9f0" stroke-width="1.5"/>
+<text x="493" y="265" font-size="13" fill="#222939" text-anchor="middle" font-weight="normal">해시</text>
+<rect x="646.0" y="243.0" width="70" height="34" rx="6" fill="#f4f6fa" stroke="#e5e9f0" stroke-width="1.5"/>
+<text x="681" y="265" font-size="13" fill="#222939" text-anchor="middle" font-weight="normal">해시</text>
+<rect x="35.0" y="333.0" width="70" height="34" rx="6" fill="#f4f6fa" stroke="#e5e9f0" stroke-width="1.5"/>
+<text x="70" y="355" font-size="13" fill="#222939" text-anchor="middle" font-weight="normal">리프 0</text>
+<rect x="129.0" y="333.0" width="70" height="34" rx="6" fill="#f4f6fa" stroke="#e5e9f0" stroke-width="1.5"/>
+<text x="164" y="355" font-size="13" fill="#222939" text-anchor="middle" font-weight="normal">리프 1</text>
+<rect x="223.0" y="333.0" width="70" height="34" rx="6" fill="#f4f6fa" stroke="#e5e9f0" stroke-width="1.5"/>
+<text x="258" y="355" font-size="13" fill="#222939" text-anchor="middle" font-weight="normal">리프 2</text>
+<rect x="317.0" y="333.0" width="70" height="34" rx="6" fill="#f4f6fa" stroke="#e5e9f0" stroke-width="1.5"/>
+<text x="352" y="355" font-size="13" fill="#222939" text-anchor="middle" font-weight="normal">리프 3</text>
+<rect x="411.0" y="333.0" width="70" height="34" rx="6" fill="#f4f6fa" stroke="#e5e9f0" stroke-width="1.5"/>
+<text x="446" y="355" font-size="13" fill="#222939" text-anchor="middle" font-weight="normal">리프 4</text>
+<rect x="505.0" y="333.0" width="70" height="34" rx="6" fill="#f4f6fa" stroke="#e5e9f0" stroke-width="1.5"/>
+<text x="540" y="355" font-size="13" fill="#222939" text-anchor="middle" font-weight="normal">리프 5</text>
+<rect x="599.0" y="333.0" width="70" height="34" rx="6" fill="#f4f6fa" stroke="#e5e9f0" stroke-width="1.5"/>
+<text x="634" y="355" font-size="13" fill="#222939" text-anchor="middle" font-weight="normal">리프 6</text>
+<rect x="693.0" y="333.0" width="70" height="34" rx="6" fill="#f4f6fa" stroke="#e5e9f0" stroke-width="1.5"/>
+<text x="728" y="355" font-size="13" fill="#222939" text-anchor="middle" font-weight="normal">리프 7</text>
+<text x="70" y="384" font-size="11" fill="#60739f" text-anchor="middle" font-weight="normal">0,000~</text>
+<text x="164" y="384" font-size="11" fill="#60739f" text-anchor="middle" font-weight="normal">1,000~</text>
+<text x="258" y="384" font-size="11" fill="#60739f" text-anchor="middle" font-weight="normal">2,000~</text>
+<text x="352" y="384" font-size="11" fill="#60739f" text-anchor="middle" font-weight="normal">3,000~</text>
+<text x="446" y="384" font-size="11" fill="#60739f" text-anchor="middle" font-weight="normal">4,000~</text>
+<text x="540" y="384" font-size="11" fill="#60739f" text-anchor="middle" font-weight="normal">5,000~</text>
+<text x="634" y="384" font-size="11" fill="#60739f" text-anchor="middle" font-weight="normal">6,000~</text>
+<text x="728" y="384" font-size="11" fill="#60739f" text-anchor="middle" font-weight="normal">7,000~</text>
+<g class="s1">
+<rect x="411.0" y="333.0" width="70" height="34" rx="6" fill="#fdecec" stroke="#d23f3f" stroke-width="2.5"/>
+<text x="446" y="355" font-size="13" fill="#d23f3f" text-anchor="middle" font-weight="bold">리프 4</text>
+<text x="446" y="404" font-size="12" fill="#d23f3f" text-anchor="middle" font-weight="normal">① 4,321번 행 변경</text>
+</g>
+<g class="s2">
+<rect x="458.0" y="243.0" width="70" height="34" rx="6" fill="#fdecec" stroke="#d23f3f" stroke-width="2.5"/>
+<text x="493" y="265" font-size="13" fill="#d23f3f" text-anchor="middle" font-weight="bold">해시</text>
+<rect x="552.0" y="153.0" width="70" height="34" rx="6" fill="#fdecec" stroke="#d23f3f" stroke-width="2.5"/>
+<text x="587" y="175" font-size="13" fill="#d23f3f" text-anchor="middle" font-weight="bold">해시</text>
+<line x1="446" y1="333.0" x2="493" y2="277.0" stroke="#d23f3f" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="493" y1="243.0" x2="587" y2="187.0" stroke="#d23f3f" stroke-width="2" marker-end="url(#ar)"/>
+<text x="637" y="218" font-size="12" fill="#d23f3f" text-anchor="start" font-weight="normal">② 경로 해시가 모두 바뀜</text>
+</g>
+<g class="s3">
+<line x1="587" y1="153.0" x2="399" y2="97.0" stroke="#d23f3f" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="364.0" y="63.0" width="70" height="34" rx="6" fill="#fdecec" stroke="#d23f3f" stroke-width="2.5"/>
+<text x="399" y="85" font-size="13" fill="#d23f3f" text-anchor="middle" font-weight="bold">루트</text>
+<text x="447" y="85" font-size="13" fill="#d23f3f" text-anchor="start" font-weight="bold">③ 루트 비교: 다름</text>
+</g>
+<g class="s4">
+<rect x="176.0" y="153.0" width="70" height="34" rx="6" fill="#eaf6ef" stroke="#1f8a4c" stroke-width="2"/>
+<text x="211" y="175" font-size="13" fill="#1f8a4c" text-anchor="middle" font-weight="bold">같음</text>
+<rect x="646.0" y="243.0" width="70" height="34" rx="6" fill="#eaf6ef" stroke="#1f8a4c" stroke-width="2"/>
+<text x="681" y="265" font-size="13" fill="#1f8a4c" text-anchor="middle" font-weight="bold">같음</text>
+<rect x="505.0" y="333.0" width="70" height="34" rx="6" fill="#eaf6ef" stroke="#1f8a4c" stroke-width="2"/>
+<text x="540" y="355" font-size="13" fill="#1f8a4c" text-anchor="middle" font-weight="bold">같음</text>
+<text x="211" y="218" font-size="12" fill="#1f8a4c" text-anchor="middle" font-weight="normal">④ 같은 쪽은 아래를 보지 않음</text>
+</g>
+<g class="s5">
+<rect x="190" y="394" width="420" height="32" rx="8" fill="#f5f7ff" stroke="#2337ff" stroke-width="1.5"/>
+<text x="400" y="415" font-size="13" fill="#2337ff" text-anchor="middle" font-weight="bold">⑤ 비교한 노드 7개 → 리프 4 구간(4,000~4,999)만 행 단위 비교</text>
+</g>
+</svg>
