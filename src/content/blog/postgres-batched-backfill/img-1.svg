@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" font-family="'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+<style>
+.s1, .s2, .s3, .s4 { animation: 10s ease-out infinite; }
+.s1 { animation-name: s1; }
+.s2 { animation-name: s2; }
+.s3 { animation-name: s3; }
+.s4 { animation-name: s4; }
+@keyframes s1 { 0% { opacity: 0; } 4% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+@keyframes s2 { 0%, 20% { opacity: 0; } 24% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+@keyframes s3 { 0%, 40% { opacity: 0; } 44% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+@keyframes s4 { 0%, 60% { opacity: 0; } 64% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .s1, .s2, .s3, .s4 { animation: none; } }
+</style>
+<defs><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#60739f"/></marker></defs>
+<rect width="800" height="400" fill="#fff"/>
+<text x="400" y="30" font-size="16" fill="#222939" text-anchor="middle" font-weight="bold">같은 백필, 트랜잭션 하나 vs 짧은 트랜잭션 여러 개</text>
+<line x1="170" y1="360" x2="760" y2="360" stroke="#60739f" stroke-width="1.2" marker-end="url(#ab)"/>
+<text x="760" y="382" font-size="12" fill="#60739f" text-anchor="end">시간</text>
+<text x="40" y="92" font-size="14" fill="#222939" font-weight="bold">한 방 UPDATE</text>
+<text x="40" y="112" font-size="12" fill="#60739f">트랜잭션 1개</text>
+<g class="s1"><rect x="170" y="76" width="560" height="36" rx="4" fill="#fdecec" stroke="#d23f3f" stroke-width="1.5"/>
+<text x="450" y="99" font-size="13" fill="#d23f3f" text-anchor="middle">① 전체 행 UPDATE: 행 락·dead tuple·WAL이 커밋까지 쌓인다</text></g>
+<g class="s2"><text x="40" y="160" font-size="12" fill="#60739f">같은 행 쓰기 요청</text>
+<rect x="260" y="146" width="470" height="20" rx="3" fill="#fff8ec" stroke="#c77700"/>
+<text x="495" y="160" font-size="12" fill="#8a5300" text-anchor="middle">② 커밋될 때까지 대기</text></g>
+<line x1="40" y1="196" x2="760" y2="196" stroke="#e5e9f0"/>
+<text x="40" y="242" font-size="14" fill="#222939" font-weight="bold">배치 UPDATE</text>
+<text x="40" y="262" font-size="12" fill="#60739f">5,000행씩 커밋</text>
+<g class="s3">
+<rect x="170" y="226" width="62" height="36" rx="4" fill="#eaf6ef" stroke="#1f8a4c" stroke-width="1.5"/>
+<text x="201" y="249" font-size="12" fill="#1f8a4c" text-anchor="middle">커밋</text>
+<rect x="266" y="226" width="62" height="36" rx="4" fill="#eaf6ef" stroke="#1f8a4c" stroke-width="1.5"/>
+<text x="297" y="249" font-size="12" fill="#1f8a4c" text-anchor="middle">커밋</text>
+<rect x="362" y="226" width="62" height="36" rx="4" fill="#eaf6ef" stroke="#1f8a4c" stroke-width="1.5"/>
+<text x="393" y="249" font-size="12" fill="#1f8a4c" text-anchor="middle">커밋</text>
+<rect x="458" y="226" width="62" height="36" rx="4" fill="#eaf6ef" stroke="#1f8a4c" stroke-width="1.5"/>
+<text x="489" y="249" font-size="12" fill="#1f8a4c" text-anchor="middle">커밋</text>
+<rect x="554" y="226" width="62" height="36" rx="4" fill="#eaf6ef" stroke="#1f8a4c" stroke-width="1.5"/>
+<text x="585" y="249" font-size="12" fill="#1f8a4c" text-anchor="middle">커밋</text>
+<rect x="650" y="226" width="62" height="36" rx="4" fill="#eaf6ef" stroke="#1f8a4c" stroke-width="1.5"/>
+<text x="681" y="249" font-size="12" fill="#1f8a4c" text-anchor="middle">커밋</text>
+<text x="450" y="290" font-size="13" fill="#1f8a4c" text-anchor="middle">③ 배치마다 커밋: 락은 배치 하나 동안만 잡힌다</text></g>
+<g class="s4">
+<rect x="237" y="232" width="24" height="24" rx="3" fill="#f4f6fa" stroke="#60739f" stroke-dasharray="3 2"/>
+<rect x="333" y="232" width="24" height="24" rx="3" fill="#f4f6fa" stroke="#60739f" stroke-dasharray="3 2"/>
+<rect x="429" y="232" width="24" height="24" rx="3" fill="#f4f6fa" stroke="#60739f" stroke-dasharray="3 2"/>
+<rect x="525" y="232" width="24" height="24" rx="3" fill="#f4f6fa" stroke="#60739f" stroke-dasharray="3 2"/>
+<rect x="621" y="232" width="24" height="24" rx="3" fill="#f4f6fa" stroke="#60739f" stroke-dasharray="3 2"/>
+<text x="450" y="322" font-size="13" fill="#60739f" text-anchor="middle">④ 배치 사이 대기: 다른 요청이 끼어들고, autovacuum이 끝난 배치를 치운다</text></g>
+</svg>
