@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 380" font-family="'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+<style>
+.s1, .s2, .s3, .s4 { animation: 10s ease-out infinite; }
+.s1 { animation-name: s1; }
+.s2 { animation-name: s2; }
+.s3 { animation-name: s3; }
+.s4 { animation-name: s4; }
+@keyframes s1 { 0% { opacity: 0; } 4% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+@keyframes s2 { 0%, 20% { opacity: 0; } 24% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+@keyframes s3 { 0%, 40% { opacity: 0; } 44% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+@keyframes s4 { 0%, 60% { opacity: 0; } 64% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .s1, .s2, .s3, .s4 { animation: none; } }
+</style>
+<rect width="800" height="380" fill="#fff"/>
+<text x="400" y="30" font-size="16" fill="#222939" text-anchor="middle" font-weight="bold">1M 창이어도 자동 압축은 약 400K에서 일어난다</text>
+<rect x="80" y="70" width="640" height="40" rx="4" fill="#f4f6fa" stroke="#c9d0dc"/>
+<text x="80" y="58" font-size="12" fill="#60739f" text-anchor="middle">0</text>
+<text x="336.0" y="58" font-size="12" fill="#60739f" text-anchor="middle">400K</text>
+<text x="720" y="58" font-size="12" fill="#60739f" text-anchor="end">1M (창 크기)</text>
+<g class="s1"><rect x="80" y="70" width="256.0" height="40" rx="4" fill="#f5f7ff" stroke="#2337ff" stroke-width="1.5"/>
+<text x="208.0" y="95" font-size="13" fill="#2337ff" text-anchor="middle">① 대화·도구 결과가 쌓인다</text></g>
+<g class="s2"><line x1="698.88" y1="64" x2="698.88" y2="150" stroke="#60739f" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="698.88" y="170" font-size="12" fill="#60739f" text-anchor="end">② 이전: 1M 한도 직전에 압축</text></g>
+<g class="s3"><line x1="336.0" y1="64" x2="336.0" y2="150" stroke="#d23f3f" stroke-width="2.5"/>
+<text x="336.0" y="170" font-size="13" fill="#d23f3f" text-anchor="middle" font-weight="bold">③ 2.1.334 이후: 약 400K에서 압축</text></g>
+<line x1="40" y1="196" x2="760" y2="196" stroke="#e5e9f0"/>
+<g class="s4">
+<text x="40" y="228" font-size="13" fill="#222939" font-weight="bold">④ 압축 뒤</text>
+<rect x="80" y="244" width="640" height="40" rx="4" fill="#f4f6fa" stroke="#c9d0dc"/>
+<rect x="80" y="244" width="90" height="40" rx="4" fill="#fff8ec" stroke="#c77700" stroke-width="1.5"/>
+<text x="125" y="269" font-size="13" fill="#8a5300" text-anchor="middle">요약 블록</text>
+<text x="190" y="269" font-size="13" fill="#60739f">이어지는 작업</text>
+<text x="400" y="320" font-size="13" fill="#60739f" text-anchor="middle">앞부분 400K가 요약 한 덩어리로 접힌다. 요약에 빠진 결정·제약은 사라질 수 있다</text>
+</g>
+</svg>
