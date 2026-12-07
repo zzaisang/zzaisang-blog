@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" font-family="'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+  <style>
+    /* ① "a" 입력 ② "ap" 입력 ③ 접두사 노드 아래 서브트리에서 단어 수집 */
+    .s1, .s2, .s3 { animation: 10s ease-out infinite; }
+    .s1 { animation-name: s1; } .s2 { animation-name: s2; } .s3 { animation-name: s3; }
+    @keyframes s1 { 0% { opacity: 0; } 4% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @keyframes s2 { 0%, 30% { opacity: 0; } 34% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @keyframes s3 { 0%, 60% { opacity: 0; } 64% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .s1, .s2, .s3 { animation: none; } }
+  </style>
+  <rect width="800" height="360" fill="#fff"/>
+  <text x="400" y="32" text-anchor="middle" font-size="16" font-weight="700" fill="#222939">입력 길이만큼만 내려가고, 그 아래 서브트리에서 단어를 모은다</text>
+
+  <!-- ③ 서브트리 영역 -->
+  <rect class="s3" x="370" y="52" width="360" height="262" rx="12" fill="#eaf6ef" stroke="#1f8a4c" stroke-dasharray="6 4"/>
+
+  <!-- 간선 -->
+  <g stroke="#b4bfd9" stroke-width="2">
+    <line x1="100" y1="190" x2="170" y2="190"/>
+    <line x1="210" y1="190" x2="280" y2="190"/>
+    <line x1="318" y1="180" x2="392" y2="128"/>
+    <line x1="318" y1="200" x2="392" y2="262"/>
+    <line x1="430" y1="120" x2="500" y2="120"/>
+    <line x1="538" y1="110" x2="612" y2="78"/>
+    <line x1="538" y1="130" x2="612" y2="162"/>
+  </g>
+  <!-- ①② 탐색 경로 강조 -->
+  <line class="s1" x1="100" y1="190" x2="170" y2="190" stroke="#2337ff" stroke-width="4"/>
+  <line class="s2" x1="210" y1="190" x2="280" y2="190" stroke="#2337ff" stroke-width="4"/>
+
+  <!-- 노드 -->
+  <g font-size="16" font-weight="700" text-anchor="middle" fill="#222939">
+    <circle cx="80" cy="190" r="20" fill="#f4f6fa" stroke="#60739f"/><text x="80" y="195" font-size="12" font-weight="400" fill="#60739f">root</text>
+    <circle cx="190" cy="190" r="20" fill="#f4f6fa" stroke="#60739f"/>
+    <circle class="s1" cx="190" cy="190" r="20" fill="#f5f7ff" stroke="#2337ff" stroke-width="3"/>
+    <text x="190" y="196">a</text>
+    <circle cx="300" cy="190" r="20" fill="#f4f6fa" stroke="#60739f"/>
+    <circle class="s2" cx="300" cy="190" r="20" fill="#f5f7ff" stroke="#2337ff" stroke-width="3"/>
+    <text x="300" y="196">p</text>
+    <circle cx="410" cy="120" r="20" fill="#fff" stroke="#60739f"/><text x="410" y="126">p</text>
+    <circle cx="410" cy="270" r="20" fill="#fff" stroke="#1f8a4c" stroke-width="2.5"/><text x="410" y="276">t</text>
+    <circle cx="520" cy="120" r="20" fill="#fff" stroke="#60739f"/><text x="520" y="126">l</text>
+    <circle cx="630" cy="70" r="20" fill="#fff" stroke="#1f8a4c" stroke-width="2.5"/><text x="630" y="76">e</text>
+    <circle cx="630" cy="170" r="20" fill="#fff" stroke="#1f8a4c" stroke-width="2.5"/><text x="630" y="176">y</text>
+  </g>
+  <g font-size="13" fill="#1f8a4c">
+    <text x="660" y="75">apple</text>
+    <text x="660" y="175">apply</text>
+    <text x="440" y="275">apt</text>
+  </g>
+
+  <!-- 입력 표시 -->
+  <g font-size="14" fill="#2337ff" font-weight="700">
+    <text class="s1" x="150" y="240">① 입력 "a"</text>
+    <text class="s2" x="250" y="240">② 입력 "ap"</text>
+  </g>
+  <g class="s3" font-size="14" font-weight="700" fill="#1f8a4c">
+    <text x="610" y="262" text-anchor="middle">③ 결과</text>
+    <text x="610" y="284" text-anchor="middle" font-weight="400" font-size="13">[apple, apply, apt]</text>
+  </g>
+  <text x="400" y="340" text-anchor="middle" font-size="13" fill="#60739f">초록 테두리 노드 = 단어가 끝나는 곳(isWord). 비용은 접두사 길이 + 서브트리 크기다.</text>
+</svg>
