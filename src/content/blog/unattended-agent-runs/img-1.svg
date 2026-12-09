@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 340" font-family="'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+  <style>
+    /* 무인 실행 타임라인에서 멈추는 지점 ①②③ 이 차례로 켜진다 */
+    .s1, .s2, .s3 { animation: 10s ease-out infinite; }
+    .s1 { animation-name: s1; } .s2 { animation-name: s2; } .s3 { animation-name: s3; }
+    @keyframes s1 { 0% { opacity: 0; } 4% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @keyframes s2 { 0%, 30% { opacity: 0; } 34% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @keyframes s3 { 0%, 60% { opacity: 0; } 64% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .s1, .s2, .s3 { animation: none; } }
+  </style>
+  <defs>
+    <marker id="gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#60739f"/></marker>
+  </defs>
+  <rect width="800" height="340" fill="#fff"/>
+  <text x="400" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#222939">자리를 비운 동안 무인 실행이 멈추는 세 지점</text>
+  <line x1="70" y1="100" x2="752" y2="100" stroke="#60739f" stroke-width="2" marker-end="url(#gray)"/>
+  <circle cx="80" cy="100" r="7" fill="#60739f"/>
+  <text x="80" y="76" text-anchor="middle" font-size="13" fill="#222939" font-weight="700">작업 시작</text>
+  <text x="740" y="76" text-anchor="middle" font-size="13" fill="#222939" font-weight="700">돌아옴</text>
+  <g class="s1" text-anchor="middle">
+    <circle cx="250" cy="100" r="9" fill="#eaf6ef" stroke="#1f8a4c" stroke-width="3"/>
+    <line x1="250" y1="109" x2="250" y2="150" stroke="#1f8a4c" stroke-width="2"/>
+    <rect x="165" y="150" width="170" height="140" rx="10" fill="#eaf6ef" stroke="#1f8a4c" stroke-width="2"/>
+    <text x="250" y="178" font-size="15" font-weight="700" fill="#222939">① 머신 잠자기</text>
+    <text x="250" y="204" font-size="12" fill="#d23f3f">대비 없으면: 작업 정지</text>
+    <line x1="180" y1="218" x2="320" y2="218" stroke="#e5e9f0"/>
+    <text x="250" y="244" font-size="13" fill="#222939">keep-awake (미리보기)</text>
+    <text x="250" y="270" font-size="13" font-weight="700" fill="#1f8a4c">해결</text>
+  </g>
+  <g class="s2" text-anchor="middle">
+    <circle cx="440" cy="100" r="9" fill="#fff8ec" stroke="#8a5300" stroke-width="3"/>
+    <line x1="440" y1="109" x2="440" y2="150" stroke="#8a5300" stroke-width="2"/>
+    <rect x="355" y="150" width="170" height="140" rx="10" fill="#fff8ec" stroke="#8a5300" stroke-width="2"/>
+    <text x="440" y="178" font-size="15" font-weight="700" fill="#222939">② sudo 비밀번호</text>
+    <text x="440" y="204" font-size="12" fill="#d23f3f">대비 없으면: 명령 실패</text>
+    <line x1="370" y1="218" x2="510" y2="218" stroke="#e5e9f0"/>
+    <text x="440" y="244" font-size="13" fill="#222939">채팅으로 질문</text>
+    <text x="440" y="270" font-size="13" font-weight="700" fill="#8a5300">사람이 답해야 함</text>
+  </g>
+  <g class="s3" text-anchor="middle">
+    <circle cx="630" cy="100" r="9" fill="#f5f7ff" stroke="#2337ff" stroke-width="3"/>
+    <line x1="630" y1="109" x2="630" y2="150" stroke="#2337ff" stroke-width="2"/>
+    <rect x="545" y="150" width="170" height="140" rx="10" fill="#f5f7ff" stroke="#2337ff" stroke-width="2"/>
+    <text x="630" y="178" font-size="15" font-weight="700" fill="#222939">③ 위험한 명령</text>
+    <text x="630" y="204" font-size="12" fill="#d23f3f">대비 없으면: 확인 대기</text>
+    <line x1="560" y1="218" x2="700" y2="218" stroke="#e5e9f0"/>
+    <text x="630" y="244" font-size="13" fill="#222939">Dev Container·샌드박스</text>
+    <text x="630" y="270" font-size="13" font-weight="700" fill="#2337ff">격리로 확인 부담 감소</text>
+  </g>
+  <text x="400" y="322" text-anchor="middle" font-size="13" fill="#60739f">아래 칸은 VS Code 1.148 의 대응 기능. ② 는 실패를 드러낼 뿐, 답할 사람은 여전히 필요하다.</text>
+</svg>
