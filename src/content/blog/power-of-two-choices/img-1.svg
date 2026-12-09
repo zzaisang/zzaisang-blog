@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" font-family="'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+  <style>
+    /* ① ② ③ 요청마다 무작위로 집은 두 대와 그중 덜 바쁜 쪽 */
+    .s1, .s2, .s3 { animation: 10s ease-out infinite; }
+    .s1 { animation-name: s1; } .s2 { animation-name: s2; } .s3 { animation-name: s3; }
+    @keyframes s1 { 0% { opacity: 0; } 4% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @keyframes s2 { 0%, 30% { opacity: 0; } 34% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @keyframes s3 { 0%, 60% { opacity: 0; } 64% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .s1, .s2, .s3 { animation: none; } }
+  </style>
+  <rect width="800" height="360" fill="#fff"/>
+  <text x="400" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#222939">요청마다 무작위로 두 대를 집고, in-flight 가 적은 쪽으로 보낸다</text>
+  <g font-size="12" fill="#60739f" text-anchor="middle">
+    <text x="183" y="62">S1</text>
+    <text x="263" y="62">S2</text>
+    <text x="343" y="62">S3</text>
+    <text x="423" y="62">S4</text>
+    <text x="503" y="62">S5</text>
+    <text x="583" y="62">S6</text>
+    <text x="663" y="62">S7</text>
+    <text x="743" y="62">S8</text>
+  </g>
+  <g class="s1" font-size="15" text-anchor="middle">
+    <text x="20" y="103" text-anchor="start" font-size="14" font-weight="700" fill="#222939">요청 ①</text>
+    <rect x="150" y="75" width="66" height="42" rx="8" fill="#f4f6fa" stroke="#e5e9f0"/>
+    <text x="183" y="102" fill="#60739f">2</text>
+    <rect x="230" y="75" width="66" height="42" rx="8" fill="#f5f7ff" stroke="#2337ff" stroke-width="2.5"/>
+    <text x="263" y="102" font-weight="700" fill="#2337ff">3</text>
+    <rect x="310" y="75" width="66" height="42" rx="8" fill="#f4f6fa" stroke="#e5e9f0"/>
+    <text x="343" y="102" fill="#60739f">1</text>
+    <rect x="390" y="75" width="66" height="42" rx="8" fill="#f4f6fa" stroke="#e5e9f0"/>
+    <text x="423" y="102" fill="#60739f">4</text>
+    <rect x="470" y="75" width="66" height="42" rx="8" fill="#f4f6fa" stroke="#e5e9f0"/>
+    <text x="503" y="102" fill="#60739f">2</text>
+    <rect x="550" y="75" width="66" height="42" rx="8" fill="#eaf6ef" stroke="#1f8a4c" stroke-width="2.5"/>
+    <text x="583" y="102" font-weight="700" fill="#1f8a4c">1 → 2</text>
+    <rect x="630" y="75" width="66" height="42" rx="8" fill="#f4f6fa" stroke="#e5e9f0"/>
+    <text x="663" y="102" fill="#60739f">3</text>
+    <rect x="710" y="75" width="66" height="42" rx="8" fill="#f4f6fa" stroke="#e5e9f0"/>
+    <text x="743" y="102" fill="#60739f">2</text>
+    <text x="150" y="139" text-anchor="start" font-size="13" fill="#222939">S2(3) 과 S6(1) 을 비교 → <tspan fill="#1f8a4c" font-weight="700">S6</tspan> 로 보낸다</text>
+  </g>
+  <g class="s2" font-size="15" text-anchor="middle">
+    <text x="20" y="193" text-anchor="start" font-size="14" font-weight="700" fill="#222939">요청 ②</text>
+    <rect x="150" y="165" width="66" height="42" rx="8" fill="#f4f6fa" stroke="#e5e9f0"/>
+    <text x="183" y="192" fill="#60739f">2</text>
+    <rect x="230" y="165" width="66" height="42" rx="8" fill="#f4f6fa" stroke="#e5e9f0"/>
+    <text x="263" y="192" fill="#60739f">3</text>
+    <rect x="310" y="165" width="66" height="42" rx="8" fill="#f4f6fa" stroke="#e5e9f0"/>
+    <text x="343" y="192" fill="#60739f">1</text>
+    <rect x="390" y="165" width="66" height="42" rx="8" fill="#f5f7ff" stroke="#2337ff" stroke-width="2.5"/>
+    <text x="423" y="192" font-weight="700" fill="#2337ff">4</text>
+    <rect x="470" y="165" width="66" height="42" rx="8" fill="#f4f6fa" stroke="#e5e9f0"/>
+    <text x="503" y="192" fill="#60739f">2</text>
+    <rect x="550" y="165" width="66" height="42" rx="8" fill="#f4f6fa" stroke="#e5e9f0"/>
+    <text x="583" y="192" fill="#60739f">2</text>
+    <rect x="630" y="165" width="66" height="42" rx="8" fill="#f4f6fa" stroke="#e5e9f0"/>
+    <text x="663" y="192" fill="#60739f">3</text>
+    <rect x="710" y="165" width="66" height="42" rx="8" fill="#eaf6ef" stroke="#1f8a4c" stroke-width="2.5"/>
+    <text x="743" y="192" font-weight="700" fill="#1f8a4c">2 → 3</text>
+    <text x="150" y="229" text-anchor="start" font-size="13" fill="#222939">S4(4) 과 S8(2) 을 비교 → <tspan fill="#1f8a4c" font-weight="700">S8</tspan> 로 보낸다</text>
+  </g>
+  <g class="s3" font-size="15" text-anchor="middle">
+    <text x="20" y="283" text-anchor="start" font-size="14" font-weight="700" fill="#222939">요청 ③</text>
+    <rect x="150" y="255" width="66" height="42" rx="8" fill="#f4f6fa" stroke="#e5e9f0"/>
+    <text x="183" y="282" fill="#60739f">2</text>
+    <rect x="230" y="255" width="66" height="42" rx="8" fill="#f4f6fa" stroke="#e5e9f0"/>
+    <text x="263" y="282" fill="#60739f">3</text>
+    <rect x="310" y="255" width="66" height="42" rx="8" fill="#eaf6ef" stroke="#1f8a4c" stroke-width="2.5"/>
+    <text x="343" y="282" font-weight="700" fill="#1f8a4c">1 → 2</text>
+    <rect x="390" y="255" width="66" height="42" rx="8" fill="#f4f6fa" stroke="#e5e9f0"/>
+    <text x="423" y="282" fill="#60739f">4</text>
+    <rect x="470" y="255" width="66" height="42" rx="8" fill="#f4f6fa" stroke="#e5e9f0"/>
+    <text x="503" y="282" fill="#60739f">2</text>
+    <rect x="550" y="255" width="66" height="42" rx="8" fill="#f5f7ff" stroke="#2337ff" stroke-width="2.5"/>
+    <text x="583" y="282" font-weight="700" fill="#2337ff">2</text>
+    <rect x="630" y="255" width="66" height="42" rx="8" fill="#f4f6fa" stroke="#e5e9f0"/>
+    <text x="663" y="282" fill="#60739f">3</text>
+    <rect x="710" y="255" width="66" height="42" rx="8" fill="#f4f6fa" stroke="#e5e9f0"/>
+    <text x="743" y="282" fill="#60739f">3</text>
+    <text x="150" y="319" text-anchor="start" font-size="13" fill="#222939">S3(1) 과 S6(2) 을 비교 → <tspan fill="#1f8a4c" font-weight="700">S3</tspan> 로 보낸다</text>
+  </g>
+  <text x="400" y="342" text-anchor="middle" font-size="13" fill="#60739f">숫자 = 처리 중인 요청 수(in-flight). 나머지 여섯 대는 보지 않는다.</text>
+</svg>
