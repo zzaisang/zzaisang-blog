@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 430" font-family="'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+  <rect width="800" height="430" fill="#fff"/>
+  <style>
+    .s1, .s2, .s3, .s4 { animation: 10s ease-out infinite; }
+    .s1 { animation-name: s1; } .s2 { animation-name: s2; } .s3 { animation-name: s3; } .s4 { animation-name: s4; }
+    @keyframes s1 { 0% { opacity: 0; } 4% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @keyframes s2 { 0%, 20% { opacity: 0; } 24% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @keyframes s3 { 0%, 40% { opacity: 0; } 44% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @keyframes s4 { 0%, 60% { opacity: 0; } 64% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .s1, .s2, .s3, .s4 { animation: none; } }
+  </style>
+  <defs>
+    <marker id="a-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#60739f"/></marker>
+  </defs>
+  <text x="400" y="34" text-anchor="middle" font-size="18" font-weight="700" fill="#222939">같은 순간 실패한 클라이언트 8개의 재시도 시각</text>
+  <text x="30" y="70" font-size="15" font-weight="700" fill="#d23f3f">지터 없음</text>
+  <text x="30" y="88" font-size="12" fill="#60739f">base 100ms · 1차 100ms, 2차 200ms, 3차 400ms 뒤 — 모두 같은 계산</text>
+  <line x1="110.0" y1="200" x2="770" y2="200" stroke="#60739f" stroke-width="1.5" marker-end="url(#a-gray)"/>
+  <line x1="110" y1="200" x2="110" y2="205" stroke="#60739f"/><text x="110" y="220" text-anchor="middle" font-size="11" fill="#60739f">0ms</text>
+  <line x1="172" y1="200" x2="172" y2="205" stroke="#60739f"/><text x="172" y="220" text-anchor="middle" font-size="11" fill="#60739f">100ms</text>
+  <line x1="296" y1="200" x2="296" y2="205" stroke="#60739f"/><text x="296" y="220" text-anchor="middle" font-size="11" fill="#60739f">300ms</text>
+  <line x1="544" y1="200" x2="544" y2="205" stroke="#60739f"/><text x="544" y="220" text-anchor="middle" font-size="11" fill="#60739f">700ms</text>
+  <line x1="730" y1="200" x2="730" y2="205" stroke="#60739f"/><text x="730" y="220" text-anchor="middle" font-size="11" fill="#60739f">1000ms</text>
+  <g class="s1"><text x="110" y="120" text-anchor="middle" font-size="12" font-weight="700" fill="#d23f3f">① 503</text>
+    <circle cx="110" cy="192" r="3.5" fill="#d23f3f"/>
+    <circle cx="110" cy="184" r="3.5" fill="#d23f3f"/>
+    <circle cx="110" cy="176" r="3.5" fill="#d23f3f"/>
+    <circle cx="110" cy="168" r="3.5" fill="#d23f3f"/>
+    <circle cx="110" cy="160" r="3.5" fill="#d23f3f"/>
+    <circle cx="110" cy="152" r="3.5" fill="#d23f3f"/>
+    <circle cx="110" cy="144" r="3.5" fill="#d23f3f"/>
+    <circle cx="110" cy="136" r="3.5" fill="#d23f3f"/>
+  </g>
+  <g class="s2"><text x="172" y="120" text-anchor="middle" font-size="12" font-weight="700" fill="#d23f3f">② 8개 동시</text>
+    <circle cx="172" cy="192" r="3.5" fill="#d23f3f"/>
+    <circle cx="172" cy="184" r="3.5" fill="#d23f3f"/>
+    <circle cx="172" cy="176" r="3.5" fill="#d23f3f"/>
+    <circle cx="172" cy="168" r="3.5" fill="#d23f3f"/>
+    <circle cx="172" cy="160" r="3.5" fill="#d23f3f"/>
+    <circle cx="172" cy="152" r="3.5" fill="#d23f3f"/>
+    <circle cx="172" cy="144" r="3.5" fill="#d23f3f"/>
+    <circle cx="172" cy="136" r="3.5" fill="#d23f3f"/>
+  </g>
+  <g class="s3"><text x="296" y="120" text-anchor="middle" font-size="12" font-weight="700" fill="#d23f3f">③ 8개 동시</text>
+    <circle cx="296" cy="192" r="3.5" fill="#d23f3f"/>
+    <circle cx="296" cy="184" r="3.5" fill="#d23f3f"/>
+    <circle cx="296" cy="176" r="3.5" fill="#d23f3f"/>
+    <circle cx="296" cy="168" r="3.5" fill="#d23f3f"/>
+    <circle cx="296" cy="160" r="3.5" fill="#d23f3f"/>
+    <circle cx="296" cy="152" r="3.5" fill="#d23f3f"/>
+    <circle cx="296" cy="144" r="3.5" fill="#d23f3f"/>
+    <circle cx="296" cy="136" r="3.5" fill="#d23f3f"/>
+  </g>
+  <g class="s4"><text x="544" y="120" text-anchor="middle" font-size="12" font-weight="700" fill="#d23f3f">④ 8개 동시</text>
+    <circle cx="544" cy="192" r="3.5" fill="#d23f3f"/>
+    <circle cx="544" cy="184" r="3.5" fill="#d23f3f"/>
+    <circle cx="544" cy="176" r="3.5" fill="#d23f3f"/>
+    <circle cx="544" cy="168" r="3.5" fill="#d23f3f"/>
+    <circle cx="544" cy="160" r="3.5" fill="#d23f3f"/>
+    <circle cx="544" cy="152" r="3.5" fill="#d23f3f"/>
+    <circle cx="544" cy="144" r="3.5" fill="#d23f3f"/>
+    <circle cx="544" cy="136" r="3.5" fill="#d23f3f"/>
+  </g>
+  <text x="30" y="260" font-size="15" font-weight="700" fill="#1f8a4c">Full Jitter</text>
+  <text x="30" y="278" font-size="12" fill="#60739f">같은 규칙이지만 0 ~ 백오프 사이에서 무작위로 뽑는다</text>
+  <line x1="110.0" y1="390" x2="770" y2="390" stroke="#60739f" stroke-width="1.5" marker-end="url(#a-gray)"/>
+  <line x1="110" y1="390" x2="110" y2="395" stroke="#60739f"/><text x="110" y="410" text-anchor="middle" font-size="11" fill="#60739f">0ms</text>
+  <line x1="172" y1="390" x2="172" y2="395" stroke="#60739f"/><text x="172" y="410" text-anchor="middle" font-size="11" fill="#60739f">100ms</text>
+  <line x1="296" y1="390" x2="296" y2="395" stroke="#60739f"/><text x="296" y="410" text-anchor="middle" font-size="11" fill="#60739f">300ms</text>
+  <line x1="544" y1="390" x2="544" y2="395" stroke="#60739f"/><text x="544" y="410" text-anchor="middle" font-size="11" fill="#60739f">700ms</text>
+  <line x1="730" y1="390" x2="730" y2="395" stroke="#60739f"/><text x="730" y="410" text-anchor="middle" font-size="11" fill="#60739f">1000ms</text>
+  <g class="s1"><text x="110" y="310" text-anchor="middle" font-size="12" font-weight="700" fill="#d23f3f">① 503</text>
+    <circle cx="110" cy="382" r="3.5" fill="#d23f3f"/>
+    <circle cx="110" cy="374" r="3.5" fill="#d23f3f"/>
+    <circle cx="110" cy="366" r="3.5" fill="#d23f3f"/>
+    <circle cx="110" cy="358" r="3.5" fill="#d23f3f"/>
+    <circle cx="110" cy="350" r="3.5" fill="#d23f3f"/>
+    <circle cx="110" cy="342" r="3.5" fill="#d23f3f"/>
+    <circle cx="110" cy="334" r="3.5" fill="#d23f3f"/>
+    <circle cx="110" cy="326" r="3.5" fill="#d23f3f"/>
+  </g>
+  <g class="s2">
+    <circle cx="135.4" cy="378" r="3.5" fill="#1f8a4c"/>
+    <circle cx="121.8" cy="371" r="3.5" fill="#1f8a4c"/>
+    <circle cx="141.0" cy="378" r="3.5" fill="#1f8a4c"/>
+    <circle cx="161.5" cy="371" r="3.5" fill="#1f8a4c"/>
+    <circle cx="113.7" cy="378" r="3.5" fill="#1f8a4c"/>
+    <circle cx="115.6" cy="371" r="3.5" fill="#1f8a4c"/>
+    <circle cx="152.2" cy="378" r="3.5" fill="#1f8a4c"/>
+    <circle cx="117.4" cy="371" r="3.5" fill="#1f8a4c"/>
+    <text x="173" y="378" font-size="12" font-weight="700" fill="#1f8a4c">② 흩어짐</text>
+  </g>
+  <g class="s3">
+    <circle cx="193.1" cy="356" r="3.5" fill="#1f8a4c"/>
+    <circle cx="214.2" cy="349" r="3.5" fill="#1f8a4c"/>
+    <circle cx="149.7" cy="356" r="3.5" fill="#1f8a4c"/>
+    <circle cx="241.4" cy="349" r="3.5" fill="#1f8a4c"/>
+    <circle cx="147.2" cy="356" r="3.5" fill="#1f8a4c"/>
+    <circle cx="121.2" cy="349" r="3.5" fill="#1f8a4c"/>
+    <circle cx="165.8" cy="356" r="3.5" fill="#1f8a4c"/>
+    <circle cx="186.3" cy="349" r="3.5" fill="#1f8a4c"/>
+    <text x="253" y="356" font-size="12" font-weight="700" fill="#1f8a4c">③ 흩어짐</text>
+  </g>
+  <g class="s4">
+    <circle cx="325.8" cy="334" r="3.5" fill="#1f8a4c"/>
+    <circle cx="235.9" cy="327" r="3.5" fill="#1f8a4c"/>
+    <circle cx="225.9" cy="334" r="3.5" fill="#1f8a4c"/>
+    <circle cx="270.0" cy="327" r="3.5" fill="#1f8a4c"/>
+    <circle cx="322.0" cy="334" r="3.5" fill="#1f8a4c"/>
+    <circle cx="255.7" cy="327" r="3.5" fill="#1f8a4c"/>
+    <circle cx="184.4" cy="334" r="3.5" fill="#1f8a4c"/>
+    <circle cx="365.4" cy="327" r="3.5" fill="#1f8a4c"/>
+    <text x="377" y="334" font-size="12" font-weight="700" fill="#1f8a4c">④ 흩어짐</text>
+  </g>
+</svg>
