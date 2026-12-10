@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" font-family="'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+  <rect width="800" height="400" fill="#fff"/>
+  <style>
+    .s1, .s2, .s3, .s4 { animation: 10s ease-out infinite; }
+    .s1 { animation-name: s1; } .s2 { animation-name: s2; } .s3 { animation-name: s3; } .s4 { animation-name: s4; }
+    @keyframes s1 { 0% { opacity: 0; } 4% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @keyframes s2 { 0%, 20% { opacity: 0; } 24% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @keyframes s3 { 0%, 40% { opacity: 0; } 44% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @keyframes s4 { 0%, 60% { opacity: 0; } 64% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .s1, .s2, .s3, .s4 { animation: none; } }
+  </style>
+  <defs>
+    <marker id="a-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f8a4c"/></marker>
+  </defs>
+
+  <text x="400" y="34" text-anchor="middle" font-size="18" font-weight="700" fill="#222939">샌드박스 안 명령은 자격 증명을 기본으로 읽지 못한다</text>
+
+  <!-- 샌드박스 경계 -->
+  <rect x="30" y="66" width="320" height="290" rx="12" fill="#f5f7ff" stroke="#2337ff" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="50" y="92" font-size="14" font-weight="700" fill="#2337ff">샌드박스 경계</text>
+
+  <g class="s1">
+    <rect x="60" y="176" width="260" height="70" rx="8" fill="#fff" stroke="#222939"/>
+    <text x="190" y="204" text-anchor="middle" font-size="14" font-weight="700" fill="#222939">① 에이전트가 실행한 명령</text>
+    <text x="190" y="226" text-anchor="middle" font-size="12" fill="#60739f">cat ~/.ssh/id_ed25519 · aws … · gcloud …</text>
+  </g>
+
+  <!-- 자격 증명 위치 -->
+  <rect x="520" y="86" width="250" height="56" rx="8" fill="#f4f6fa" stroke="#e5e9f0"/>
+  <text x="645" y="111" text-anchor="middle" font-size="14" font-weight="700" fill="#222939">~/.ssh</text>
+  <text x="645" y="130" text-anchor="middle" font-size="12" fill="#60739f">개인 키 (공개 키·known_hosts 제외)</text>
+  <rect x="520" y="183" width="250" height="56" rx="8" fill="#f4f6fa" stroke="#e5e9f0"/>
+  <text x="645" y="208" text-anchor="middle" font-size="14" font-weight="700" fill="#222939">~/.config/gcloud</text>
+  <text x="645" y="227" text-anchor="middle" font-size="12" fill="#60739f">클라우드 로그인</text>
+  <rect x="520" y="280" width="250" height="56" rx="8" fill="#f4f6fa" stroke="#e5e9f0"/>
+  <text x="645" y="305" text-anchor="middle" font-size="14" font-weight="700" fill="#222939">~/.aws</text>
+  <text x="645" y="324" text-anchor="middle" font-size="12" fill="#60739f">클라우드 로그인</text>
+
+  <!-- ② ~/.ssh 막힘 -->
+  <g class="s2">
+    <line x1="322" y1="196" x2="395" y2="138" stroke="#d23f3f" stroke-width="2.5"/>
+    <text x="410" y="134" text-anchor="middle" font-size="22" font-weight="700" fill="#d23f3f">✕</text>
+    <text x="440" y="114" font-size="12" font-weight="700" fill="#d23f3f">② 막힘</text>
+  </g>
+  <!-- ③ gcloud 막힘 -->
+  <g class="s3">
+    <line x1="322" y1="211" x2="395" y2="211" stroke="#d23f3f" stroke-width="2.5"/>
+    <text x="410" y="219" text-anchor="middle" font-size="22" font-weight="700" fill="#d23f3f">✕</text>
+    <text x="440" y="199" font-size="12" font-weight="700" fill="#d23f3f">③ 막힘</text>
+  </g>
+  <!-- ④ allowRead 통과 -->
+  <g class="s4">
+    <path d="M322 230 C 420 240, 430 306, 516 308" fill="none" stroke="#1f8a4c" stroke-width="3" marker-end="url(#a-green)"/>
+    <rect x="366" y="324" width="148" height="44" rx="6" fill="#eaf6ef" stroke="#1f8a4c"/>
+    <text x="440" y="343" text-anchor="middle" font-size="12" font-weight="700" fill="#1f8a4c">④ allowRead 에 적은</text>
+    <text x="440" y="359" text-anchor="middle" font-size="12" font-weight="700" fill="#1f8a4c">~/.aws 만 통과</text>
+  </g>
+
+  <text x="400" y="390" text-anchor="middle" font-size="12" fill="#60739f">npm · GitHub CLI · HTTPS Git · Docker · Kubernetes 자격 증명과 환경 변수는 기본 목록에 없다</text>
+</svg>
