@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" font-family="'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+  <rect width="800" height="400" fill="#fff"/>
+  <style>
+    .s1, .s2, .s3, .s4 { animation: 10s ease-out infinite; }
+    .s1 { animation-name: s1; } .s2 { animation-name: s2; } .s3 { animation-name: s3; } .s4 { animation-name: s4; }
+    @keyframes s1 { 0% { opacity: 0; } 4% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @keyframes s2 { 0%, 20% { opacity: 0; } 24% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @keyframes s3 { 0%, 40% { opacity: 0; } 44% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @keyframes s4 { 0%, 60% { opacity: 0; } 64% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .s1, .s2, .s3, .s4 { animation: none; } }
+  </style>
+  <defs>
+    <marker id="a-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2337ff"/></marker>
+    <marker id="a-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f8a4c"/></marker>
+    <marker id="a-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#60739f"/></marker>
+  </defs>
+
+  <text x="400" y="34" text-anchor="middle" font-size="18" font-weight="700" fill="#222939">LazyConnectionDataSourceProxy: 커넥션 획득을 첫 쿼리로 늦춘다</text>
+
+  <!-- 왼쪽: 단계 -->
+  <g class="s1">
+    <rect x="30" y="62" width="440" height="58" rx="8" fill="#f4f6fa" stroke="#e5e9f0"/>
+    <text x="50" y="88" font-size="15" font-weight="700" fill="#222939">① @Transactional(readOnly = true) 시작</text>
+    <text x="50" y="108" font-size="13" fill="#60739f">트랜잭션 매니저가 doBegin 에서 커넥션을 요청한다</text>
+  </g>
+  <g class="s2">
+    <rect x="30" y="134" width="440" height="58" rx="8" fill="#fff8ec" stroke="#c77700"/>
+    <text x="50" y="160" font-size="15" font-weight="700" fill="#8a5300">② 프록시가 가짜 커넥션만 돌려준다</text>
+    <text x="50" y="180" font-size="13" fill="#8a5300">실제 커넥션은 아직 어느 풀에서도 꺼내지 않는다</text>
+  </g>
+  <g class="s3">
+    <rect x="30" y="206" width="440" height="58" rx="8" fill="#f5f7ff" stroke="#2337ff"/>
+    <text x="50" y="232" font-size="15" font-weight="700" fill="#2337ff">③ readOnly 플래그가 올라간다</text>
+    <text x="50" y="252" font-size="13" fill="#60739f">isCurrentTransactionReadOnly() == true</text>
+  </g>
+  <g class="s4">
+    <rect x="30" y="278" width="440" height="58" rx="8" fill="#eaf6ef" stroke="#1f8a4c"/>
+    <text x="50" y="304" font-size="15" font-weight="700" fill="#1f8a4c">④ 첫 쿼리 순간 실제 커넥션 획득</text>
+    <text x="50" y="324" font-size="13" fill="#1f8a4c">이때 라우팅하므로 replica 로 간다</text>
+  </g>
+
+  <!-- 오른쪽: DB -->
+  <rect x="600" y="110" width="170" height="64" rx="10" fill="#f4f6fa" stroke="#60739f"/>
+  <text x="685" y="140" text-anchor="middle" font-size="15" font-weight="700" fill="#222939">primary</text>
+  <text x="685" y="160" text-anchor="middle" font-size="12" fill="#60739f">쓰기</text>
+  <rect x="600" y="262" width="170" height="64" rx="10" fill="#eaf6ef" stroke="#1f8a4c"/>
+  <text x="685" y="292" text-anchor="middle" font-size="15" font-weight="700" fill="#1f8a4c">replica</text>
+  <text x="685" y="312" text-anchor="middle" font-size="12" fill="#1f8a4c">읽기</text>
+
+  <g class="s2">
+    <line x1="476" y1="163" x2="590" y2="146" stroke="#60739f" stroke-width="2" stroke-dasharray="4 4"/>
+    <text x="533" y="140" text-anchor="middle" font-size="16" font-weight="700" fill="#d23f3f">✕</text>
+  </g>
+  <g class="s4">
+    <line x1="476" y1="307" x2="590" y2="296" stroke="#1f8a4c" stroke-width="3" marker-end="url(#a-green)"/>
+  </g>
+
+  <text x="400" y="378" text-anchor="middle" font-size="13" fill="#60739f">프록시가 없으면 ① 에서 바로 커넥션을 얻어 플래그가 false 인 채로 primary 로 라우팅된다</text>
+</svg>
