@@ -1,0 +1,48 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { SITE_TITLE } from '../consts';
+import { withBase } from '../utils/url';
+---
+
+<!doctype html>
+<html lang="ko">
+	<head>
+		<BaseHead
+			title={`페이지를 찾을 수 없습니다 · ${SITE_TITLE}`}
+			description="요청한 주소의 페이지가 없습니다. 글 목록이나 카테고리에서 찾아보세요."
+			noindex
+		/>
+		<style>
+			.notfound {
+				min-height: calc(100svh - 200px);
+				padding-bottom: 96px;
+			}
+			.links {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 20px;
+				font-size: 15px;
+			}
+			.links a {
+				color: var(--accent);
+			}
+		</style>
+	</head>
+	<body>
+		<Header />
+		<main class="wrap notfound">
+			<div class="page-head">
+				<h1>페이지를 찾을 수 없습니다</h1>
+				<p>주소가 바뀌었거나 없는 페이지입니다.</p>
+			</div>
+			<p class="links">
+				<a href={withBase('/')}>홈</a>
+				<a href={withBase('/blog/')}>글 전체</a>
+				<a href={withBase('/categories/')}>카테고리</a>
+			</p>
+		</main>
+		<Footer />
+	</body>
+</html>
