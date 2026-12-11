@@ -42,7 +42,7 @@ const description = CATEGORY_DESCRIPTIONS[category];
 		<Header />
 		<main class="wrap">
 			<div class="page-head">
-				<a class="back" href={withBase('/categories')}>← 카테고리</a>
+				<a class="back" href={withBase('/categories/')}>← 카테고리</a>
 				<h1>{category}</h1>
 				<p>{description ? `${description} · ` : ''}글 {page.total}개</p>
 			</div>

@@ -79,15 +79,15 @@ const personJsonLd = {
 							</a>
 						)
 					}
-					<a href={withBase('/blog')}>글 전체</a>
-					<a href={withBase('/about')}>소개</a>
+					<a href={withBase('/blog/')}>글 전체</a>
+					<a href={withBase('/about/')}>소개</a>
 				</p>
 			</section>
 
 			{
 				recentPosts.length > 0 && (
 					<PostList posts={recentPosts} describeFirst heading="최근 글">
-						<a slot="aside" class="more" href={withBase('/blog')}>
+						<a slot="aside" class="more" href={withBase('/blog/')}>
 							전체 글 보기
 						</a>
 					</PostList>
@@ -99,7 +99,7 @@ const personJsonLd = {
 					<section class="section last">
 						<div class="section-aside">
 							<h2 class="section-label">만든 것</h2>
-							<a class="more" href={withBase('/projects')}>
+							<a class="more" href={withBase('/projects/')}>
 								프로젝트 {projects.length}개
 							</a>
 						</div>
