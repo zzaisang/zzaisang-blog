@@ -6,7 +6,8 @@
 // 실제 비밀 값(토큰·API 키 등)은 절대 두지 말고 .env 를 사용하세요. (.env 는 git 에 커밋되지 않습니다)
 
 export const SITE_TITLE = 'zzaisang';
-export const SITE_DESCRIPTION = '개발과 일상을 기록하는 zzaisang의 블로그';
+export const SITE_DESCRIPTION =
+	'백엔드를 주로 하는 풀스택 엔지니어 zzaisang의 개발 블로그. 운영하다 막힌 지점과 고친 방법을 Java·Kotlin·Spring·Database·DevOps·AI 중심으로 기록합니다.';
 export const SITE_AUTHOR = 'zzaisang';
 export const SITE_LANG = 'ko';
 

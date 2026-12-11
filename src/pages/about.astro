@@ -3,18 +3,30 @@ import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import { SITE_TITLE, SOCIAL_LINKS } from '../consts';
+import { absoluteUrl, breadcrumbJsonLd, jsonLdGraph, PERSON_ID, personJsonLd } from '../utils/seo';
 
 // 카테고리·프로젝트 목록은 각 페이지에 있으므로 여기선 하는 일·연락만 둡니다.
 const contacts = SOCIAL_LINKS.filter((l) => l.href).map((l) => {
 	const isMail = l.href.startsWith('mailto:');
 	return { ...l, isMail, label: l.href.replace(/^(https?:\/\/|mailto:)/, '') };
 });
+
+// ProfilePage — 소개 페이지가 사이트 주인(Person)에 대한 페이지임을 알립니다.
+const jsonLd = jsonLdGraph(
+	{ '@type': 'ProfilePage', url: absoluteUrl('/about/'), mainEntity: { '@id': PERSON_ID } },
+	personJsonLd,
+	breadcrumbJsonLd([{ name: '소개', path: '/about/' }]),
+);
 ---
 
 <!doctype html>
 <html lang="ko">
 	<head>
-		<BaseHead title={`소개 · ${SITE_TITLE}`} description="zzaisang과 이 블로그에 대한 소개입니다." />
+		<BaseHead
+			title={`소개 · ${SITE_TITLE}`}
+			description="백엔드를 주로 하는 풀스택 엔지니어 zzaisang과 이 블로그에 대한 소개, 연락처입니다."
+			jsonLd={jsonLd}
+		/>
 		<style>
 			/* 내용이 짧아 푸터가 화면 중간에 뜨지 않도록, 헤더·푸터 높이(약 200px)를 뺀 화면 높이만큼 본문을 늘립니다. */
 			main {

@@ -5,7 +5,13 @@ import type { CollectionEntry } from 'astro:content';
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
-import { SITE_AUTHOR } from '../consts';
+import { SITE_TITLE } from '../consts';
+import {
+	absoluteFromPathname,
+	breadcrumbJsonLd,
+	jsonLdGraph,
+	personRef,
+} from '../utils/seo';
 import { withBase } from '../utils/url';
 
 // 포트폴리오 상세 전용 레이아웃. BlogPost 와 달리 광고(AdSense)·BlogPosting JSON-LD 를 넣지 않습니다.
@@ -29,28 +35,40 @@ const {
 } = Astro.props;
 const toc = headings.filter((h) => h.depth === 2);
 
-const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const canonicalURL = absoluteFromPathname(Astro.url.pathname);
 
-const jsonLd = {
-	'@context': 'https://schema.org',
+const creativeWork = {
 	'@type': 'CreativeWork',
 	name: title,
 	description: summary,
 	dateCreated: pubDate.toISOString(),
 	...(updatedDate ? { dateModified: updatedDate.toISOString() } : {}),
-	author: { '@type': 'Person', name: SITE_AUTHOR },
-	...(techStack.length ? { keywords: techStack.join(', ') } : {}),
+	author: personRef,
+	inLanguage: 'ko-KR',
+	...(techStack.length ? { keywords: techStack } : {}),
 	...(!confidential && repoUrl ? { codeRepository: repoUrl } : {}),
 	...(demoUrl ? { url: demoUrl } : {}),
-	mainEntityOfPage: canonicalURL.toString(),
-	...(heroImage ? { image: new URL(heroImage.src, canonicalURL).toString() } : {}),
+	mainEntityOfPage: canonicalURL,
+	...(heroImage ? { image: absoluteFromPathname(heroImage.src) } : {}),
 };
+const jsonLd = jsonLdGraph(
+	creativeWork,
+	breadcrumbJsonLd([
+		{ name: '프로젝트', path: '/projects/' },
+		{ name: title, path: `/projects/${Astro.params.slug}/` },
+	]),
+);
 ---
 
 <html lang="ko">
 	<head>
-		<BaseHead title={title} description={summary} image={heroImage} />
-		<script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
+		<BaseHead
+			title={`${title} · ${SITE_TITLE}`}
+			ogTitle={title}
+			description={summary}
+			image={heroImage}
+			jsonLd={jsonLd}
+		/>
 		<style>
 			/* 글 상세와 같은 2열 틀: 왼쪽 200px sticky 메타·목차, 오른쪽 본문. */
 			.post {

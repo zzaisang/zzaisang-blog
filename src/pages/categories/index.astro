@@ -5,6 +5,7 @@ import Footer from '../../components/Footer.astro';
 import Header from '../../components/Header.astro';
 import { SITE_TITLE } from '../../consts';
 import { CATEGORY_DESCRIPTIONS, categoryToSlug, sortCategories } from '../../utils/categories';
+import { breadcrumbJsonLd, jsonLdGraph } from '../../utils/seo';
 import { withBase } from '../../utils/url';
 
 const posts = await getCollection('blog');
@@ -14,12 +15,17 @@ for (const post of posts) {
 	if (cat) counts.set(cat, (counts.get(cat) ?? 0) + 1);
 }
 const categories = sortCategories([...counts.keys()]);
+const jsonLd = jsonLdGraph(breadcrumbJsonLd([{ name: '카테고리', path: '/categories/' }]));
 ---
 
 <!doctype html>
 <html lang="ko">
 	<head>
-		<BaseHead title={`카테고리 · ${SITE_TITLE}`} description="주제별로 모아 보는 글 목록" />
+		<BaseHead
+			title={`카테고리 · ${SITE_TITLE}`}
+			description={`${categories.join('·')} 주제별로 모아 보는 zzaisang 블로그 글 목록`}
+			jsonLd={jsonLd}
+		/>
 		<style>
 			.rows {
 				list-style: none;
