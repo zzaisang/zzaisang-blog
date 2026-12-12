@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 340" font-family="'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+  <style>
+    /* 같은 10초 타임라인 위에서 ①~④와 앱 종료 시점이 차례로 나타나고, 잠시 머문 뒤 반복 */
+    .s1, .s2, .s3, .s4, .s5 { animation: 10s ease-out infinite; }
+    .s1 { animation-name: s1; } .s2 { animation-name: s2; } .s3 { animation-name: s3; }
+    .s4 { animation-name: s4; } .s5 { animation-name: s5; }
+    @keyframes s1 { 0% { opacity: 0; }       4% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @keyframes s2 { 0%, 15% { opacity: 0; } 19% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @keyframes s3 { 0%, 30% { opacity: 0; } 34% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @keyframes s4 { 0%, 45% { opacity: 0; } 49% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @keyframes s5 { 0%, 60% { opacity: 0; } 64% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .s1, .s2, .s3, .s4, .s5 { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ar-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2337ff"/></marker>
+    <marker id="ar-sub" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#60739f"/></marker>
+  </defs>
+  <rect width="800" height="340" fill="#fff"/>
+
+  <!-- 시간 축 -->
+  <line x1="40" y1="250" x2="770" y2="250" stroke="#60739f" stroke-width="1.5" marker-end="url(#ar-sub)"/>
+  <text x="770" y="272" text-anchor="end" font-size="12" fill="#60739f">시간</text>
+
+  <!-- 행 라벨 -->
+  <text x="40" y="52" font-size="13" font-weight="700" fill="#222939">ALB → 태스크</text>
+  <text x="40" y="142" font-size="13" font-weight="700" fill="#222939">컨테이너(앱)</text>
+
+  <!-- 이전 상태: 새 요청 받는 중 -->
+  <rect x="40" y="62" width="80" height="36" rx="4" fill="#f4f6fa" stroke="#e5e9f0"/>
+  <text x="80" y="85" text-anchor="middle" font-size="12" fill="#60739f">새 요청</text>
+  <rect x="40" y="152" width="290" height="36" rx="4" fill="#f4f6fa" stroke="#e5e9f0"/>
+  <text x="185" y="175" text-anchor="middle" font-size="12" fill="#60739f">평소처럼 동작</text>
+
+  <!-- ① 등록 해제 -->
+  <g class="s1">
+    <line x1="120" y1="60" x2="120" y2="250" stroke="#2337ff" stroke-width="2" stroke-dasharray="4 3"/>
+    <circle cx="120" cy="250" r="4" fill="#2337ff"/>
+    <text x="120" y="292" text-anchor="middle" font-size="13" font-weight="700" fill="#2337ff">① 등록 해제</text>
+  </g>
+
+  <!-- ② 드레이닝 -->
+  <g class="s2">
+    <rect x="122" y="62" width="206" height="36" rx="4" fill="#fff8ec" stroke="#c77700"/>
+    <text x="225" y="85" text-anchor="middle" font-size="12" fill="#8a5300">기존 연결만 처리</text>
+    <text x="225" y="52" text-anchor="middle" font-size="13" font-weight="700" fill="#8a5300">② deregistration_delay</text>
+  </g>
+
+  <!-- ③ SIGTERM -->
+  <g class="s3">
+    <line x1="330" y1="60" x2="330" y2="250" stroke="#2337ff" stroke-width="2"/>
+    <circle cx="330" cy="250" r="4" fill="#2337ff"/>
+    <text x="330" y="292" text-anchor="middle" font-size="13" font-weight="700" fill="#2337ff">③ SIGTERM</text>
+  </g>
+
+  <!-- ④ stopTimeout 과 SIGKILL 한도 -->
+  <g class="s4">
+    <line x1="334" y1="224" x2="676" y2="224" stroke="#60739f" stroke-width="1.5" marker-end="url(#ar-sub)"/>
+    <text x="605" y="216" text-anchor="middle" font-size="12" fill="#60739f">stopTimeout</text>
+    <line x1="680" y1="60" x2="680" y2="250" stroke="#d23f3f" stroke-width="2.5"/>
+    <circle cx="680" cy="250" r="4" fill="#d23f3f"/>
+    <text x="680" y="292" text-anchor="middle" font-size="13" font-weight="700" fill="#d23f3f">④ SIGKILL</text>
+    <rect x="682" y="152" width="88" height="36" rx="4" fill="#fdecec"/>
+    <text x="726" y="175" text-anchor="middle" font-size="12" fill="#d23f3f">강제 종료</text>
+  </g>
+
+  <!-- 핵심: 앱 정리가 SIGKILL 선 안쪽에서 끝나는가 -->
+  <g class="s5">
+    <rect x="332" y="152" width="198" height="36" rx="4" fill="#eaf6ef" stroke="#1f8a4c" stroke-width="2"/>
+    <text x="431" y="175" text-anchor="middle" font-size="12" fill="#1f8a4c">graceful: 진행 중 요청 마무리</text>
+    <line x1="530" y1="140" x2="530" y2="250" stroke="#1f8a4c" stroke-width="2" stroke-dasharray="4 3"/>
+    <text x="530" y="132" text-anchor="middle" font-size="12" font-weight="700" fill="#1f8a4c">정상 종료</text>
+    <text x="530" y="314" text-anchor="middle" font-size="12" fill="#1f8a4c">SIGKILL보다 먼저 끝나야 한다</text>
+  </g>
+</svg>
