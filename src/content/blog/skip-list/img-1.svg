@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 470" font-family="'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+  <style>
+    /* 10초 타임라인에서 검색 단계 ①~⑥이 차례로 나타나고, 잠시 머문 뒤 반복 */
+    .s1, .s2, .s3, .s4, .s5, .s6 { animation: 10s ease-out infinite; }
+    .s1 { animation-name: s1; } .s2 { animation-name: s2; } .s3 { animation-name: s3; }
+    .s4 { animation-name: s4; } .s5 { animation-name: s5; } .s6 { animation-name: s6; }
+    @keyframes s1 { 0% { opacity: 0; } 4% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @keyframes s2 { 0%, 12% { opacity: 0; } 16% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @keyframes s3 { 0%, 24% { opacity: 0; } 28% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @keyframes s4 { 0%, 36% { opacity: 0; } 40% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @keyframes s5 { 0%, 48% { opacity: 0; } 52% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @keyframes s6 { 0%, 60% { opacity: 0; } 64% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .s1, .s2, .s3, .s4, .s5, .s6 { animation: none; } }
+  </style>
+  <defs>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9aa6bf"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2337ff"/></marker>
+  </defs>
+  <rect width="800" height="470" fill="#fff"/>
+  <text x="400" y="34" text-anchor="middle" font-size="16" font-weight="700" fill="#222939">17 찾기: 위층에서 오른쪽으로, 넘치면 한 층 아래로</text>
+  <text x="22" y="305" font-size="12" fill="#60739f">0층</text>
+  <text x="22" y="239" font-size="12" fill="#60739f">1층</text>
+  <text x="22" y="173" font-size="12" fill="#60739f">2층</text>
+  <text x="22" y="107" font-size="12" fill="#60739f">3층</text>
+  <rect x="48" y="284" width="44" height="32" rx="5" fill="#f4f6fa" stroke="#60739f"/>
+  <rect x="704" y="284" width="44" height="32" rx="5" fill="#f4f6fa" stroke="#c9d1e0"/>
+  <rect x="48" y="218" width="44" height="32" rx="5" fill="#f4f6fa" stroke="#60739f"/>
+  <rect x="704" y="218" width="44" height="32" rx="5" fill="#f4f6fa" stroke="#c9d1e0"/>
+  <rect x="48" y="152" width="44" height="32" rx="5" fill="#f4f6fa" stroke="#60739f"/>
+  <rect x="704" y="152" width="44" height="32" rx="5" fill="#f4f6fa" stroke="#c9d1e0"/>
+  <rect x="48" y="86" width="44" height="32" rx="5" fill="#f4f6fa" stroke="#60739f"/>
+  <rect x="704" y="86" width="44" height="32" rx="5" fill="#f4f6fa" stroke="#c9d1e0"/>
+  <text x="70" y="342" text-anchor="middle" font-size="12" fill="#60739f">head</text>
+  <text x="726" y="342" text-anchor="middle" font-size="12" fill="#60739f">끝</text>
+  <rect x="128" y="284" width="44" height="32" rx="5" fill="#fff" stroke="#222939"/>
+  <text x="150" y="305" text-anchor="middle" font-size="13" fill="#222939">3</text>
+  <rect x="200" y="284" width="44" height="32" rx="5" fill="#fff" stroke="#222939"/>
+  <text x="222" y="305" text-anchor="middle" font-size="13" fill="#222939">6</text>
+  <rect x="200" y="218" width="44" height="32" rx="5" fill="#fff" stroke="#222939"/>
+  <text x="222" y="239" text-anchor="middle" font-size="13" fill="#222939">6</text>
+  <rect x="272" y="284" width="44" height="32" rx="5" fill="#fff" stroke="#222939"/>
+  <text x="294" y="305" text-anchor="middle" font-size="13" fill="#222939">9</text>
+  <rect x="272" y="218" width="44" height="32" rx="5" fill="#fff" stroke="#222939"/>
+  <text x="294" y="239" text-anchor="middle" font-size="13" fill="#222939">9</text>
+  <rect x="272" y="152" width="44" height="32" rx="5" fill="#fff" stroke="#222939"/>
+  <text x="294" y="173" text-anchor="middle" font-size="13" fill="#222939">9</text>
+  <rect x="272" y="86" width="44" height="32" rx="5" fill="#fff" stroke="#222939"/>
+  <text x="294" y="107" text-anchor="middle" font-size="13" fill="#222939">9</text>
+  <rect x="344" y="284" width="44" height="32" rx="5" fill="#fff" stroke="#222939"/>
+  <text x="366" y="305" text-anchor="middle" font-size="13" fill="#222939">12</text>
+  <rect x="416" y="284" width="44" height="32" rx="5" fill="#fff" stroke="#222939"/>
+  <text x="438" y="305" text-anchor="middle" font-size="13" fill="#222939">17</text>
+  <rect x="416" y="218" width="44" height="32" rx="5" fill="#fff" stroke="#222939"/>
+  <text x="438" y="239" text-anchor="middle" font-size="13" fill="#222939">17</text>
+  <rect x="488" y="284" width="44" height="32" rx="5" fill="#fff" stroke="#222939"/>
+  <text x="510" y="305" text-anchor="middle" font-size="13" fill="#222939">19</text>
+  <rect x="488" y="218" width="44" height="32" rx="5" fill="#fff" stroke="#222939"/>
+  <text x="510" y="239" text-anchor="middle" font-size="13" fill="#222939">19</text>
+  <rect x="488" y="152" width="44" height="32" rx="5" fill="#fff" stroke="#222939"/>
+  <text x="510" y="173" text-anchor="middle" font-size="13" fill="#222939">19</text>
+  <rect x="560" y="284" width="44" height="32" rx="5" fill="#fff" stroke="#222939"/>
+  <text x="582" y="305" text-anchor="middle" font-size="13" fill="#222939">21</text>
+  <rect x="632" y="284" width="44" height="32" rx="5" fill="#fff" stroke="#222939"/>
+  <text x="654" y="305" text-anchor="middle" font-size="13" fill="#222939">25</text>
+  <rect x="632" y="218" width="44" height="32" rx="5" fill="#fff" stroke="#222939"/>
+  <text x="654" y="239" text-anchor="middle" font-size="13" fill="#222939">25</text>
+  <rect x="632" y="152" width="44" height="32" rx="5" fill="#fff" stroke="#222939"/>
+  <text x="654" y="173" text-anchor="middle" font-size="13" fill="#222939">25</text>
+  <rect x="632" y="86" width="44" height="32" rx="5" fill="#fff" stroke="#222939"/>
+  <text x="654" y="107" text-anchor="middle" font-size="13" fill="#222939">25</text>
+  <line x1="92" y1="300" x2="127" y2="300" stroke="#9aa6bf" stroke-width="1.5" marker-end="url(#g)"/>
+  <line x1="172" y1="300" x2="199" y2="300" stroke="#9aa6bf" stroke-width="1.5" marker-end="url(#g)"/>
+  <line x1="244" y1="300" x2="271" y2="300" stroke="#9aa6bf" stroke-width="1.5" marker-end="url(#g)"/>
+  <line x1="316" y1="300" x2="343" y2="300" stroke="#9aa6bf" stroke-width="1.5" marker-end="url(#g)"/>
+  <line x1="388" y1="300" x2="415" y2="300" stroke="#9aa6bf" stroke-width="1.5" marker-end="url(#g)"/>
+  <line x1="460" y1="300" x2="487" y2="300" stroke="#9aa6bf" stroke-width="1.5" marker-end="url(#g)"/>
+  <line x1="532" y1="300" x2="559" y2="300" stroke="#9aa6bf" stroke-width="1.5" marker-end="url(#g)"/>
+  <line x1="604" y1="300" x2="631" y2="300" stroke="#9aa6bf" stroke-width="1.5" marker-end="url(#g)"/>
+  <line x1="676" y1="300" x2="703" y2="300" stroke="#9aa6bf" stroke-width="1.5" marker-end="url(#g)"/>
+  <line x1="92" y1="234" x2="199" y2="234" stroke="#9aa6bf" stroke-width="1.5" marker-end="url(#g)"/>
+  <line x1="244" y1="234" x2="271" y2="234" stroke="#9aa6bf" stroke-width="1.5" marker-end="url(#g)"/>
+  <line x1="316" y1="234" x2="415" y2="234" stroke="#9aa6bf" stroke-width="1.5" marker-end="url(#g)"/>
+  <line x1="460" y1="234" x2="487" y2="234" stroke="#9aa6bf" stroke-width="1.5" marker-end="url(#g)"/>
+  <line x1="532" y1="234" x2="631" y2="234" stroke="#9aa6bf" stroke-width="1.5" marker-end="url(#g)"/>
+  <line x1="676" y1="234" x2="703" y2="234" stroke="#9aa6bf" stroke-width="1.5" marker-end="url(#g)"/>
+  <line x1="92" y1="168" x2="271" y2="168" stroke="#9aa6bf" stroke-width="1.5" marker-end="url(#g)"/>
+  <line x1="316" y1="168" x2="487" y2="168" stroke="#9aa6bf" stroke-width="1.5" marker-end="url(#g)"/>
+  <line x1="532" y1="168" x2="631" y2="168" stroke="#9aa6bf" stroke-width="1.5" marker-end="url(#g)"/>
+  <line x1="676" y1="168" x2="703" y2="168" stroke="#9aa6bf" stroke-width="1.5" marker-end="url(#g)"/>
+  <line x1="92" y1="102" x2="271" y2="102" stroke="#9aa6bf" stroke-width="1.5" marker-end="url(#g)"/>
+  <line x1="316" y1="102" x2="631" y2="102" stroke="#9aa6bf" stroke-width="1.5" marker-end="url(#g)"/>
+  <line x1="676" y1="102" x2="703" y2="102" stroke="#9aa6bf" stroke-width="1.5" marker-end="url(#g)"/>
+  <path class="s1" d="M80,78 C130,52 234,52 286,80" fill="none" stroke="#2337ff" stroke-width="4" marker-end="url(#b)"/>
+  <text class="s1" x="182" y="56" text-anchor="middle" font-size="12" fill="#2337ff">①</text>
+  <line class="s2" x1="324" y1="106" x2="324" y2="162" stroke="#2337ff" stroke-width="4" marker-end="url(#b)"/>
+  <text class="s2" x="334" y="139" font-size="12" fill="#2337ff">②</text>
+  <line class="s3" x1="324" y1="172" x2="324" y2="228" stroke="#2337ff" stroke-width="4" marker-end="url(#b)"/>
+  <text class="s3" x="334" y="205" font-size="12" fill="#2337ff">③</text>
+  <line class="s4" x1="324" y1="238" x2="324" y2="294" stroke="#2337ff" stroke-width="4" marker-end="url(#b)"/>
+  <text class="s4" x="334" y="271" font-size="12" fill="#2337ff">④</text>
+  <path class="s5" d="M304,318 C324,344 336,344 358,320" fill="none" stroke="#2337ff" stroke-width="4" marker-end="url(#b)"/>
+  <text class="s5" x="330" y="352" text-anchor="middle" font-size="12" fill="#2337ff">⑤</text>
+  <rect class="s6" x="412" y="280" width="52" height="40" rx="7" fill="none" stroke="#1f8a4c" stroke-width="4"/>
+  <text class="s1" x="60" y="372" font-size="13" fill="#222939">① head에서 9로 이동 (9 &lt; 17)</text>
+  <text class="s2" x="60" y="400" font-size="13" fill="#222939">② 3층 다음은 25. 17보다 크니 한 층 내려감</text>
+  <text class="s3" x="60" y="428" font-size="13" fill="#222939">③ 2층 다음은 19. 역시 크니 내려감</text>
+  <text class="s4" x="430" y="372" font-size="13" fill="#222939">④ 1층 다음은 17. 같거나 크니 내려감</text>
+  <text class="s5" x="430" y="400" font-size="13" fill="#222939">⑤ 0층에서 12로 이동 (12 &lt; 17)</text>
+  <text class="s6" x="430" y="428" font-size="13" fill="#1f8a4c">⑥ 다음 노드가 17. 찾았다</text>
+</svg>
