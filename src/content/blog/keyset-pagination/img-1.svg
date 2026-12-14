@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" font-family="'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+  <style>
+    /* OFFSET ①②③: 버리는 행이 페이지마다 길어짐 / 키셋 ④⑤⑥: 커서 위치로 바로 이동 */
+    .s1, .s2, .s3, .s4, .s5, .s6 { animation: 10s ease-out infinite; }
+    .s1 { animation-name: s1; } .s2 { animation-name: s2; } .s3 { animation-name: s3; }
+    .s4 { animation-name: s4; } .s5 { animation-name: s5; } .s6 { animation-name: s6; }
+    @keyframes s1 { 0% { opacity: 0; } 4% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @keyframes s2 { 0%, 12% { opacity: 0; } 16% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @keyframes s3 { 0%, 24% { opacity: 0; } 28% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @keyframes s4 { 0%, 36% { opacity: 0; } 40% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @keyframes s5 { 0%, 48% { opacity: 0; } 52% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @keyframes s6 { 0%, 60% { opacity: 0; } 64% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .s1, .s2, .s3, .s4, .s5, .s6 { animation: none; } }
+  </style>
+  <defs>
+    <marker id="blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2337ff"/></marker>
+  </defs>
+  <rect width="800" height="420" fill="#fff"/>
+
+  <text x="30" y="36" font-size="16" font-weight="700" fill="#222939">OFFSET: 앞의 행을 다 읽고 버린다</text>
+  <g font-size="13" fill="#222939">
+    <g class="s1">
+      <text x="30" y="83">① OFFSET 0</text>
+      <rect x="210" y="64" width="44" height="28" rx="4" fill="#eaf6ef" stroke="#1f8a4c"/>
+      <text x="232" y="83" text-anchor="middle" font-size="12" fill="#1f8a4c">20행</text>
+    </g>
+    <g class="s2">
+      <text x="30" y="125">② OFFSET 20,000</text>
+      <rect x="210" y="106" width="92" height="28" rx="4" fill="#fdecec" stroke="#d23f3f"/>
+      <text x="256" y="125" text-anchor="middle" font-size="12" fill="#d23f3f">버림</text>
+      <rect x="306" y="106" width="44" height="28" rx="4" fill="#eaf6ef" stroke="#1f8a4c"/>
+      <text x="328" y="125" text-anchor="middle" font-size="12" fill="#1f8a4c">20행</text>
+    </g>
+    <g class="s3">
+      <text x="30" y="167">③ OFFSET 100,000</text>
+      <rect x="210" y="148" width="460" height="28" rx="4" fill="#fdecec" stroke="#d23f3f"/>
+      <text x="440" y="167" text-anchor="middle" font-size="12" fill="#d23f3f">100,000행을 읽고 버림</text>
+      <rect x="674" y="148" width="44" height="28" rx="4" fill="#eaf6ef" stroke="#1f8a4c"/>
+      <text x="696" y="167" text-anchor="middle" font-size="12" fill="#1f8a4c">20행</text>
+    </g>
+  </g>
+
+  <line x1="30" y1="205" x2="770" y2="205" stroke="#e5e9f0"/>
+
+  <text x="30" y="243" font-size="16" font-weight="700" fill="#222939">키셋: 인덱스에서 마지막 키 다음으로 바로 간다</text>
+  <g font-size="13" fill="#222939">
+    <g class="s4">
+      <text x="30" y="290">④ 커서 없음</text>
+      <rect x="210" y="271" width="44" height="28" rx="4" fill="#eaf6ef" stroke="#1f8a4c"/>
+      <text x="232" y="290" text-anchor="middle" font-size="12" fill="#1f8a4c">20행</text>
+    </g>
+    <g class="s5">
+      <text x="30" y="332">⑤ 커서 = 20,000번째 키</text>
+      <rect x="210" y="313" width="92" height="28" rx="4" fill="#f4f6fa"/>
+      <path d="M212 318 Q256 296 300 318" fill="none" stroke="#2337ff" stroke-width="2" marker-end="url(#blue)"/>
+      <rect x="306" y="313" width="44" height="28" rx="4" fill="#eaf6ef" stroke="#1f8a4c"/>
+      <text x="328" y="332" text-anchor="middle" font-size="12" fill="#1f8a4c">20행</text>
+    </g>
+    <g class="s6">
+      <text x="30" y="374">⑥ 커서 = 100,000번째 키</text>
+      <rect x="210" y="355" width="460" height="28" rx="4" fill="#f4f6fa"/>
+      <text x="440" y="400" text-anchor="middle" font-size="12" fill="#60739f">읽지 않음 (인덱스에서 커서 위치를 바로 찾음)</text>
+      <path d="M212 368 Q440 342 668 368" fill="none" stroke="#2337ff" stroke-width="2" marker-end="url(#blue)"/>
+      <rect x="674" y="355" width="44" height="28" rx="4" fill="#eaf6ef" stroke="#1f8a4c"/>
+      <text x="696" y="374" text-anchor="middle" font-size="12" fill="#1f8a4c">20행</text>
+    </g>
+  </g>
+</svg>
