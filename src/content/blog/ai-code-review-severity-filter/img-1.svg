@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 370" font-family="'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+  <style>
+    /* ① 전부 표시 ② medium·high ③ high 만 */
+    .s1, .s2, .s3 { animation: 10s ease-out infinite; }
+    .s1 { animation-name: s1; } .s2 { animation-name: s2; } .s3 { animation-name: s3; }
+    @keyframes s1 { 0% { opacity: 0; } 4% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @keyframes s2 { 0%, 30% { opacity: 0; } 34% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @keyframes s3 { 0%, 60% { opacity: 0; } 64% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    .focus { animation: pulse 1.8s ease-in-out infinite; }
+    @keyframes pulse { 50% { stroke-width: 5; } }
+    @media (prefers-reduced-motion: reduce) { .s1, .s2, .s3, .focus { animation: none; } }
+  </style>
+  <defs>
+    <marker id="aGray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#60739f"/></marker>
+  </defs>
+  <rect width="800" height="370" fill="#fff"/>
+  <text x="400" y="32" text-anchor="middle" font-size="16" font-weight="700" fill="#222939">같은 PR의 AI 리뷰 코멘트를 심각도 필터로 거른다</text>
+  <polygon points="150,58 790,58 530,316 410,316" fill="#f4f6fa"/>
+
+  <g font-size="13" fill="#222939">
+    <text x="20" y="84" font-weight="700">① 전부 표시 (기본)</text><text x="20" y="102" fill="#60739f">12개</text>
+    <text x="20" y="184" font-weight="700">② medium·high</text><text x="20" y="202" fill="#60739f">5개, low 생략</text>
+    <text x="20" y="284" font-weight="700">③ high 만</text><text x="20" y="302" fill="#60739f">1개</text>
+  </g>
+  <g stroke="#60739f" stroke-width="1.5" marker-end="url(#aGray)">
+    <line class="s2" x1="470" y1="108" x2="470" y2="162"/>
+    <line class="s3" x1="470" y1="208" x2="470" y2="262"/>
+  </g>
+  <g class="s1">
+    <rect x="161" y="70" width="46" height="30" rx="6" fill="#f4f6fa" stroke="#60739f" stroke-width="1.5"/><text x="184" y="90" text-anchor="middle" font-size="12" font-weight="700" fill="#60739f">low</text>
+    <rect x="213" y="70" width="46" height="30" rx="6" fill="#f4f6fa" stroke="#60739f" stroke-width="1.5"/><text x="236" y="90" text-anchor="middle" font-size="12" font-weight="700" fill="#60739f">low</text>
+    <rect x="265" y="70" width="46" height="30" rx="6" fill="#fff8ec" stroke="#c77700" stroke-width="1.5"/><text x="288" y="90" text-anchor="middle" font-size="12" font-weight="700" fill="#8a5300">med</text>
+    <rect x="317" y="70" width="46" height="30" rx="6" fill="#f4f6fa" stroke="#60739f" stroke-width="1.5"/><text x="340" y="90" text-anchor="middle" font-size="12" font-weight="700" fill="#60739f">low</text>
+    <rect x="369" y="70" width="46" height="30" rx="6" fill="#fdecec" stroke="#d23f3f" stroke-width="2"/><text x="392" y="90" text-anchor="middle" font-size="12" font-weight="700" fill="#d23f3f">high</text>
+    <rect x="421" y="70" width="46" height="30" rx="6" fill="#f4f6fa" stroke="#60739f" stroke-width="1.5"/><text x="444" y="90" text-anchor="middle" font-size="12" font-weight="700" fill="#60739f">low</text>
+    <rect x="473" y="70" width="46" height="30" rx="6" fill="#fff8ec" stroke="#c77700" stroke-width="1.5"/><text x="496" y="90" text-anchor="middle" font-size="12" font-weight="700" fill="#8a5300">med</text>
+    <rect x="525" y="70" width="46" height="30" rx="6" fill="#f4f6fa" stroke="#60739f" stroke-width="1.5"/><text x="548" y="90" text-anchor="middle" font-size="12" font-weight="700" fill="#60739f">low</text>
+    <rect x="577" y="70" width="46" height="30" rx="6" fill="#f4f6fa" stroke="#60739f" stroke-width="1.5"/><text x="600" y="90" text-anchor="middle" font-size="12" font-weight="700" fill="#60739f">low</text>
+    <rect x="629" y="70" width="46" height="30" rx="6" fill="#fff8ec" stroke="#c77700" stroke-width="1.5"/><text x="652" y="90" text-anchor="middle" font-size="12" font-weight="700" fill="#8a5300">med</text>
+    <rect x="681" y="70" width="46" height="30" rx="6" fill="#f4f6fa" stroke="#60739f" stroke-width="1.5"/><text x="704" y="90" text-anchor="middle" font-size="12" font-weight="700" fill="#60739f">low</text>
+    <rect x="733" y="70" width="46" height="30" rx="6" fill="#fff8ec" stroke="#c77700" stroke-width="1.5"/><text x="756" y="90" text-anchor="middle" font-size="12" font-weight="700" fill="#8a5300">med</text>
+  </g>
+  <g class="s2">
+    <rect x="343" y="170" width="46" height="30" rx="6" fill="#fff8ec" stroke="#c77700" stroke-width="1.5"/><text x="366" y="190" text-anchor="middle" font-size="12" font-weight="700" fill="#8a5300">med</text>
+    <rect x="395" y="170" width="46" height="30" rx="6" fill="#fdecec" stroke="#d23f3f" stroke-width="2"/><text x="418" y="190" text-anchor="middle" font-size="12" font-weight="700" fill="#d23f3f">high</text>
+    <rect x="447" y="170" width="46" height="30" rx="6" fill="#fff8ec" stroke="#c77700" stroke-width="1.5"/><text x="470" y="190" text-anchor="middle" font-size="12" font-weight="700" fill="#8a5300">med</text>
+    <rect x="499" y="170" width="46" height="30" rx="6" fill="#fff8ec" stroke="#c77700" stroke-width="1.5"/><text x="522" y="190" text-anchor="middle" font-size="12" font-weight="700" fill="#8a5300">med</text>
+    <rect x="551" y="170" width="46" height="30" rx="6" fill="#fff8ec" stroke="#c77700" stroke-width="1.5"/><text x="574" y="190" text-anchor="middle" font-size="12" font-weight="700" fill="#8a5300">med</text>
+  </g>
+  <g class="s3">
+    <rect x="447" y="270" width="46" height="30" rx="6" fill="#fdecec" stroke="#d23f3f" stroke-width="2"/><text x="470" y="290" text-anchor="middle" font-size="12" font-weight="700" fill="#d23f3f">high</text>
+    <rect class="focus" x="441" y="264" width="58" height="42" rx="9" fill="none" stroke="#d23f3f" stroke-width="2"/>
+    <text x="513" y="290" font-size="13" font-weight="700" fill="#d23f3f">남은 하나가 눈에 띈다</text>
+  </g>
+  <text x="400" y="352" text-anchor="middle" font-size="12" fill="#60739f">개수는 설명을 위한 예시다. 걸러진 코멘트는 숨겨지는 것이 아니라 아예 달리지 않는다.</text>
+</svg>
