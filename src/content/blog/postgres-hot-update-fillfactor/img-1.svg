@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" font-family="'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+  <style>
+    /* ① 옛 튜플과 인덱스 ② UPDATE 로 새 튜플 기록 ③ 인덱스 변화 */
+    .s1, .s2, .s3 { animation: 10s ease-out infinite; }
+    .s1 { animation-name: s1; } .s2 { animation-name: s2; } .s3 { animation-name: s3; }
+    @keyframes s1 { 0% { opacity: 0; } 4% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @keyframes s2 { 0%, 30% { opacity: 0; } 34% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @keyframes s3 { 0%, 60% { opacity: 0; } 64% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .s1, .s2, .s3 { animation: none; } }
+  </style>
+  <defs>
+    <marker id="aBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2337ff"/></marker>
+    <marker id="aGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f8a4c"/></marker>
+    <marker id="aRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d23f3f"/></marker>
+  </defs>
+  <rect width="800" height="400" fill="#fff"/>
+  <line x1="400" y1="20" x2="400" y2="380" stroke="#e5e9f0"/>
+
+  <!-- ===== 왼쪽: 페이지에 여유 있음 (HOT) ===== -->
+  <text x="200" y="34" text-anchor="middle" font-size="16" font-weight="700" fill="#1f8a4c">페이지에 빈 공간이 있으면 HOT</text>
+  <rect x="40" y="60" width="140" height="80" rx="8" fill="#f5f7ff" stroke="#2337ff"/>
+  <text x="52" y="80" font-size="13" font-weight="700" fill="#2337ff">인덱스</text>
+  <rect x="52" y="92" width="116" height="30" rx="4" fill="#fff" stroke="#2337ff"/>
+  <text x="110" y="112" text-anchor="middle" font-size="13" fill="#222939">id=42</text>
+
+  <rect x="40" y="180" width="340" height="160" rx="8" fill="#fff" stroke="#60739f"/>
+  <text x="52" y="328" font-size="13" font-weight="700" fill="#60739f">페이지 1</text>
+  <rect x="165" y="210" width="205" height="44" rx="4" fill="#fff" stroke="#60739f" stroke-dasharray="5 4"/>
+  <text x="330" y="237" text-anchor="middle" font-size="12" fill="#60739f">빈 공간</text>
+  <rect x="55" y="214" width="100" height="36" rx="4" fill="#f4f6fa" stroke="#60739f"/>
+  <text x="105" y="237" text-anchor="middle" font-size="13" fill="#222939">42 v1</text>
+  <g fill="#f4f6fa" stroke="#e5e9f0"><rect x="55" y="266" width="100" height="36" rx="4"/><rect x="165" y="266" width="100" height="36" rx="4"/><rect x="275" y="266" width="95" height="36" rx="4"/></g>
+
+  <line class="s1" x1="110" y1="122" x2="105" y2="210" stroke="#2337ff" stroke-width="2" marker-end="url(#aBlue)"/>
+  <g class="s2">
+    <rect x="175" y="214" width="100" height="36" rx="4" fill="#eaf6ef" stroke="#1f8a4c" stroke-width="2"/>
+    <text x="225" y="237" text-anchor="middle" font-size="13" font-weight="700" fill="#1f8a4c">42 v2</text>
+    <line x1="155" y1="232" x2="171" y2="232" stroke="#1f8a4c" stroke-width="2.5" marker-end="url(#aGreen)"/>
+    <text x="210" y="362" text-anchor="middle" font-size="13" fill="#1f8a4c">② 같은 페이지에 v2, v1 → v2 HOT 체인</text>
+  </g>
+  <g class="s3">
+    <text x="125" y="166" font-size="13" font-weight="700" fill="#1f8a4c">③ 인덱스는 그대로 v1을 가리킨다</text>
+  </g>
+  <text class="s1" x="210" y="388" text-anchor="middle" font-size="13" fill="#2337ff">① 처음엔 양쪽 모두 인덱스 → v1</text>
+
+  <!-- ===== 오른쪽: 페이지 꽉 참 (일반 UPDATE) ===== -->
+  <text x="600" y="34" text-anchor="middle" font-size="16" font-weight="700" fill="#d23f3f">페이지가 꽉 차면 일반 UPDATE</text>
+  <rect x="430" y="60" width="340" height="80" rx="8" fill="#f5f7ff" stroke="#2337ff"/>
+  <text x="442" y="80" font-size="13" font-weight="700" fill="#2337ff">인덱스</text>
+  <rect x="442" y="92" width="116" height="30" rx="4" fill="#fff" stroke="#2337ff"/>
+  <text x="500" y="112" text-anchor="middle" font-size="13" fill="#222939">id=42</text>
+
+  <rect x="430" y="180" width="160" height="160" rx="8" fill="#fff" stroke="#60739f"/>
+  <text x="442" y="328" font-size="13" font-weight="700" fill="#60739f">페이지 1 (꽉 참)</text>
+  <rect x="442" y="214" width="66" height="36" rx="4" fill="#f4f6fa" stroke="#60739f"/>
+  <text x="475" y="237" text-anchor="middle" font-size="13" fill="#222939">42 v1</text>
+  <g fill="#f4f6fa" stroke="#e5e9f0"><rect x="514" y="214" width="66" height="36" rx="4"/><rect x="442" y="266" width="66" height="36" rx="4"/><rect x="514" y="266" width="66" height="36" rx="4"/></g>
+
+  <rect x="620" y="180" width="160" height="160" rx="8" fill="#fff" stroke="#60739f"/>
+  <text x="632" y="328" font-size="13" font-weight="700" fill="#60739f">페이지 2</text>
+
+  <line class="s1" x1="490" y1="122" x2="478" y2="210" stroke="#2337ff" stroke-width="2" marker-end="url(#aBlue)"/>
+  <g class="s2">
+    <rect x="632" y="214" width="66" height="36" rx="4" fill="#fdecec" stroke="#d23f3f" stroke-width="2"/>
+    <text x="665" y="237" text-anchor="middle" font-size="13" font-weight="700" fill="#d23f3f">42 v2</text>
+    <path d="M 508 232 Q 570 236 628 232" fill="none" stroke="#d23f3f" stroke-width="2" marker-end="url(#aRed)"/>
+    <text x="600" y="362" text-anchor="middle" font-size="13" fill="#d23f3f">② 빈 공간이 없어 v2는 다른 페이지로</text>
+  </g>
+  <g class="s3">
+    <rect x="610" y="92" width="116" height="30" rx="4" fill="#fdecec" stroke="#d23f3f" stroke-width="2"/>
+    <text x="668" y="112" text-anchor="middle" font-size="13" font-weight="700" fill="#d23f3f">id=42 (새 항목)</text>
+    <line x1="668" y1="122" x2="666" y2="210" stroke="#d23f3f" stroke-width="2.5" marker-end="url(#aRed)"/>
+    <text x="600" y="388" text-anchor="middle" font-size="13" font-weight="700" fill="#d23f3f">③ 모든 인덱스에 새 항목이 생긴다</text>
+  </g>
+</svg>
