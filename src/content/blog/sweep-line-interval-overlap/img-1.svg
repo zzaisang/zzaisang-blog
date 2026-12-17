@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 380" font-family="'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+  <rect width="800" height="380" fill="#fff"/>
+  <style>
+    .sweep { animation: sweep 10s linear infinite; }
+    @keyframes sweep {
+      0% { transform: translateX(0); opacity: 1; }
+      4% { transform: translateX(70px); }
+      16% { transform: translateX(140px); }
+      28% { transform: translateX(280px); }
+      40% { transform: translateX(350px); }
+      52% { transform: translateX(420px); }
+      64% { transform: translateX(490px); }
+      76% { transform: translateX(560px); }
+      88% { transform: translateX(630px); opacity: 1; }
+      95% { transform: translateX(630px); opacity: 0; }
+      100% { transform: translateX(0); opacity: 0; }
+    }
+    .s1, .s2, .s3, .s4, .s5, .s6, .s7 { animation: 10s ease-out infinite; }
+    .s1 { animation-name: s1; } .s2 { animation-name: s2; } .s3 { animation-name: s3; }
+    .s4 { animation-name: s4; } .s5 { animation-name: s5; } .s6 { animation-name: s6; } .s7 { animation-name: s7; }
+    @keyframes s1 { 0%, 3% { opacity: 0; } 4% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @keyframes s2 { 0%, 15% { opacity: 0; } 16% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @keyframes s3 { 0%, 27% { opacity: 0; } 28% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @keyframes s4 { 0%, 39% { opacity: 0; } 40% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @keyframes s5 { 0%, 51% { opacity: 0; } 52% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @keyframes s6 { 0%, 63% { opacity: 0; } 64% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @keyframes s7 { 0%, 75% { opacity: 0; } 76% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) {
+      .sweep, .s1, .s2, .s3, .s4, .s5, .s6, .s7 { animation: none; }
+    }
+  </style>
+
+  <text x="400" y="30" text-anchor="middle" font-size="17" font-weight="700" fill="#222939">세로선이 왼쪽부터 훑으며 시작은 +1, 끝은 −1</text>
+
+  <!-- 최대 겹침 구간 -->
+  <rect x="450" y="58" width="70" height="166" fill="#fff8ec"/>
+  <text x="485" y="52" text-anchor="middle" font-size="12" fill="#8a5300">최대 3</text>
+
+  <!-- 구간 -->
+  <g font-size="13">
+    <text x="40" y="87" fill="#60739f" font-weight="700">A</text>
+    <rect x="170" y="70" width="140" height="24" rx="4" fill="#f5f7ff" stroke="#2337ff" stroke-width="1.5"/>
+    <text x="240" y="87" text-anchor="middle" fill="#222939">[1, 4)</text>
+
+    <text x="40" y="127" fill="#60739f" font-weight="700">B</text>
+    <rect x="240" y="110" width="280" height="24" rx="4" fill="#f5f7ff" stroke="#2337ff" stroke-width="1.5"/>
+    <text x="380" y="127" text-anchor="middle" fill="#222939">[2, 6)</text>
+
+    <text x="40" y="167" fill="#60739f" font-weight="700">C</text>
+    <rect x="380" y="150" width="210" height="24" rx="4" fill="#f5f7ff" stroke="#2337ff" stroke-width="1.5"/>
+    <text x="485" y="167" text-anchor="middle" fill="#222939">[4, 7)</text>
+
+    <text x="40" y="207" fill="#60739f" font-weight="700">D</text>
+    <rect x="450" y="190" width="210" height="24" rx="4" fill="#f5f7ff" stroke="#2337ff" stroke-width="1.5"/>
+    <text x="555" y="207" text-anchor="middle" fill="#222939">[5, 8)</text>
+  </g>
+
+  <!-- 시간축 -->
+  <line x1="100" y1="236" x2="740" y2="236" stroke="#60739f" stroke-width="1.5"/>
+  <g font-size="12" fill="#60739f" text-anchor="middle">
+    <text x="100" y="254">0</text><text x="170" y="254">1</text><text x="240" y="254">2</text>
+    <text x="310" y="254">3</text><text x="380" y="254">4</text><text x="450" y="254">5</text>
+    <text x="520" y="254">6</text><text x="590" y="254">7</text><text x="660" y="254">8</text>
+    <text x="730" y="254">9</text>
+  </g>
+  <text x="40" y="254" font-size="12" fill="#60739f">시각</text>
+
+  <line x1="20" y1="268" x2="780" y2="268" stroke="#e5e9f0"/>
+
+  <!-- 이벤트·카운터 -->
+  <text x="20" y="298" font-size="13" fill="#60739f" font-weight="700">이벤트</text>
+  <text x="20" y="338" font-size="13" fill="#60739f" font-weight="700">동시 수</text>
+  <g text-anchor="middle">
+    <g class="s1"><text x="170" y="298" font-size="13" fill="#1f8a4c">+1</text><text x="170" y="340" font-size="18" font-weight="700" fill="#222939">1</text></g>
+    <g class="s2"><text x="240" y="298" font-size="13" fill="#1f8a4c">+1</text><text x="240" y="340" font-size="18" font-weight="700" fill="#222939">2</text></g>
+    <g class="s3"><text x="380" y="292" font-size="12" fill="#d23f3f">① −1</text><text x="380" y="308" font-size="12" fill="#1f8a4c">② +1</text><text x="380" y="340" font-size="18" font-weight="700" fill="#222939">2</text></g>
+    <g class="s4"><text x="450" y="298" font-size="13" fill="#1f8a4c">+1</text><text x="450" y="340" font-size="18" font-weight="700" fill="#c77700">3</text></g>
+    <g class="s5"><text x="520" y="298" font-size="13" fill="#d23f3f">−1</text><text x="520" y="340" font-size="18" font-weight="700" fill="#222939">2</text></g>
+    <g class="s6"><text x="590" y="298" font-size="13" fill="#d23f3f">−1</text><text x="590" y="340" font-size="18" font-weight="700" fill="#222939">1</text></g>
+    <g class="s7"><text x="660" y="298" font-size="13" fill="#d23f3f">−1</text><text x="660" y="340" font-size="18" font-weight="700" fill="#222939">0</text></g>
+  </g>
+  <text x="400" y="370" text-anchor="middle" font-size="12" fill="#60739f">같은 시각(4)에서는 끝(−1)을 먼저 처리해 A와 C를 겹친 것으로 세지 않는다</text>
+
+  <!-- 스위프 라인 -->
+  <g class="sweep">
+    <line x1="100" y1="60" x2="100" y2="240" stroke="#d23f3f" stroke-width="2.5"/>
+    <path d="M93 56 L107 56 L100 66 Z" fill="#d23f3f"/>
+  </g>
+</svg>
