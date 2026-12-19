@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" font-family="'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+  <style>
+    /* ①~⑧가 차례로 나타난다. 두 번째 도착한 메시지는 inbox INSERT 0행에서 멈추고 적립까지 가지 않는다 */
+    .s1, .s2, .s3, .s4, .s5 { animation: 10s ease-out infinite; }
+    .s1 { animation-name: s1; }
+    @keyframes s1 { 0% { opacity: 0; } 4% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    .s2 { animation-name: s2; }
+    @keyframes s2 { 0%, 15% { opacity: 0; } 19% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    .s3 { animation-name: s3; }
+    @keyframes s3 { 0%, 30% { opacity: 0; } 34% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    .s4 { animation-name: s4; }
+    @keyframes s4 { 0%, 45% { opacity: 0; } 49% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    .s5 { animation-name: s5; }
+    @keyframes s5 { 0%, 60% { opacity: 0; } 64% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .s1, .s2, .s3, .s4, .s5 { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#60739f"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d23f3f"/></marker>
+  </defs>
+  <rect width="800" height="400" fill="#fff"/>
+  <text x="400" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#222939">같은 메시지(id = m-1)가 두 번 도착할 때</text>
+
+  <text x="30" y="68" font-size="13" font-weight="700" fill="#60739f">첫 번째 도착</text>
+  <g class="s1">
+    <rect x="30" y="80" width="160" height="56" rx="8" fill="#f4f6fa" stroke="#b4bfd9"/>
+    <text x="110" y="104" text-anchor="middle" font-size="13" fill="#222939">① 메시지 m-1 도착</text>
+    <text x="110" y="124" text-anchor="middle" font-size="12" fill="#60739f">트랜잭션 시작</text>
+    <line x1="192" y1="108" x2="226" y2="108" stroke="#60739f" stroke-width="2" marker-end="url(#ab)"/>
+    <rect x="230" y="80" width="170" height="56" rx="8" fill="#eaf6ef" stroke="#1f8a4c"/>
+    <text x="315" y="104" text-anchor="middle" font-size="13" fill="#222939">② inbox INSERT</text>
+    <text x="315" y="124" text-anchor="middle" font-size="12" font-weight="700" fill="#1f8a4c">1행 → 계속</text>
+  </g>
+  <g class="s2">
+    <line x1="402" y1="108" x2="436" y2="108" stroke="#60739f" stroke-width="2" marker-end="url(#ab)"/>
+    <rect x="440" y="80" width="150" height="56" rx="8" fill="#f4f6fa" stroke="#b4bfd9"/>
+    <text x="515" y="104" text-anchor="middle" font-size="13" fill="#222939">③ 포인트 적립</text>
+    <text x="515" y="124" text-anchor="middle" font-size="12" fill="#60739f">+100</text>
+    <line x1="592" y1="108" x2="626" y2="108" stroke="#60739f" stroke-width="2" marker-end="url(#ab)"/>
+    <rect x="630" y="80" width="140" height="56" rx="8" fill="#f5f7ff" stroke="#2337ff"/>
+    <text x="700" y="104" text-anchor="middle" font-size="13" fill="#222939">④ 커밋</text>
+    <text x="700" y="124" text-anchor="middle" font-size="12" fill="#60739f">inbox·적립 함께</text>
+  </g>
+  <g class="s3">
+    <rect x="610" y="156" width="170" height="40" rx="8" fill="#fdecec" stroke="#d23f3f"/>
+    <text x="695" y="181" text-anchor="middle" font-size="13" font-weight="700" fill="#d23f3f">⑤ ack 전에 서버 다운</text>
+    <path d="M610,176 C420,176 140,180 110,236" fill="none" stroke="#d23f3f" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ar)"/>
+    <text x="360" y="200" text-anchor="middle" font-size="12" fill="#d23f3f">큐가 m-1 을 다시 보냄</text>
+  </g>
+
+  <text x="30" y="232" font-size="13" font-weight="700" fill="#60739f">두 번째 도착</text>
+  <g class="s4">
+    <rect x="30" y="244" width="160" height="56" rx="8" fill="#f4f6fa" stroke="#b4bfd9"/>
+    <text x="110" y="268" text-anchor="middle" font-size="13" fill="#222939">⑥ 메시지 m-1 재전달</text>
+    <text x="110" y="288" text-anchor="middle" font-size="12" fill="#60739f">트랜잭션 시작</text>
+    <line x1="192" y1="272" x2="226" y2="272" stroke="#60739f" stroke-width="2" marker-end="url(#ab)"/>
+    <rect x="230" y="244" width="170" height="56" rx="8" fill="#fdecec" stroke="#d23f3f" stroke-width="2"/>
+    <text x="315" y="268" text-anchor="middle" font-size="13" fill="#222939">⑦ inbox INSERT</text>
+    <text x="315" y="288" text-anchor="middle" font-size="12" font-weight="700" fill="#d23f3f">0행 (PK 충돌)</text>
+  </g>
+  <g class="s5">
+    <line x1="402" y1="272" x2="436" y2="272" stroke="#d23f3f" stroke-width="2" marker-end="url(#ar)"/>
+    <rect x="440" y="244" width="150" height="56" rx="8" fill="#fff" stroke="#e5e9f0" stroke-dasharray="4 3"/>
+    <text x="515" y="268" text-anchor="middle" font-size="13" fill="#b4bfd9">포인트 적립</text>
+    <text x="515" y="288" text-anchor="middle" font-size="12" fill="#b4bfd9">실행 안 됨</text>
+    <line x1="450" y1="252" x2="580" y2="292" stroke="#d23f3f" stroke-width="2"/>
+    <rect x="630" y="244" width="140" height="56" rx="8" fill="#eaf6ef" stroke="#1f8a4c"/>
+    <text x="700" y="268" text-anchor="middle" font-size="13" fill="#222939">⑧ return</text>
+    <text x="700" y="288" text-anchor="middle" font-size="12" fill="#1f8a4c">ack 하고 끝</text>
+    <text x="400" y="350" text-anchor="middle" font-size="14" font-weight="700" fill="#222939">포인트는 한 번만 적립된다</text>
+    <text x="400" y="374" text-anchor="middle" font-size="12" fill="#60739f">커밋 전에 죽었다면 inbox 기록도 함께 롤백되어 처음부터 다시 처리한다</text>
+  </g>
+</svg>
