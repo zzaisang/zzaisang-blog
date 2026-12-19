@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" font-family="'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+  <style>
+    /* ① 같은 모델 → ② 하네스가 정하는 네 가지 → ③ 결과가 갈림, 차례로 나타난다 */
+    .s1, .s2, .s3 { animation: 10s ease-out infinite; }
+    .s1 { animation-name: s1; }
+    @keyframes s1 { 0% { opacity: 0; } 4% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    .s2 { animation-name: s2; }
+    @keyframes s2 { 0%, 30% { opacity: 0; } 34% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    .s3 { animation-name: s3; }
+    @keyframes s3 { 0%, 60% { opacity: 0; } 64% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .s1, .s2, .s3 { animation: none; } }
+  </style>
+  <defs><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#60739f"/></marker></defs>
+  <rect width="800" height="440" fill="#fff"/>
+  <text x="400" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#222939">같은 모델을 다른 하네스가 감쌀 때</text>
+  <rect x="20" y="48" width="230" height="300" rx="10" fill="#fff" stroke="#e5e9f0"/>
+  <text x="135" y="72" text-anchor="middle" font-size="13" font-weight="700" fill="#60739f">② 하네스가 정하는 것</text>
+  <rect x="270" y="48" width="250" height="300" rx="10" fill="#f5f7ff" stroke="#2337ff"/>
+  <text x="395" y="72" text-anchor="middle" font-size="14" font-weight="700" fill="#2337ff">하네스 A</text>
+  <g class="s1"><rect x="315" y="84" width="160" height="40" rx="8" fill="#222939"/><text x="395" y="109" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">① 같은 모델</text></g>
+  <rect x="540" y="48" width="250" height="300" rx="10" fill="#f5f7ff" stroke="#2337ff"/>
+  <text x="665" y="72" text-anchor="middle" font-size="14" font-weight="700" fill="#2337ff">하네스 B</text>
+  <g class="s1"><rect x="585" y="84" width="160" height="40" rx="8" fill="#222939"/><text x="665" y="109" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">① 같은 모델</text></g>
+  <g class="s2">
+    <text x="36" y="158" font-size="13" font-weight="700" fill="#222939">도구 목록</text>
+    <text x="36" y="176" font-size="11" fill="#60739f">파일·셸·검색 중 무엇을 줄지</text>
+    <rect x="290" y="142" width="210" height="38" rx="6" fill="#fff" stroke="#b4bfd9"/><text x="395" y="166" text-anchor="middle" font-size="12" fill="#222939">기본 도구 세트</text>
+    <rect x="560" y="142" width="210" height="38" rx="6" fill="#fff" stroke="#b4bfd9"/><text x="665" y="166" text-anchor="middle" font-size="12" fill="#222939">플러그인 도구</text>
+    <text x="36" y="208" font-size="13" font-weight="700" fill="#222939">컨텍스트 관리</text>
+    <text x="36" y="226" font-size="11" fill="#60739f">무엇을 넣고 언제 줄일지</text>
+    <rect x="290" y="192" width="210" height="38" rx="6" fill="#fff" stroke="#b4bfd9"/><text x="395" y="216" text-anchor="middle" font-size="12" fill="#222939">자동 압축</text>
+    <rect x="560" y="192" width="210" height="38" rx="6" fill="#fff" stroke="#b4bfd9"/><text x="665" y="216" text-anchor="middle" font-size="12" fill="#222939">요약 메모 유지</text>
+    <text x="36" y="258" font-size="13" font-weight="700" fill="#222939">권한 확인</text>
+    <text x="36" y="276" font-size="11" fill="#60739f">실행 전에 무엇을 물을지</text>
+    <rect x="290" y="242" width="210" height="38" rx="6" fill="#fff" stroke="#b4bfd9"/><text x="395" y="266" text-anchor="middle" font-size="12" fill="#222939">명령마다 확인</text>
+    <rect x="560" y="242" width="210" height="38" rx="6" fill="#fff" stroke="#b4bfd9"/><text x="665" y="266" text-anchor="middle" font-size="12" fill="#222939">읽기 전용부터</text>
+    <text x="36" y="308" font-size="13" font-weight="700" fill="#222939">검증 루프</text>
+    <text x="36" y="326" font-size="11" fill="#60739f">테스트·빌드로 어떻게 확인할지</text>
+    <rect x="290" y="292" width="210" height="38" rx="6" fill="#fff" stroke="#b4bfd9"/><text x="395" y="316" text-anchor="middle" font-size="12" fill="#222939">테스트 자동 실행</text>
+    <rect x="560" y="292" width="210" height="38" rx="6" fill="#fff" stroke="#b4bfd9"/><text x="665" y="316" text-anchor="middle" font-size="12" fill="#222939">리뷰 모델 추가</text>
+  </g>
+  <g class="s3">
+    <line x1="395" y1="350" x2="395" y2="372" stroke="#60739f" stroke-width="2" marker-end="url(#ab)"/>
+    <rect x="315" y="376" width="160" height="40" rx="8" fill="#eaf6ef" stroke="#1f8a4c"/><text x="395" y="401" text-anchor="middle" font-size="13" font-weight="700" fill="#1f8a4c">③ 결과 A</text>
+    <line x1="665" y1="350" x2="665" y2="372" stroke="#60739f" stroke-width="2" marker-end="url(#ab)"/>
+    <rect x="585" y="376" width="160" height="40" rx="8" fill="#fff8ec" stroke="#c77700"/><text x="665" y="401" text-anchor="middle" font-size="13" font-weight="700" fill="#8a5300">③ 결과 B</text>
+    <text x="135" y="390" text-anchor="middle" font-size="12" fill="#222939">모델이 같아도</text><text x="135" y="408" text-anchor="middle" font-size="12" fill="#222939">해결률·비용·사용감이 갈린다</text>
+  </g>
+</svg>
