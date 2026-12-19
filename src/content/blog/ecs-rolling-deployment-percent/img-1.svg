@@ -1,0 +1,193 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 580" font-family="'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+<style>
+.s1,.s2,.s3,.s4,.s5{animation:10s ease-out infinite}
+.s1{animation-name:s1}.s2{animation-name:s2}.s3{animation-name:s3}.s4{animation-name:s4}.s5{animation-name:s5}
+@keyframes s1{0%{opacity:0}4%{opacity:1}88%{opacity:1}95%,100%{opacity:0}}
+@keyframes s2{0%,15%{opacity:0}19%{opacity:1}88%{opacity:1}95%,100%{opacity:0}}
+@keyframes s3{0%,30%{opacity:0}34%{opacity:1}88%{opacity:1}95%,100%{opacity:0}}
+@keyframes s4{0%,45%{opacity:0}49%{opacity:1}88%{opacity:1}95%,100%{opacity:0}}
+@keyframes s5{0%,60%{opacity:0}64%{opacity:1}88%{opacity:1}95%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.s1,.s2,.s3,.s4,.s5{animation:none}}
+</style>
+<rect width="800" height="580" fill="#fff"/>
+<text x="20" y="36" font-size="18" font-weight="700" fill="#222939">min 50 / max 100</text>
+<text x="20" y="58" font-size="13" fill="#60739f">내리고 띄우기 · 최대 4개</text>
+<g class="s1">
+<text x="20" y="98" font-size="13" fill="#222939">① 기존 4개로 시작</text>
+<rect x="20" y="108" width="30" height="30" rx="5" fill="#f4f6fa" stroke="#60739f" stroke-width="1.5"/>
+<text x="35" y="128" font-size="11" text-anchor="middle" fill="#60739f">v1</text>
+<rect x="56" y="108" width="30" height="30" rx="5" fill="#f4f6fa" stroke="#60739f" stroke-width="1.5"/>
+<text x="71" y="128" font-size="11" text-anchor="middle" fill="#60739f">v1</text>
+<rect x="92" y="108" width="30" height="30" rx="5" fill="#f4f6fa" stroke="#60739f" stroke-width="1.5"/>
+<text x="107" y="128" font-size="11" text-anchor="middle" fill="#60739f">v1</text>
+<rect x="128" y="108" width="30" height="30" rx="5" fill="#f4f6fa" stroke="#60739f" stroke-width="1.5"/>
+<text x="143" y="128" font-size="11" text-anchor="middle" fill="#60739f">v1</text>
+<rect x="164" y="108" width="30" height="30" rx="5" fill="none" stroke="#e5e9f0" stroke-dasharray="3 3"/>
+<rect x="200" y="108" width="30" height="30" rx="5" fill="none" stroke="#e5e9f0" stroke-dasharray="3 3"/>
+<rect x="236" y="108" width="30" height="30" rx="5" fill="none" stroke="#e5e9f0" stroke-dasharray="3 3"/>
+<rect x="272" y="108" width="30" height="30" rx="5" fill="none" stroke="#e5e9f0" stroke-dasharray="3 3"/>
+<text x="316" y="128" font-size="13" font-weight="700" fill="#1f8a4c">용량 4</text>
+</g>
+<g class="s2">
+<text x="20" y="186" font-size="13" fill="#222939">② 기존 2개를 먼저 내림</text>
+<rect x="20" y="196" width="30" height="30" rx="5" fill="#f4f6fa" stroke="#60739f" stroke-width="1.5"/>
+<text x="35" y="216" font-size="11" text-anchor="middle" fill="#60739f">v1</text>
+<rect x="56" y="196" width="30" height="30" rx="5" fill="#f4f6fa" stroke="#60739f" stroke-width="1.5"/>
+<text x="71" y="216" font-size="11" text-anchor="middle" fill="#60739f">v1</text>
+<rect x="92" y="196" width="30" height="30" rx="5" fill="none" stroke="#e5e9f0" stroke-dasharray="3 3"/>
+<rect x="128" y="196" width="30" height="30" rx="5" fill="none" stroke="#e5e9f0" stroke-dasharray="3 3"/>
+<rect x="164" y="196" width="30" height="30" rx="5" fill="none" stroke="#e5e9f0" stroke-dasharray="3 3"/>
+<rect x="200" y="196" width="30" height="30" rx="5" fill="none" stroke="#e5e9f0" stroke-dasharray="3 3"/>
+<rect x="236" y="196" width="30" height="30" rx="5" fill="none" stroke="#e5e9f0" stroke-dasharray="3 3"/>
+<rect x="272" y="196" width="30" height="30" rx="5" fill="none" stroke="#e5e9f0" stroke-dasharray="3 3"/>
+<text x="316" y="216" font-size="13" font-weight="700" fill="#d23f3f">용량 2</text>
+</g>
+<g class="s3">
+<text x="20" y="274" font-size="13" fill="#222939">③ 새 2개 기동 → healthy</text>
+<rect x="20" y="284" width="30" height="30" rx="5" fill="#f4f6fa" stroke="#60739f" stroke-width="1.5"/>
+<text x="35" y="304" font-size="11" text-anchor="middle" fill="#60739f">v1</text>
+<rect x="56" y="284" width="30" height="30" rx="5" fill="#f4f6fa" stroke="#60739f" stroke-width="1.5"/>
+<text x="71" y="304" font-size="11" text-anchor="middle" fill="#60739f">v1</text>
+<rect x="92" y="284" width="30" height="30" rx="5" fill="#eaf6ef" stroke="#1f8a4c" stroke-width="3"/>
+<text x="107" y="304" font-size="11" text-anchor="middle" fill="#1f8a4c">v2</text>
+<rect x="128" y="284" width="30" height="30" rx="5" fill="#eaf6ef" stroke="#1f8a4c" stroke-width="3"/>
+<text x="143" y="304" font-size="11" text-anchor="middle" fill="#1f8a4c">v2</text>
+<rect x="164" y="284" width="30" height="30" rx="5" fill="none" stroke="#e5e9f0" stroke-dasharray="3 3"/>
+<rect x="200" y="284" width="30" height="30" rx="5" fill="none" stroke="#e5e9f0" stroke-dasharray="3 3"/>
+<rect x="236" y="284" width="30" height="30" rx="5" fill="none" stroke="#e5e9f0" stroke-dasharray="3 3"/>
+<rect x="272" y="284" width="30" height="30" rx="5" fill="none" stroke="#e5e9f0" stroke-dasharray="3 3"/>
+<text x="316" y="304" font-size="13" font-weight="700" fill="#1f8a4c">용량 4</text>
+</g>
+<g class="s4">
+<text x="20" y="362" font-size="13" fill="#222939">④ 남은 기존 2개 내리고 새 2개 기동</text>
+<rect x="20" y="372" width="30" height="30" rx="5" fill="#eaf6ef" stroke="#1f8a4c" stroke-width="1.5"/>
+<text x="35" y="392" font-size="11" text-anchor="middle" fill="#1f8a4c">v2</text>
+<rect x="56" y="372" width="30" height="30" rx="5" fill="#eaf6ef" stroke="#1f8a4c" stroke-width="1.5"/>
+<text x="71" y="392" font-size="11" text-anchor="middle" fill="#1f8a4c">v2</text>
+<rect x="92" y="372" width="30" height="30" rx="5" fill="#fff8ec" stroke="#c77700" stroke-width="1.5"/>
+<text x="107" y="392" font-size="11" text-anchor="middle" fill="#8a5300">v2</text>
+<rect x="128" y="372" width="30" height="30" rx="5" fill="#fff8ec" stroke="#c77700" stroke-width="1.5"/>
+<text x="143" y="392" font-size="11" text-anchor="middle" fill="#8a5300">v2</text>
+<rect x="164" y="372" width="30" height="30" rx="5" fill="none" stroke="#e5e9f0" stroke-dasharray="3 3"/>
+<rect x="200" y="372" width="30" height="30" rx="5" fill="none" stroke="#e5e9f0" stroke-dasharray="3 3"/>
+<rect x="236" y="372" width="30" height="30" rx="5" fill="none" stroke="#e5e9f0" stroke-dasharray="3 3"/>
+<rect x="272" y="372" width="30" height="30" rx="5" fill="none" stroke="#e5e9f0" stroke-dasharray="3 3"/>
+<text x="316" y="392" font-size="13" font-weight="700" fill="#d23f3f">용량 2</text>
+</g>
+<g class="s5">
+<text x="20" y="450" font-size="13" fill="#222939">⑤ 교체 완료</text>
+<rect x="20" y="460" width="30" height="30" rx="5" fill="#eaf6ef" stroke="#1f8a4c" stroke-width="1.5"/>
+<text x="35" y="480" font-size="11" text-anchor="middle" fill="#1f8a4c">v2</text>
+<rect x="56" y="460" width="30" height="30" rx="5" fill="#eaf6ef" stroke="#1f8a4c" stroke-width="1.5"/>
+<text x="71" y="480" font-size="11" text-anchor="middle" fill="#1f8a4c">v2</text>
+<rect x="92" y="460" width="30" height="30" rx="5" fill="#eaf6ef" stroke="#1f8a4c" stroke-width="1.5"/>
+<text x="107" y="480" font-size="11" text-anchor="middle" fill="#1f8a4c">v2</text>
+<rect x="128" y="460" width="30" height="30" rx="5" fill="#eaf6ef" stroke="#1f8a4c" stroke-width="1.5"/>
+<text x="143" y="480" font-size="11" text-anchor="middle" fill="#1f8a4c">v2</text>
+<rect x="164" y="460" width="30" height="30" rx="5" fill="none" stroke="#e5e9f0" stroke-dasharray="3 3"/>
+<rect x="200" y="460" width="30" height="30" rx="5" fill="none" stroke="#e5e9f0" stroke-dasharray="3 3"/>
+<rect x="236" y="460" width="30" height="30" rx="5" fill="none" stroke="#e5e9f0" stroke-dasharray="3 3"/>
+<rect x="272" y="460" width="30" height="30" rx="5" fill="none" stroke="#e5e9f0" stroke-dasharray="3 3"/>
+<text x="316" y="480" font-size="13" font-weight="700" fill="#1f8a4c">용량 4</text>
+</g>
+<line x1="400" y1="20" x2="400" y2="510" stroke="#e5e9f0"/>
+<text x="420" y="36" font-size="18" font-weight="700" fill="#222939">min 100 / max 200</text>
+<text x="420" y="58" font-size="13" fill="#60739f">띄우고 내리기 · 최대 8개</text>
+<g class="s1">
+<text x="420" y="98" font-size="13" fill="#222939">① 기존 4개로 시작</text>
+<rect x="420" y="108" width="30" height="30" rx="5" fill="#f4f6fa" stroke="#60739f" stroke-width="1.5"/>
+<text x="435" y="128" font-size="11" text-anchor="middle" fill="#60739f">v1</text>
+<rect x="456" y="108" width="30" height="30" rx="5" fill="#f4f6fa" stroke="#60739f" stroke-width="1.5"/>
+<text x="471" y="128" font-size="11" text-anchor="middle" fill="#60739f">v1</text>
+<rect x="492" y="108" width="30" height="30" rx="5" fill="#f4f6fa" stroke="#60739f" stroke-width="1.5"/>
+<text x="507" y="128" font-size="11" text-anchor="middle" fill="#60739f">v1</text>
+<rect x="528" y="108" width="30" height="30" rx="5" fill="#f4f6fa" stroke="#60739f" stroke-width="1.5"/>
+<text x="543" y="128" font-size="11" text-anchor="middle" fill="#60739f">v1</text>
+<rect x="564" y="108" width="30" height="30" rx="5" fill="none" stroke="#e5e9f0" stroke-dasharray="3 3"/>
+<rect x="600" y="108" width="30" height="30" rx="5" fill="none" stroke="#e5e9f0" stroke-dasharray="3 3"/>
+<rect x="636" y="108" width="30" height="30" rx="5" fill="none" stroke="#e5e9f0" stroke-dasharray="3 3"/>
+<rect x="672" y="108" width="30" height="30" rx="5" fill="none" stroke="#e5e9f0" stroke-dasharray="3 3"/>
+<text x="716" y="128" font-size="13" font-weight="700" fill="#1f8a4c">용량 4</text>
+</g>
+<g class="s2">
+<text x="420" y="186" font-size="13" fill="#222939">② 새 4개를 먼저 기동</text>
+<rect x="420" y="196" width="30" height="30" rx="5" fill="#f4f6fa" stroke="#60739f" stroke-width="1.5"/>
+<text x="435" y="216" font-size="11" text-anchor="middle" fill="#60739f">v1</text>
+<rect x="456" y="196" width="30" height="30" rx="5" fill="#f4f6fa" stroke="#60739f" stroke-width="1.5"/>
+<text x="471" y="216" font-size="11" text-anchor="middle" fill="#60739f">v1</text>
+<rect x="492" y="196" width="30" height="30" rx="5" fill="#f4f6fa" stroke="#60739f" stroke-width="1.5"/>
+<text x="507" y="216" font-size="11" text-anchor="middle" fill="#60739f">v1</text>
+<rect x="528" y="196" width="30" height="30" rx="5" fill="#f4f6fa" stroke="#60739f" stroke-width="1.5"/>
+<text x="543" y="216" font-size="11" text-anchor="middle" fill="#60739f">v1</text>
+<rect x="564" y="196" width="30" height="30" rx="5" fill="#fff8ec" stroke="#c77700" stroke-width="1.5"/>
+<text x="579" y="216" font-size="11" text-anchor="middle" fill="#8a5300">v2</text>
+<rect x="600" y="196" width="30" height="30" rx="5" fill="#fff8ec" stroke="#c77700" stroke-width="1.5"/>
+<text x="615" y="216" font-size="11" text-anchor="middle" fill="#8a5300">v2</text>
+<rect x="636" y="196" width="30" height="30" rx="5" fill="#fff8ec" stroke="#c77700" stroke-width="1.5"/>
+<text x="651" y="216" font-size="11" text-anchor="middle" fill="#8a5300">v2</text>
+<rect x="672" y="196" width="30" height="30" rx="5" fill="#fff8ec" stroke="#c77700" stroke-width="1.5"/>
+<text x="687" y="216" font-size="11" text-anchor="middle" fill="#8a5300">v2</text>
+<text x="716" y="216" font-size="13" font-weight="700" fill="#1f8a4c">용량 4</text>
+</g>
+<g class="s3">
+<text x="420" y="274" font-size="13" fill="#222939">③ 새 4개 healthy</text>
+<rect x="420" y="284" width="30" height="30" rx="5" fill="#f4f6fa" stroke="#60739f" stroke-width="1.5"/>
+<text x="435" y="304" font-size="11" text-anchor="middle" fill="#60739f">v1</text>
+<rect x="456" y="284" width="30" height="30" rx="5" fill="#f4f6fa" stroke="#60739f" stroke-width="1.5"/>
+<text x="471" y="304" font-size="11" text-anchor="middle" fill="#60739f">v1</text>
+<rect x="492" y="284" width="30" height="30" rx="5" fill="#f4f6fa" stroke="#60739f" stroke-width="1.5"/>
+<text x="507" y="304" font-size="11" text-anchor="middle" fill="#60739f">v1</text>
+<rect x="528" y="284" width="30" height="30" rx="5" fill="#f4f6fa" stroke="#60739f" stroke-width="1.5"/>
+<text x="543" y="304" font-size="11" text-anchor="middle" fill="#60739f">v1</text>
+<rect x="564" y="284" width="30" height="30" rx="5" fill="#eaf6ef" stroke="#1f8a4c" stroke-width="3"/>
+<text x="579" y="304" font-size="11" text-anchor="middle" fill="#1f8a4c">v2</text>
+<rect x="600" y="284" width="30" height="30" rx="5" fill="#eaf6ef" stroke="#1f8a4c" stroke-width="3"/>
+<text x="615" y="304" font-size="11" text-anchor="middle" fill="#1f8a4c">v2</text>
+<rect x="636" y="284" width="30" height="30" rx="5" fill="#eaf6ef" stroke="#1f8a4c" stroke-width="3"/>
+<text x="651" y="304" font-size="11" text-anchor="middle" fill="#1f8a4c">v2</text>
+<rect x="672" y="284" width="30" height="30" rx="5" fill="#eaf6ef" stroke="#1f8a4c" stroke-width="3"/>
+<text x="687" y="304" font-size="11" text-anchor="middle" fill="#1f8a4c">v2</text>
+<text x="716" y="304" font-size="13" font-weight="700" fill="#1f8a4c">용량 8</text>
+</g>
+<g class="s4">
+<text x="420" y="362" font-size="13" fill="#222939">④ 기존 4개 내림</text>
+<rect x="420" y="372" width="30" height="30" rx="5" fill="#fdecec" stroke="#d23f3f" stroke-width="1.5"/>
+<text x="435" y="392" font-size="11" text-anchor="middle" fill="#d23f3f">v1</text>
+<rect x="456" y="372" width="30" height="30" rx="5" fill="#fdecec" stroke="#d23f3f" stroke-width="1.5"/>
+<text x="471" y="392" font-size="11" text-anchor="middle" fill="#d23f3f">v1</text>
+<rect x="492" y="372" width="30" height="30" rx="5" fill="#fdecec" stroke="#d23f3f" stroke-width="1.5"/>
+<text x="507" y="392" font-size="11" text-anchor="middle" fill="#d23f3f">v1</text>
+<rect x="528" y="372" width="30" height="30" rx="5" fill="#fdecec" stroke="#d23f3f" stroke-width="1.5"/>
+<text x="543" y="392" font-size="11" text-anchor="middle" fill="#d23f3f">v1</text>
+<rect x="564" y="372" width="30" height="30" rx="5" fill="#eaf6ef" stroke="#1f8a4c" stroke-width="1.5"/>
+<text x="579" y="392" font-size="11" text-anchor="middle" fill="#1f8a4c">v2</text>
+<rect x="600" y="372" width="30" height="30" rx="5" fill="#eaf6ef" stroke="#1f8a4c" stroke-width="1.5"/>
+<text x="615" y="392" font-size="11" text-anchor="middle" fill="#1f8a4c">v2</text>
+<rect x="636" y="372" width="30" height="30" rx="5" fill="#eaf6ef" stroke="#1f8a4c" stroke-width="1.5"/>
+<text x="651" y="392" font-size="11" text-anchor="middle" fill="#1f8a4c">v2</text>
+<rect x="672" y="372" width="30" height="30" rx="5" fill="#eaf6ef" stroke="#1f8a4c" stroke-width="1.5"/>
+<text x="687" y="392" font-size="11" text-anchor="middle" fill="#1f8a4c">v2</text>
+<text x="716" y="392" font-size="13" font-weight="700" fill="#1f8a4c">용량 4</text>
+</g>
+<g class="s5">
+<text x="420" y="450" font-size="13" fill="#222939">⑤ 교체 완료</text>
+<rect x="420" y="460" width="30" height="30" rx="5" fill="#eaf6ef" stroke="#1f8a4c" stroke-width="1.5"/>
+<text x="435" y="480" font-size="11" text-anchor="middle" fill="#1f8a4c">v2</text>
+<rect x="456" y="460" width="30" height="30" rx="5" fill="#eaf6ef" stroke="#1f8a4c" stroke-width="1.5"/>
+<text x="471" y="480" font-size="11" text-anchor="middle" fill="#1f8a4c">v2</text>
+<rect x="492" y="460" width="30" height="30" rx="5" fill="#eaf6ef" stroke="#1f8a4c" stroke-width="1.5"/>
+<text x="507" y="480" font-size="11" text-anchor="middle" fill="#1f8a4c">v2</text>
+<rect x="528" y="460" width="30" height="30" rx="5" fill="#eaf6ef" stroke="#1f8a4c" stroke-width="1.5"/>
+<text x="543" y="480" font-size="11" text-anchor="middle" fill="#1f8a4c">v2</text>
+<rect x="564" y="460" width="30" height="30" rx="5" fill="none" stroke="#e5e9f0" stroke-dasharray="3 3"/>
+<rect x="600" y="460" width="30" height="30" rx="5" fill="none" stroke="#e5e9f0" stroke-dasharray="3 3"/>
+<rect x="636" y="460" width="30" height="30" rx="5" fill="none" stroke="#e5e9f0" stroke-dasharray="3 3"/>
+<rect x="672" y="460" width="30" height="30" rx="5" fill="none" stroke="#e5e9f0" stroke-dasharray="3 3"/>
+<text x="716" y="480" font-size="13" font-weight="700" fill="#1f8a4c">용량 4</text>
+</g>
+<rect x="20" y="532" width="16" height="16" rx="3" fill="#f4f6fa" stroke="#60739f"/><text x="44" y="545" font-size="13" fill="#222939">기존 태스크</text>
+<rect x="210" y="532" width="16" height="16" rx="3" fill="#fdecec" stroke="#d23f3f"/><text x="234" y="545" font-size="13" fill="#222939">기존 종료 중</text>
+<rect x="400" y="532" width="16" height="16" rx="3" fill="#fff8ec" stroke="#c77700"/><text x="424" y="545" font-size="13" fill="#222939">새 태스크 기동 중</text>
+<rect x="590" y="532" width="16" height="16" rx="3" fill="#eaf6ef" stroke="#1f8a4c"/><text x="614" y="545" font-size="13" fill="#222939">새 태스크 healthy</text>
+<text x="20" y="570" font-size="12" fill="#60739f">용량 = 트래픽을 받는 healthy 태스크 수 (desiredCount 4)</text>
+</svg>
