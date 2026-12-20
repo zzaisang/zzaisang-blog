@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 430" font-family="'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+  <style>
+    /* ①~③과 정렬 결과가 차례로 나타난다. ③에서 B 의 l 이 받은 값 120 까지 끌어올려진다 */
+    .s1, .s2, .s3, .s4, .s5 { animation: 10s ease-out infinite; }
+    .s1 { animation-name: s1; }
+    @keyframes s1 { 0% { opacity: 0; } 4% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    .s2 { animation-name: s2; }
+    @keyframes s2 { 0%, 15% { opacity: 0; } 19% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    .s3 { animation-name: s3; }
+    @keyframes s3 { 0%, 30% { opacity: 0; } 34% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    .s4 { animation-name: s4; }
+    @keyframes s4 { 0%, 45% { opacity: 0; } 49% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    .s5 { animation-name: s5; }
+    @keyframes s5 { 0%, 60% { opacity: 0; } 64% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .s1, .s2, .s3, .s4, .s5 { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2337ff"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f8a4c"/></marker>
+  </defs>
+  <rect width="800" height="430" fill="#fff"/>
+  <text x="400" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#222939">서버 B 시계가 50ms 느릴 때</text>
+
+  <text x="30" y="95" font-size="14" font-weight="700" fill="#60739f">서버 A</text>
+  <line x1="100" y1="90" x2="770" y2="90" stroke="#e5e9f0" stroke-width="2"/>
+  <text x="30" y="215" font-size="14" font-weight="700" fill="#60739f">서버 B</text>
+  <line x1="100" y1="210" x2="770" y2="210" stroke="#e5e9f0" stroke-width="2"/>
+
+  <g class="s1">
+    <rect x="130" y="60" width="200" height="60" rx="8" fill="#f4f6fa" stroke="#b4bfd9"/>
+    <text x="230" y="84" text-anchor="middle" font-size="14" fill="#222939">① 주문 생성</text>
+    <text x="230" y="106" text-anchor="middle" font-size="12" fill="#60739f">벽시계 120 · HLC (120, 0)</text>
+  </g>
+  <g class="s2">
+    <line x1="260" y1="122" x2="448" y2="178" stroke="#2337ff" stroke-width="2" marker-end="url(#ab)"/>
+    <text x="400" y="140" font-size="12" fill="#2337ff">메시지에 (120, 0) 실음</text>
+  </g>
+  <g class="s3">
+    <rect x="450" y="180" width="200" height="60" rx="8" fill="#fdecec" stroke="#d23f3f"/>
+    <text x="550" y="204" text-anchor="middle" font-size="14" fill="#222939">② 결제 완료</text>
+    <text x="550" y="226" text-anchor="middle" font-size="12" font-weight="700" fill="#d23f3f">벽시계 80 (원인보다 작다)</text>
+  </g>
+  <g class="s4">
+    <line x1="550" y1="242" x2="550" y2="262" stroke="#1f8a4c" stroke-width="2" marker-end="url(#ag)"/>
+    <rect x="410" y="264" width="360" height="50" rx="8" fill="#eaf6ef" stroke="#1f8a4c" stroke-width="2"/>
+    <text x="590" y="294" text-anchor="middle" font-size="13" font-weight="700" fill="#1f8a4c">③ HLC: l = max(l, 120, 80) = 120 → (120, 1)</text>
+  </g>
+  <g class="s5">
+    <rect x="30" y="340" width="360" height="66" rx="8" fill="#fdecec" stroke="#d23f3f"/>
+    <text x="210" y="366" text-anchor="middle" font-size="13" font-weight="700" fill="#d23f3f">벽시계로 정렬: 결제(80) → 주문(120)</text>
+    <text x="210" y="390" text-anchor="middle" font-size="12" fill="#60739f">결과가 원인보다 앞에 온다</text>
+    <rect x="410" y="340" width="360" height="66" rx="8" fill="#eaf6ef" stroke="#1f8a4c"/>
+    <text x="590" y="366" text-anchor="middle" font-size="13" font-weight="700" fill="#1f8a4c">HLC로 정렬: 주문(120, 0) → 결제(120, 1)</text>
+    <text x="590" y="390" text-anchor="middle" font-size="12" fill="#60739f">받은 이벤트보다 항상 뒤에 온다</text>
+  </g>
+</svg>
