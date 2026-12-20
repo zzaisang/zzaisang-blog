@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" font-family="'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+  <style>
+    /* ①~⑧이 차례로 나타난다. ⑥에서 응답과 결정 레코드가 같은 decisionId 로 이어진다 */
+    .s1, .s2, .s3, .s4, .s5 { animation: 10s ease-out infinite; }
+    .s1 { animation-name: s1; }
+    @keyframes s1 { 0% { opacity: 0; } 4% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    .s2 { animation-name: s2; }
+    @keyframes s2 { 0%, 15% { opacity: 0; } 19% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    .s3 { animation-name: s3; }
+    @keyframes s3 { 0%, 30% { opacity: 0; } 34% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    .s4 { animation-name: s4; }
+    @keyframes s4 { 0%, 45% { opacity: 0; } 49% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    .s5 { animation-name: s5; }
+    @keyframes s5 { 0%, 60% { opacity: 0; } 64% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .s1, .s2, .s3, .s4, .s5 { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#60739f"/></marker>
+    <marker id="ae" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2337ff"/></marker>
+  </defs>
+  <rect width="800" height="420" fill="#fff"/>
+  <text x="400" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#222939">라우팅 결정을 응답과 묶어 기록하기</text>
+
+  <g class="s1">
+    <rect x="20" y="56" width="170" height="64" rx="8" fill="#f4f6fa" stroke="#b4bfd9"/>
+    <text x="105" y="82" text-anchor="middle" font-size="14" fill="#222939">① 요청</text>
+    <text x="105" y="104" text-anchor="middle" font-size="12" fill="#60739f">"환불 규정 비교해 줘"</text>
+    <line x1="192" y1="88" x2="211" y2="88" stroke="#60739f" stroke-width="2" marker-end="url(#ab)"/>
+    <rect x="215" y="56" width="170" height="64" rx="8" fill="#f4f6fa" stroke="#b4bfd9"/>
+    <text x="300" y="82" text-anchor="middle" font-size="14" fill="#222939">② 신호 추출</text>
+    <text x="300" y="104" text-anchor="middle" font-size="12" fill="#60739f">billing · complexity high</text>
+  </g>
+  <g class="s2">
+    <line x1="387" y1="88" x2="406" y2="88" stroke="#60739f" stroke-width="2" marker-end="url(#ab)"/>
+    <rect x="410" y="56" width="170" height="64" rx="8" fill="#f4f6fa" stroke="#b4bfd9"/>
+    <text x="495" y="82" text-anchor="middle" font-size="14" fill="#222939">③ 규칙 매칭</text>
+    <text x="495" y="104" text-anchor="middle" font-size="12" fill="#60739f">billing-high-complexity</text>
+    <line x1="582" y1="88" x2="601" y2="88" stroke="#60739f" stroke-width="2" marker-end="url(#ab)"/>
+    <rect x="605" y="56" width="175" height="64" rx="8" fill="#f4f6fa" stroke="#b4bfd9"/>
+    <text x="692" y="82" text-anchor="middle" font-size="14" fill="#222939">④ 모델 선택</text>
+    <text x="692" y="104" text-anchor="middle" font-size="12" fill="#60739f">large-model</text>
+  </g>
+  <g class="s3">
+    <line x1="495" y1="122" x2="495" y2="166" stroke="#60739f" stroke-width="2" marker-end="url(#ab)"/>
+    <rect x="160" y="170" width="380" height="96" rx="8" fill="#f5f7ff" stroke="#2337ff"/>
+    <text x="350" y="194" text-anchor="middle" font-size="14" font-weight="700" fill="#222939">⑤ 결정 레코드 저장</text>
+    <text x="180" y="218" font-size="12" fill="#2337ff" font-weight="700">decisionId: rt_01J…</text>
+    <text x="180" y="238" font-size="12" fill="#60739f">routerConfigVersion: 2026-12-19.3</text>
+    <text x="180" y="256" font-size="12" fill="#60739f">signals · matchedRule · selectedModel</text>
+  </g>
+  <g class="s4">
+    <line x1="692" y1="122" x2="692" y2="166" stroke="#60739f" stroke-width="2" marker-end="url(#ab)"/>
+    <rect x="605" y="170" width="175" height="96" rx="8" fill="#eaf6ef" stroke="#1f8a4c"/>
+    <text x="692" y="200" text-anchor="middle" font-size="14" fill="#222939">⑥ 응답</text>
+    <text x="692" y="224" text-anchor="middle" font-size="12" font-weight="700" fill="#2337ff">decisionId: rt_01J…</text>
+    <text x="692" y="246" text-anchor="middle" font-size="12" fill="#60739f">헤더나 로그에 함께</text>
+    <line x1="542" y1="218" x2="603" y2="218" stroke="#2337ff" stroke-width="3" stroke-dasharray="5 4"/>
+    <text x="572" y="290" text-anchor="middle" font-size="12" font-weight="700" fill="#2337ff">같은 ID 로 이어진다</text>
+  </g>
+  <g class="s5">
+    <rect x="20" y="314" width="760" height="86" rx="8" fill="#fff8ec" stroke="#c77700"/>
+    <text x="40" y="344" font-size="13" fill="#8a5300"><tspan font-weight="700">⑦ 문의가 오면</tspan>  응답의 decisionId → 레코드 → 어떤 신호·규칙·설정 버전이었는지 확인</text>
+    <text x="40" y="376" font-size="13" fill="#8a5300"><tspan font-weight="700">⑧ 규칙을 바꾸기 전</tspan>  쌓인 signals 를 새 규칙에 넣어 몇 건이 다른 모델로 갈지 센다</text>
+  </g>
+</svg>
