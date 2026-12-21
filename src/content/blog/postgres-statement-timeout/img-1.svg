@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 376" font-family="'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+  <rect width="800" height="376" fill="#fff"/>
+  <style>
+    .s1, .s2, .s3, .s4 { animation: 10s ease-out infinite; }
+    .s1 { animation-name: s1; } .s2 { animation-name: s2; } .s3 { animation-name: s3; } .s4 { animation-name: s4; }
+    @keyframes s1 { 0% { opacity: 0; } 4% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @keyframes s2 { 0%, 20% { opacity: 0; } 24% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @keyframes s3 { 0%, 40% { opacity: 0; } 44% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @keyframes s4 { 0%, 60% { opacity: 0; } 64% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .s1, .s2, .s3, .s4 { animation: none; } }
+  </style>
+  <defs>
+    <marker id="a-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#60739f"/></marker>
+  </defs>
+  <text x="660" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#60739f">적용되는 값</text>
+  <g class="s1">
+    <text x="24" y="60" font-size="15" font-weight="700" fill="#222939">① 역할 기본값</text>
+    <rect x="150" y="30" width="430" height="52" rx="8" fill="#f4f6fa" stroke="#60739f" stroke-width="1.5"/>
+    <text x="166" y="53" font-size="13" font-family="Menlo,monospace" fill="#222939">ALTER ROLE app_api SET statement_timeout = '10s'</text>
+    <text x="166" y="72" font-size="12" fill="#60739f">새 세션 시작 시</text>
+    <line x1="586" y1="56" x2="616" y2="56" stroke="#60739f" stroke-width="1.5" marker-end="url(#a-gray)"/>
+    <rect x="620" y="36" width="80" height="40" rx="20" fill="#fff" stroke="#60739f" stroke-width="2"/>
+    <text x="660" y="62" text-anchor="middle" font-size="16" font-weight="700" fill="#60739f">10s</text>
+  </g>
+  <g class="s2">
+    <text x="24" y="144" font-size="15" font-weight="700" fill="#222939">② 커넥션 옵션</text>
+    <rect x="150" y="114" width="430" height="52" rx="8" fill="#f4f6fa" stroke="#60739f" stroke-width="1.5"/>
+    <text x="166" y="137" font-size="13" font-family="Menlo,monospace" fill="#222939">JDBC URL options=-c statement_timeout=5000</text>
+    <text x="166" y="156" font-size="12" fill="#60739f">역할 기본값을 덮어씀</text>
+    <line x1="586" y1="140" x2="616" y2="140" stroke="#60739f" stroke-width="1.5" marker-end="url(#a-gray)"/>
+    <rect x="620" y="120" width="80" height="40" rx="20" fill="#fff" stroke="#60739f" stroke-width="2"/>
+    <text x="660" y="146" text-anchor="middle" font-size="16" font-weight="700" fill="#60739f">5s</text>
+  </g>
+  <g class="s3">
+    <text x="24" y="228" font-size="15" font-weight="700" fill="#222939">③ 트랜잭션 안</text>
+    <rect x="150" y="198" width="430" height="52" rx="8" fill="#f5f7ff" stroke="#2337ff" stroke-width="1.5"/>
+    <text x="166" y="221" font-size="13" font-family="Menlo,monospace" fill="#222939">SET LOCAL statement_timeout = '30s'</text>
+    <text x="166" y="240" font-size="12" fill="#60739f">이 트랜잭션만</text>
+    <line x1="586" y1="224" x2="616" y2="224" stroke="#60739f" stroke-width="1.5" marker-end="url(#a-gray)"/>
+    <rect x="620" y="204" width="80" height="40" rx="20" fill="#fff" stroke="#2337ff" stroke-width="2"/>
+    <text x="660" y="230" text-anchor="middle" font-size="16" font-weight="700" fill="#2337ff">30s</text>
+  </g>
+  <g class="s4">
+    <text x="24" y="312" font-size="15" font-weight="700" fill="#222939">④ 커밋·롤백 후</text>
+    <rect x="150" y="282" width="430" height="52" rx="8" fill="#eaf6ef" stroke="#1f8a4c" stroke-width="1.5"/>
+    <text x="166" y="305" font-size="13" fill="#222939">SET LOCAL 값이 사라짐</text>
+    <text x="166" y="324" font-size="12" fill="#60739f">커넥션 값으로 복귀</text>
+    <line x1="586" y1="308" x2="616" y2="308" stroke="#60739f" stroke-width="1.5" marker-end="url(#a-gray)"/>
+    <rect x="620" y="288" width="80" height="40" rx="20" fill="#fff" stroke="#1f8a4c" stroke-width="2"/>
+    <text x="660" y="314" text-anchor="middle" font-size="16" font-weight="700" fill="#1f8a4c">5s</text>
+  </g>
+</svg>
