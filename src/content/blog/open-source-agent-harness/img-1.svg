@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 340" font-family="'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+  <rect width="800" height="340" fill="#fff"/>
+  <style>
+    .focus { animation: pulse 1.8s ease-in-out infinite; }
+    .flow  { stroke-dasharray: 5 4; animation: flow 0.8s linear infinite; }
+    @keyframes pulse { 50% { stroke-width: 5; } }
+    @keyframes flow  { to { stroke-dashoffset: -9; } }
+    @media (prefers-reduced-motion: reduce) { .focus, .flow { animation: none; } }
+  </style>
+  <defs>
+    <marker id="a-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#60739f"/></marker>
+  </defs>
+
+  <!-- 하네스: 공개 -->
+  <rect x="40" y="20" width="720" height="150" rx="10" fill="#eaf6ef" stroke="#1f8a4c" stroke-width="1.5"/>
+  <text x="60" y="48" font-size="16" font-weight="700" fill="#1f8a4c">하네스 — 공개 (Apache 2.0)</text>
+  <text x="740" y="48" text-anchor="end" font-size="13" fill="#1f8a4c">팀이 읽고, 고치고, 갈아 끼울 수 있다</text>
+
+  <rect x="60" y="70" width="155" height="76" rx="8" fill="#fff" stroke="#e5e9f0" stroke-width="1.5"/>
+  <text x="137" y="104" text-anchor="middle" font-size="15" font-weight="700" fill="#222939">제어 루프</text>
+  <text x="137" y="126" text-anchor="middle" font-size="12" fill="#60739f">재시도·멈출 조건</text>
+
+  <rect x="230" y="70" width="155" height="76" rx="8" fill="#fff" stroke="#e5e9f0" stroke-width="1.5"/>
+  <text x="307" y="104" text-anchor="middle" font-size="15" font-weight="700" fill="#222939">도구</text>
+  <text x="307" y="126" text-anchor="middle" font-size="12" fill="#60739f">사내 배포·DB 조회</text>
+
+  <rect class="focus" x="400" y="70" width="155" height="76" rx="8" fill="#f5f7ff" stroke="#2337ff" stroke-width="2.5"/>
+  <text x="477" y="104" text-anchor="middle" font-size="15" font-weight="700" fill="#2337ff">미들웨어</text>
+  <text x="477" y="126" text-anchor="middle" font-size="12" fill="#2337ff">사내 정책 검사</text>
+
+  <rect x="570" y="70" width="170" height="76" rx="8" fill="#fff" stroke="#e5e9f0" stroke-width="1.5"/>
+  <text x="655" y="104" text-anchor="middle" font-size="15" font-weight="700" fill="#222939">인터페이스</text>
+  <text x="655" y="126" text-anchor="middle" font-size="12" fill="#60739f">CLI·앱</text>
+
+  <!-- 공개 경계선 -->
+  <line x1="20" y1="200" x2="780" y2="200" stroke="#c77700" stroke-width="2" stroke-dasharray="8 5"/>
+  <rect x="320" y="188" width="160" height="24" rx="12" fill="#fff8ec" stroke="#c77700" stroke-width="1.5"/>
+  <text x="400" y="205" text-anchor="middle" font-size="13" font-weight="700" fill="#8a5300">공개 경계선</text>
+
+  <line class="flow" x1="400" y1="170" x2="400" y2="186" stroke="#60739f" stroke-width="2"/>
+  <line class="flow" x1="400" y1="212" x2="400" y2="236" stroke="#60739f" stroke-width="2" marker-end="url(#a-gray)"/>
+  <text x="414" y="230" font-size="12" fill="#60739f">API 호출</text>
+
+  <!-- 모델: 비공개 -->
+  <rect x="40" y="240" width="720" height="80" rx="10" fill="#fdecec" stroke="#d23f3f" stroke-width="1.5"/>
+  <text x="60" y="270" font-size="16" font-weight="700" fill="#d23f3f">모델 — 비공개 유료 API</text>
+  <text x="60" y="298" font-size="13" fill="#d23f3f">비용·가용성·은퇴 일정은 여전히 제공사가 정한다</text>
+</svg>
