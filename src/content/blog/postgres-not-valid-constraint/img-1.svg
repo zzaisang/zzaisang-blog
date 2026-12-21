@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" font-family="'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+  <style>
+    /* 위아래 두 방식이 같은 시점에 ①~④ 단계를 차례로 보여 준다 */
+    .s1, .s2, .s3, .s4 { animation: 10s ease-out infinite; }
+    .s1 { animation-name: s1; }
+    @keyframes s1 { 0% { opacity: 0; } 4% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    .s2 { animation-name: s2; }
+    @keyframes s2 { 0%, 20% { opacity: 0; } 24% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    .s3 { animation-name: s3; }
+    @keyframes s3 { 0%, 40% { opacity: 0; } 44% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    .s4 { animation-name: s4; }
+    @keyframes s4 { 0%, 60% { opacity: 0; } 64% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .s1, .s2, .s3, .s4 { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ax" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#60739f"/></marker>
+  </defs>
+  <rect width="800" height="460" fill="#fff"/>
+  <text x="400" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#222939">기존 행을 검사하는 동안 쓰기가 막히는지가 다르다</text>
+
+  <!-- 위: 일반 추가 -->
+  <text x="40" y="70" font-size="14" font-weight="700" fill="#d23f3f">일반 ADD FOREIGN KEY (파일 하나)</text>
+  <text x="40" y="112" font-size="13" fill="#60739f">마이그레이션</text>
+  <text x="40" y="162" font-size="13" fill="#60739f">INSERT·UPDATE</text>
+  <g class="s1">
+    <rect x="180" y="92" width="460" height="30" rx="6" fill="#fff8ec" stroke="#c77700"/>
+    <text x="196" y="112" font-size="13" fill="#8a5300">① 기존 행 전체 검사 · 양쪽 테이블 SHARE ROW EXCLUSIVE</text>
+  </g>
+  <g class="s2">
+    <circle cx="250" cy="157" r="7" fill="#d23f3f"/>
+    <text x="250" y="190" text-anchor="middle" font-size="12" fill="#222939">② 쓰기 도착</text>
+  </g>
+  <g class="s3">
+    <rect x="262" y="148" width="378" height="18" rx="4" fill="#fdecec" stroke="#d23f3f"/>
+    <text x="451" y="161" text-anchor="middle" font-size="12" fill="#d23f3f">③ 검사가 끝날 때까지 대기</text>
+  </g>
+  <g class="s4">
+    <circle cx="652" cy="157" r="7" fill="#1f8a4c"/>
+    <text x="652" y="190" text-anchor="middle" font-size="12" fill="#222939">④ 그제야 실행</text>
+  </g>
+  <path d="M180,208 L760,208" stroke="#60739f" stroke-width="1.5" marker-end="url(#ax)"/>
+  <text x="760" y="226" text-anchor="end" font-size="12" fill="#60739f">시간</text>
+
+  <line x1="40" y1="244" x2="760" y2="244" stroke="#e5e9f0" stroke-width="2"/>
+
+  <!-- 아래: NOT VALID + VALIDATE -->
+  <text x="40" y="280" font-size="14" font-weight="700" fill="#1f8a4c">NOT VALID → VALIDATE (파일 두 개)</text>
+  <text x="40" y="322" font-size="13" fill="#60739f">마이그레이션</text>
+  <text x="40" y="372" font-size="13" fill="#60739f">INSERT·UPDATE</text>
+  <g class="s1">
+    <rect x="180" y="302" width="40" height="30" rx="6" fill="#f5f7ff" stroke="#2337ff"/>
+    <text x="200" y="350" text-anchor="middle" font-size="12" fill="#2337ff">① NOT VALID</text>
+  </g>
+  <g class="s2">
+    <rect x="236" y="302" width="404" height="30" rx="6" fill="#eaf6ef" stroke="#1f8a4c"/>
+    <text x="252" y="322" font-size="13" fill="#1f8a4c">② VALIDATE · SHARE UPDATE EXCLUSIVE</text>
+  </g>
+  <g class="s3">
+    <circle cx="300" cy="367" r="7" fill="#1f8a4c"/>
+    <text x="300" y="400" text-anchor="middle" font-size="12" fill="#222939">③ 쓰기 바로 통과</text>
+  </g>
+  <g class="s4">
+    <circle cx="520" cy="367" r="7" fill="#1f8a4c"/>
+    <text x="520" y="400" text-anchor="middle" font-size="12" fill="#222939">④ 검사 중에도 통과</text>
+  </g>
+  <path d="M180,418 L760,418" stroke="#60739f" stroke-width="1.5" marker-end="url(#ax)"/>
+  <text x="760" y="436" text-anchor="end" font-size="12" fill="#60739f">시간</text>
+</svg>
