@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" font-family="'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+  <style>
+    /* ①~④가 차례로 나타난다. 두 경우의 같은 단계는 같은 시점에 나온다 */
+    .s1, .s2, .s3, .s4 { animation: 10s ease-out infinite; }
+    .s1 { animation-name: s1; }
+    @keyframes s1 { 0% { opacity: 0; } 4% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    .s2 { animation-name: s2; }
+    @keyframes s2 { 0%, 20% { opacity: 0; } 24% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    .s3 { animation-name: s3; }
+    @keyframes s3 { 0%, 40% { opacity: 0; } 44% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    .s4 { animation-name: s4; }
+    @keyframes s4 { 0%, 60% { opacity: 0; } 64% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .s1, .s2, .s3, .s4 { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#60739f"/></marker>
+  </defs>
+  <rect width="800" height="460" fill="#fff"/>
+  <text x="400" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#222939">캐시가 꽉 찼을 때, 후보는 희생자보다 자주 쓰였어야 들어온다</text>
+  <line x1="400" y1="52" x2="400" y2="440" stroke="#e5e9f0" stroke-width="2"/>
+
+  <!-- 왼쪽: 스캔 키 -->
+  <text x="200" y="70" text-anchor="middle" font-size="14" font-weight="700" fill="#60739f">경우 A: 스캔 키 X1 이 온다</text>
+  <g class="s1">
+    <rect x="50" y="86" width="300" height="56" rx="8" fill="#f5f7ff" stroke="#2337ff"/>
+    <text x="70" y="110" font-size="13" font-weight="700" fill="#2337ff">① 후보</text>
+    <text x="70" y="130" font-size="13" fill="#222939">X1 · 추정 빈도 1</text>
+  </g>
+  <g class="s2">
+    <rect x="50" y="160" width="300" height="56" rx="8" fill="#f4f6fa" stroke="#b4bfd9"/>
+    <text x="70" y="184" font-size="13" font-weight="700" fill="#60739f">② 희생자 (LRU 맨 뒤)</text>
+    <text x="70" y="204" font-size="13" fill="#222939">A · 추정 빈도 4</text>
+  </g>
+  <g class="s3">
+    <path d="M200,226 L200,248" stroke="#60739f" stroke-width="2" marker-end="url(#ag)"/>
+    <rect x="50" y="256" width="300" height="56" rx="8" fill="#fff8ec" stroke="#c77700"/>
+    <text x="70" y="280" font-size="13" font-weight="700" fill="#8a5300">③ 비교</text>
+    <text x="70" y="300" font-size="13" fill="#222939">1 &gt; 4 ? 아니오</text>
+  </g>
+  <g class="s4">
+    <path d="M200,322 L200,344" stroke="#60739f" stroke-width="2" marker-end="url(#ag)"/>
+    <rect x="50" y="352" width="300" height="70" rx="8" fill="#fdecec" stroke="#d23f3f" stroke-width="2"/>
+    <text x="70" y="378" font-size="14" font-weight="700" fill="#d23f3f">④ 거절</text>
+    <text x="70" y="400" font-size="13" fill="#222939">X1 은 버리고 A 는 캐시에 남는다</text>
+  </g>
+
+  <!-- 오른쪽: 자주 쓰인 키 -->
+  <text x="600" y="70" text-anchor="middle" font-size="14" font-weight="700" fill="#60739f">경우 B: 미스가 잦던 키 D 가 온다</text>
+  <g class="s1">
+    <rect x="450" y="86" width="300" height="56" rx="8" fill="#f5f7ff" stroke="#2337ff"/>
+    <text x="470" y="110" font-size="13" font-weight="700" fill="#2337ff">① 후보</text>
+    <text x="470" y="130" font-size="13" fill="#222939">D · 추정 빈도 5</text>
+  </g>
+  <g class="s2">
+    <rect x="450" y="160" width="300" height="56" rx="8" fill="#f4f6fa" stroke="#b4bfd9"/>
+    <text x="470" y="184" font-size="13" font-weight="700" fill="#60739f">② 희생자 (LRU 맨 뒤)</text>
+    <text x="470" y="204" font-size="13" fill="#222939">C · 추정 빈도 2</text>
+  </g>
+  <g class="s3">
+    <path d="M600,226 L600,248" stroke="#60739f" stroke-width="2" marker-end="url(#ag)"/>
+    <rect x="450" y="256" width="300" height="56" rx="8" fill="#fff8ec" stroke="#c77700"/>
+    <text x="470" y="280" font-size="13" font-weight="700" fill="#8a5300">③ 비교</text>
+    <text x="470" y="300" font-size="13" fill="#222939">5 &gt; 2 ? 예</text>
+  </g>
+  <g class="s4">
+    <path d="M600,322 L600,344" stroke="#60739f" stroke-width="2" marker-end="url(#ag)"/>
+    <rect x="450" y="352" width="300" height="70" rx="8" fill="#eaf6ef" stroke="#1f8a4c" stroke-width="2"/>
+    <text x="470" y="378" font-size="14" font-weight="700" fill="#1f8a4c">④ 입장</text>
+    <text x="470" y="400" font-size="13" fill="#222939">C 를 내보내고 D 를 넣는다</text>
+  </g>
+</svg>
