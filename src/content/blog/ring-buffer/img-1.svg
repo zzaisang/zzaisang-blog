@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 422" font-family="'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+  <rect width="800" height="422" fill="#fff"/>
+  <style>
+    .s1, .s2, .s3, .s4 { animation: 10s ease-out infinite; }
+    .s1 { animation-name: s1; } .s2 { animation-name: s2; } .s3 { animation-name: s3; } .s4 { animation-name: s4; }
+    @keyframes s1 { 0% { opacity: 0; } 4% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @keyframes s2 { 0%, 20% { opacity: 0; } 24% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @keyframes s3 { 0%, 40% { opacity: 0; } 44% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @keyframes s4 { 0%, 60% { opacity: 0; } 64% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .s1, .s2, .s3, .s4 { animation: none; } }
+  </style>
+  <defs>
+    <marker id="a-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#60739f"/></marker>
+  </defs>
+  <path d="M539,56 C539,18 235,18 235,56" fill="none" stroke="#60739f" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#a-gray)"/>
+  <text x="387" y="24" text-anchor="middle" font-size="13" fill="#60739f">4번 칸 다음은 다시 0번 칸</text>
+  <g class="s1">
+    <text x="30" y="82" font-size="15" font-weight="700" fill="#222939">① 가득 참</text>
+    <text x="30" y="102" font-size="12" fill="#60739f">head = 가장 오래된 칸</text>
+    <rect x="200" y="60" width="70" height="44" rx="6" fill="#f4f6fa" stroke="#e5e9f0" stroke-width="1.5"/>
+    <text x="235" y="88" text-anchor="middle" font-size="16" font-weight="700" fill="#222939">A</text>
+    <rect x="276" y="60" width="70" height="44" rx="6" fill="#f4f6fa" stroke="#e5e9f0" stroke-width="1.5"/>
+    <text x="311" y="88" text-anchor="middle" font-size="16" font-weight="700" fill="#222939">B</text>
+    <rect x="352" y="60" width="70" height="44" rx="6" fill="#f4f6fa" stroke="#e5e9f0" stroke-width="1.5"/>
+    <text x="387" y="88" text-anchor="middle" font-size="16" font-weight="700" fill="#222939">C</text>
+    <rect x="428" y="60" width="70" height="44" rx="6" fill="#f4f6fa" stroke="#e5e9f0" stroke-width="1.5"/>
+    <text x="463" y="88" text-anchor="middle" font-size="16" font-weight="700" fill="#222939">D</text>
+    <rect x="504" y="60" width="70" height="44" rx="6" fill="#f4f6fa" stroke="#e5e9f0" stroke-width="1.5"/>
+    <text x="539" y="88" text-anchor="middle" font-size="16" font-weight="700" fill="#222939">E</text>
+    <path d="M228,120 L242,120 L235,110 z" fill="#c77700"/>
+    <text x="235" y="136" text-anchor="middle" font-size="12" font-weight="700" fill="#8a5300">head</text>
+    <rect x="600" y="60" width="170" height="44" rx="8" fill="#eaf6ef" stroke="#1f8a4c" stroke-width="1.5"/>
+    <text x="685" y="88" text-anchor="middle" font-size="14" font-weight="700" fill="#1f8a4c">밀려난 값 없음</text>
+  </g>
+  <g class="s2">
+    <text x="30" y="170" font-size="15" font-weight="700" fill="#222939">② F 추가</text>
+    <text x="30" y="190" font-size="12" fill="#60739f">0번 칸을 덮어씀</text>
+    <rect x="200" y="148" width="70" height="44" rx="6" fill="#f5f7ff" stroke="#2337ff" stroke-width="2"/>
+    <text x="235" y="176" text-anchor="middle" font-size="16" font-weight="700" fill="#2337ff">F</text>
+    <rect x="276" y="148" width="70" height="44" rx="6" fill="#f4f6fa" stroke="#e5e9f0" stroke-width="1.5"/>
+    <text x="311" y="176" text-anchor="middle" font-size="16" font-weight="700" fill="#222939">B</text>
+    <rect x="352" y="148" width="70" height="44" rx="6" fill="#f4f6fa" stroke="#e5e9f0" stroke-width="1.5"/>
+    <text x="387" y="176" text-anchor="middle" font-size="16" font-weight="700" fill="#222939">C</text>
+    <rect x="428" y="148" width="70" height="44" rx="6" fill="#f4f6fa" stroke="#e5e9f0" stroke-width="1.5"/>
+    <text x="463" y="176" text-anchor="middle" font-size="16" font-weight="700" fill="#222939">D</text>
+    <rect x="504" y="148" width="70" height="44" rx="6" fill="#f4f6fa" stroke="#e5e9f0" stroke-width="1.5"/>
+    <text x="539" y="176" text-anchor="middle" font-size="16" font-weight="700" fill="#222939">E</text>
+    <path d="M304,208 L318,208 L311,198 z" fill="#c77700"/>
+    <text x="311" y="224" text-anchor="middle" font-size="12" font-weight="700" fill="#8a5300">head</text>
+    <rect x="600" y="148" width="170" height="44" rx="8" fill="#fdecec" stroke="#d23f3f" stroke-width="1.5"/>
+    <text x="685" y="176" text-anchor="middle" font-size="14" font-weight="700" fill="#d23f3f">밀려남: A</text>
+  </g>
+  <g class="s3">
+    <text x="30" y="258" font-size="15" font-weight="700" fill="#222939">③ G 추가</text>
+    <text x="30" y="278" font-size="12" fill="#60739f">1번 칸을 덮어씀</text>
+    <rect x="200" y="236" width="70" height="44" rx="6" fill="#f4f6fa" stroke="#e5e9f0" stroke-width="1.5"/>
+    <text x="235" y="264" text-anchor="middle" font-size="16" font-weight="700" fill="#222939">F</text>
+    <rect x="276" y="236" width="70" height="44" rx="6" fill="#f5f7ff" stroke="#2337ff" stroke-width="2"/>
+    <text x="311" y="264" text-anchor="middle" font-size="16" font-weight="700" fill="#2337ff">G</text>
+    <rect x="352" y="236" width="70" height="44" rx="6" fill="#f4f6fa" stroke="#e5e9f0" stroke-width="1.5"/>
+    <text x="387" y="264" text-anchor="middle" font-size="16" font-weight="700" fill="#222939">C</text>
+    <rect x="428" y="236" width="70" height="44" rx="6" fill="#f4f6fa" stroke="#e5e9f0" stroke-width="1.5"/>
+    <text x="463" y="264" text-anchor="middle" font-size="16" font-weight="700" fill="#222939">D</text>
+    <rect x="504" y="236" width="70" height="44" rx="6" fill="#f4f6fa" stroke="#e5e9f0" stroke-width="1.5"/>
+    <text x="539" y="264" text-anchor="middle" font-size="16" font-weight="700" fill="#222939">E</text>
+    <path d="M380,296 L394,296 L387,286 z" fill="#c77700"/>
+    <text x="387" y="312" text-anchor="middle" font-size="12" font-weight="700" fill="#8a5300">head</text>
+    <rect x="600" y="236" width="170" height="44" rx="8" fill="#fdecec" stroke="#d23f3f" stroke-width="1.5"/>
+    <text x="685" y="264" text-anchor="middle" font-size="14" font-weight="700" fill="#d23f3f">밀려남: B</text>
+  </g>
+  <g class="s4">
+    <text x="30" y="346" font-size="15" font-weight="700" fill="#222939">④ H 추가</text>
+    <text x="30" y="366" font-size="12" fill="#60739f">2번 칸을 덮어씀</text>
+    <rect x="200" y="324" width="70" height="44" rx="6" fill="#f4f6fa" stroke="#e5e9f0" stroke-width="1.5"/>
+    <text x="235" y="352" text-anchor="middle" font-size="16" font-weight="700" fill="#222939">F</text>
+    <rect x="276" y="324" width="70" height="44" rx="6" fill="#f4f6fa" stroke="#e5e9f0" stroke-width="1.5"/>
+    <text x="311" y="352" text-anchor="middle" font-size="16" font-weight="700" fill="#222939">G</text>
+    <rect x="352" y="324" width="70" height="44" rx="6" fill="#f5f7ff" stroke="#2337ff" stroke-width="2"/>
+    <text x="387" y="352" text-anchor="middle" font-size="16" font-weight="700" fill="#2337ff">H</text>
+    <rect x="428" y="324" width="70" height="44" rx="6" fill="#f4f6fa" stroke="#e5e9f0" stroke-width="1.5"/>
+    <text x="463" y="352" text-anchor="middle" font-size="16" font-weight="700" fill="#222939">D</text>
+    <rect x="504" y="324" width="70" height="44" rx="6" fill="#f4f6fa" stroke="#e5e9f0" stroke-width="1.5"/>
+    <text x="539" y="352" text-anchor="middle" font-size="16" font-weight="700" fill="#222939">E</text>
+    <path d="M456,384 L470,384 L463,374 z" fill="#c77700"/>
+    <text x="463" y="400" text-anchor="middle" font-size="12" font-weight="700" fill="#8a5300">head</text>
+    <rect x="600" y="324" width="170" height="44" rx="8" fill="#fdecec" stroke="#d23f3f" stroke-width="1.5"/>
+    <text x="685" y="352" text-anchor="middle" font-size="14" font-weight="700" fill="#d23f3f">밀려남: C</text>
+  </g>
+</svg>
