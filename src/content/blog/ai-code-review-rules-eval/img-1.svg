@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" font-family="'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+  <style>
+    /* ①~④가 차례로 나타난다. ④의 막대는 규칙 변경 전후 비교(예시 값) */
+    .s1, .s2, .s3, .s4 { animation: 10s ease-out infinite; }
+    .s1 { animation-name: s1; }
+    @keyframes s1 { 0% { opacity: 0; } 4% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    .s2 { animation-name: s2; }
+    @keyframes s2 { 0%, 20% { opacity: 0; } 24% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    .s3 { animation-name: s3; }
+    @keyframes s3 { 0%, 40% { opacity: 0; } 44% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    .s4 { animation-name: s4; }
+    @keyframes s4 { 0%, 60% { opacity: 0; } 64% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .s1, .s2, .s3, .s4 { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#60739f"/></marker>
+  </defs>
+  <rect width="800" height="400" fill="#fff"/>
+  <text x="400" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#222939">같은 PR 세트를 규칙 전후로 돌려 놓침과 잡음을 비교한다</text>
+
+  <g class="s1">
+    <rect x="24" y="150" width="140" height="90" rx="8" fill="#f4f6fa" stroke="#b4bfd9"/>
+    <text x="94" y="180" text-anchor="middle" font-size="13" font-weight="700" fill="#60739f">① 지난 PR</text>
+    <text x="94" y="202" text-anchor="middle" font-size="13" fill="#222939">N 개를 고정</text>
+    <text x="94" y="222" text-anchor="middle" font-size="12" fill="#60739f">(입력은 그대로)</text>
+  </g>
+
+  <g class="s2">
+    <path d="M168,180 L212,120" stroke="#60739f" stroke-width="1.5" marker-end="url(#ag)"/>
+    <path d="M168,210 L212,270" stroke="#60739f" stroke-width="1.5" marker-end="url(#ag)"/>
+    <rect x="216" y="80" width="160" height="70" rx="8" fill="#f4f6fa" stroke="#b4bfd9"/>
+    <text x="296" y="108" text-anchor="middle" font-size="13" font-weight="700" fill="#60739f">② 현재 규칙</text>
+    <text x="296" y="130" text-anchor="middle" font-size="13" fill="#222939">REVIEW.md 로 리뷰</text>
+    <rect x="216" y="240" width="160" height="70" rx="8" fill="#f5f7ff" stroke="#2337ff"/>
+    <text x="296" y="268" text-anchor="middle" font-size="13" font-weight="700" fill="#2337ff">② 바꾼 규칙</text>
+    <text x="296" y="290" text-anchor="middle" font-size="13" fill="#222939">REVIEW.md 로 리뷰</text>
+  </g>
+
+  <g class="s3">
+    <path d="M380,120 L424,178" stroke="#60739f" stroke-width="1.5" marker-end="url(#ag)"/>
+    <path d="M380,270 L424,212" stroke="#60739f" stroke-width="1.5" marker-end="url(#ag)"/>
+    <rect x="428" y="145" width="150" height="100" rx="8" fill="#fff8ec" stroke="#c77700"/>
+    <text x="503" y="175" text-anchor="middle" font-size="13" font-weight="700" fill="#8a5300">③ 정답지와 비교</text>
+    <text x="503" y="198" text-anchor="middle" font-size="12" fill="#222939">사람이 실제로</text>
+    <text x="503" y="216" text-anchor="middle" font-size="12" fill="#222939">고친 것 · 되돌린 것</text>
+  </g>
+
+  <g class="s4">
+    <path d="M582,195 L606,195" stroke="#60739f" stroke-width="1.5" marker-end="url(#ag)"/>
+    <text x="700" y="78" text-anchor="middle" font-size="13" font-weight="700" fill="#222939">④ 집계</text>
+    <text x="700" y="98" text-anchor="middle" font-size="11" fill="#60739f">(막대 길이는 예시)</text>
+    <line x1="620" y1="310" x2="780" y2="310" stroke="#b4bfd9"/>
+    <text x="660" y="330" text-anchor="middle" font-size="12" fill="#222939">놓침</text>
+    <text x="740" y="330" text-anchor="middle" font-size="12" fill="#222939">잡음</text>
+    <rect x="636" y="250" width="20" height="60" fill="#b4bfd9"/>
+    <rect x="662" y="240" width="20" height="70" fill="#2337ff"/>
+    <rect x="716" y="150" width="20" height="160" fill="#b4bfd9"/>
+    <rect x="742" y="250" width="20" height="60" fill="#2337ff"/>
+    <rect x="622" y="350" width="12" height="12" fill="#b4bfd9"/>
+    <text x="640" y="361" font-size="11" fill="#60739f">현재</text>
+    <rect x="690" y="350" width="12" height="12" fill="#2337ff"/>
+    <text x="708" y="361" font-size="11" fill="#60739f">바꾼 규칙</text>
+  </g>
+</svg>
