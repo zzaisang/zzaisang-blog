@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 345" font-family="'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+  <style>
+    .s1, .s2, .s3, .s4, .s5 { animation: 10s ease-out infinite; }
+    .s1 { animation-name: s1; }
+    @keyframes s1 { 0% { opacity: 0; } 4% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    .s2 { animation-name: s2; }
+    @keyframes s2 { 0%, 15% { opacity: 0; } 19% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    .s3 { animation-name: s3; }
+    @keyframes s3 { 0%, 30% { opacity: 0; } 34% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    .s4 { animation-name: s4; }
+    @keyframes s4 { 0%, 45% { opacity: 0; } 49% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    .s5 { animation-name: s5; }
+    @keyframes s5 { 0%, 60% { opacity: 0; } 64% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .s1, .s2, .s3, .s4, .s5 { animation: none; } }
+  </style>
+  <defs><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#60739f"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2337ff"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d23f3f"/></marker><marker id="n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f8a4c"/></marker></defs>
+  <rect width="800" height="345" fill="#fff"/>
+  <text x="400" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#222939">새 커밋이 붙는 순간 앞의 증거는 낡은 증거가 된다</text>
+  <text x="40" y="115" text-anchor="start" font-size="13" font-weight="400" fill="#60739f">PR 커밋</text><text x="40" y="215" text-anchor="start" font-size="13" font-weight="400" fill="#60739f">증거</text><text x="40" y="305" text-anchor="start" font-size="13" font-weight="400" fill="#60739f">SHA 비교</text>
+  <g class="s1"><circle cx="200" cy="110" r="20" fill="#f5f7ff" stroke="#2337ff" stroke-width="2"/><text x="200" y="116" text-anchor="middle" font-size="16" font-weight="700" fill="#2337ff">A</text><text x="200" y="75" text-anchor="middle" font-size="13" font-weight="400" fill="#222939">① 커밋 A 푸시</text></g>
+  <g class="s2"><path d="M200,132 L200,184" fill="none" stroke="#60739f" stroke-width="2" marker-end="url(#g)"/><rect x="120" y="188" width="160" height="44" rx="6" fill="#eaf6ef" stroke="#1f8a4c" stroke-width="1.5" /><text x="200" y="207" text-anchor="middle" font-size="13" font-weight="700" fill="#1f8a4c">② 테스트 통과</text><text x="200" y="224" text-anchor="middle" font-size="12" font-weight="400" fill="#1f8a4c">확인한 커밋: A</text></g>
+  <g class="s3"><rect x="120" y="278" width="160" height="44" rx="6" fill="#eaf6ef" stroke="#1f8a4c" stroke-width="1.5" /><text x="200" y="305" text-anchor="middle" font-size="13" font-weight="700" fill="#1f8a4c">③ A = A, 유효</text></g>
+  <g class="s4"><path d="M222,110 L536,110" fill="none" stroke="#2337ff" stroke-width="2" marker-end="url(#b)"/><circle cx="560" cy="110" r="20" fill="#f5f7ff" stroke="#2337ff" stroke-width="2"/><text x="560" y="116" text-anchor="middle" font-size="16" font-weight="700" fill="#2337ff">B</text><text x="560" y="75" text-anchor="middle" font-size="13" font-weight="400" fill="#2337ff">④ 커밋 B 푸시, 최신 커밋이 바뀐다</text></g>
+  <g class="s5"><path d="M284,210 L466,210" fill="none" stroke="#60739f" stroke-width="2" marker-end="url(#g)"/><rect x="470" y="188" width="180" height="44" rx="6" fill="#fff8ec" stroke="#c77700" stroke-width="1.5" stroke-dasharray="5 4"/><text x="560" y="207" text-anchor="middle" font-size="13" font-weight="700" fill="#8a5300">증거는 그대로</text><text x="560" y="224" text-anchor="middle" font-size="12" font-weight="400" fill="#8a5300">확인한 커밋: A</text><rect x="470" y="278" width="180" height="44" rx="6" fill="#fdecec" stroke="#d23f3f" stroke-width="1.5" /><text x="560" y="305" text-anchor="middle" font-size="13" font-weight="700" fill="#d23f3f">⑤ A ≠ B, 낡은 증거</text></g>
+</svg>
