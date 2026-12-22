@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 335" font-family="'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+  <style>
+    .s1, .s2, .s3, .s4, .s5 { animation: 10s ease-out infinite; }
+    .s1 { animation-name: s1; }
+    @keyframes s1 { 0% { opacity: 0; } 4% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    .s2 { animation-name: s2; }
+    @keyframes s2 { 0%, 15% { opacity: 0; } 19% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    .s3 { animation-name: s3; }
+    @keyframes s3 { 0%, 30% { opacity: 0; } 34% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    .s4 { animation-name: s4; }
+    @keyframes s4 { 0%, 45% { opacity: 0; } 49% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    .s5 { animation-name: s5; }
+    @keyframes s5 { 0%, 60% { opacity: 0; } 64% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .s1, .s2, .s3, .s4, .s5 { animation: none; } }
+  </style>
+  <defs><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#60739f"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2337ff"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d23f3f"/></marker><marker id="n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f8a4c"/></marker></defs>
+  <rect width="800" height="335" fill="#fff"/>
+  <text x="400" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#222939">함께 잡은 약한 락을 둘 다 강한 락으로 올리려 하면 막힌다</text>
+  <rect x="40" y="60" width="180" height="44" rx="6" fill="#f4f6fa" stroke="#60739f" stroke-width="1.5" /><text x="130" y="87" text-anchor="middle" font-size="14" font-weight="700" fill="#222939">트랜잭션 A</text><rect x="580" y="60" width="180" height="44" rx="6" fill="#f4f6fa" stroke="#60739f" stroke-width="1.5" /><text x="670" y="87" text-anchor="middle" font-size="14" font-weight="700" fill="#222939">트랜잭션 B</text><rect x="300" y="60" width="200" height="44" rx="6" fill="#fff8ec" stroke="#c77700" stroke-width="1.5" /><text x="400" y="87" text-anchor="middle" font-size="14" font-weight="700" fill="#8a5300">부모 행 orders id=1</text>
+  <g class="s1"><rect x="40" y="130" width="180" height="36" rx="6" fill="#fff" stroke="#60739f" stroke-width="1.5" /><text x="130" y="153" text-anchor="middle" font-size="13" font-weight="400" fill="#222939">① 자식 11번 INSERT</text><rect x="580" y="130" width="180" height="36" rx="6" fill="#fff" stroke="#60739f" stroke-width="1.5" /><text x="670" y="153" text-anchor="middle" font-size="13" font-weight="400" fill="#222939">① 자식 12번 INSERT</text></g>
+  <g class="s2"><path d="M220,148 L296,148" fill="none" stroke="#2337ff" stroke-width="2" marker-end="url(#b)"/><path d="M580,148 L504,148" fill="none" stroke="#2337ff" stroke-width="2" marker-end="url(#b)"/><rect x="300" y="126" width="200" height="44" rx="6" fill="#f5f7ff" stroke="#2337ff" stroke-width="1.5" /><text x="400" y="145" text-anchor="middle" font-size="13" font-weight="700" fill="#2337ff">② FOR KEY SHARE 두 개</text><text x="400" y="162" text-anchor="middle" font-size="12" font-weight="400" fill="#60739f">함께 잡을 수 있다</text></g>
+  <g class="s3"><rect x="40" y="200" width="180" height="36" rx="6" fill="#fdecec" stroke="#d23f3f" stroke-width="1.5" /><text x="130" y="223" text-anchor="middle" font-size="13" font-weight="400" fill="#d23f3f">③ FOR UPDATE 요청</text><rect x="580" y="200" width="180" height="36" rx="6" fill="#fdecec" stroke="#d23f3f" stroke-width="1.5" /><text x="670" y="223" text-anchor="middle" font-size="13" font-weight="400" fill="#d23f3f">③ FOR UPDATE 요청</text></g>
+  <g class="s4"><path d="M222,210 L576,210" fill="none" stroke="#d23f3f" stroke-width="2" marker-end="url(#r)"/><path d="M578,228 L224,228" fill="none" stroke="#d23f3f" stroke-width="2" marker-end="url(#r)"/><text x="400" y="202" text-anchor="middle" font-size="12" font-weight="400" fill="#d23f3f">④ A는 B의 FOR KEY SHARE를 기다린다</text><text x="400" y="247" text-anchor="middle" font-size="12" font-weight="400" fill="#d23f3f">④ B는 A의 FOR KEY SHARE를 기다린다</text></g>
+  <g class="s5"><rect x="200" y="270" width="400" height="40" rx="6" fill="#fdecec" stroke="#d23f3f" stroke-width="1.5" /><text x="400" y="295" text-anchor="middle" font-size="13" font-weight="700" fill="#d23f3f">⑤ PostgreSQL이 데드락을 감지해 한쪽을 롤백한다</text></g>
+</svg>
