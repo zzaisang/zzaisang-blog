@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" font-family="'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+  <style>
+    .s1, .s2, .s3, .s4, .s5 { animation: 10s ease-out infinite; }
+    .s1 { animation-name: s1; }
+    @keyframes s1 { 0% { opacity: 0; } 4% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    .s2 { animation-name: s2; }
+    @keyframes s2 { 0%, 15% { opacity: 0; } 19% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    .s3 { animation-name: s3; }
+    @keyframes s3 { 0%, 30% { opacity: 0; } 34% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    .s4 { animation-name: s4; }
+    @keyframes s4 { 0%, 45% { opacity: 0; } 49% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    .s5 { animation-name: s5; }
+    @keyframes s5 { 0%, 60% { opacity: 0; } 64% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .s1, .s2, .s3, .s4, .s5 { animation: none; } }
+  </style>
+  <defs><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#60739f"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2337ff"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d23f3f"/></marker><marker id="n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f8a4c"/></marker></defs>
+  <rect width="800" height="360" fill="#fff"/>
+  <text x="400" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#222939">응답만 사라지고 외부 결과는 남는다</text>
+  <rect x="30" y="55" width="150" height="40" rx="6" fill="#f4f6fa" stroke="#60739f" stroke-width="1.5" /><text x="105" y="80" text-anchor="middle" font-size="14" font-weight="700" fill="#222939">에이전트</text><rect x="325" y="55" width="150" height="40" rx="6" fill="#f4f6fa" stroke="#60739f" stroke-width="1.5" /><text x="400" y="80" text-anchor="middle" font-size="14" font-weight="700" fill="#222939">도구</text><rect x="620" y="55" width="150" height="40" rx="6" fill="#f4f6fa" stroke="#60739f" stroke-width="1.5" /><text x="695" y="80" text-anchor="middle" font-size="14" font-weight="700" fill="#222939">메일 서버</text><line x1="105" y1="95" x2="105" y2="345" stroke="#e5e9f0" stroke-width="2"/><line x1="400" y1="95" x2="400" y2="345" stroke="#e5e9f0" stroke-width="2"/><line x1="695" y1="95" x2="695" y2="345" stroke="#e5e9f0" stroke-width="2"/>
+  <g class="s1"><path d="M105,130 L396,130" fill="none" stroke="#2337ff" stroke-width="2" marker-end="url(#b)"/><text x="250" y="121" text-anchor="middle" font-size="13" font-weight="400" fill="#2337ff">① 메일 전송 호출</text></g>
+  <g class="s2"><path d="M400,155 L691,155" fill="none" stroke="#2337ff" stroke-width="2" marker-end="url(#b)"/><text x="547" y="146" text-anchor="middle" font-size="13" font-weight="400" fill="#2337ff">② 전송 요청</text><rect x="620" y="170" width="150" height="34" rx="6" fill="#eaf6ef" stroke="#1f8a4c" stroke-width="1.5" /><text x="695" y="192" text-anchor="middle" font-size="13" font-weight="700" fill="#1f8a4c">메일 1통 발송</text></g>
+  <g class="s3"><path d="M400,225 L262,225" fill="none" stroke="#d23f3f" stroke-width="2" stroke-dasharray="6 5"/><text x="250" y="232" text-anchor="middle" font-size="20" font-weight="700" fill="#d23f3f">✕</text><text x="330" y="215" text-anchor="middle" font-size="13" font-weight="400" fill="#d23f3f">③ 응답 유실</text><rect x="30" y="208" width="150" height="34" rx="6" fill="#fff8ec" stroke="#c77700" stroke-width="1.5" /><text x="105" y="230" text-anchor="middle" font-size="13" font-weight="700" fill="#8a5300">결과를 모른다</text></g>
+  <g class="s4"><path d="M105,275 L396,275" fill="none" stroke="#d23f3f" stroke-width="2" marker-end="url(#r)"/><text x="250" y="266" text-anchor="middle" font-size="13" font-weight="400" fill="#d23f3f">④ 실패로 보고 다시 호출</text><path d="M400,275 L691,275" fill="none" stroke="#d23f3f" stroke-width="2" marker-end="url(#r)"/></g>
+  <g class="s5"><rect x="620" y="295" width="150" height="34" rx="6" fill="#fdecec" stroke="#d23f3f" stroke-width="1.5" /><text x="695" y="317" text-anchor="middle" font-size="13" font-weight="700" fill="#d23f3f">메일 2통째 발송</text></g>
+</svg>
