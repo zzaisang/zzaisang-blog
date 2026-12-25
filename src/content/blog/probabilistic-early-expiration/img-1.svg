@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 370" font-family="'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+  <rect width="800" height="370" fill="#fff"/>
+  <style>
+    .s1, .s2, .s3, .s4 { animation: 10s ease-out infinite; }
+    .s1 { animation-name: s1; }
+    @keyframes s1 { 0% { opacity: 0; } 4% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    .s2 { animation-name: s2; }
+    @keyframes s2 { 0%, 20% { opacity: 0; } 24% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    .s3 { animation-name: s3; }
+    @keyframes s3 { 0%, 40% { opacity: 0; } 44% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    .s4 { animation-name: s4; }
+    @keyframes s4 { 0%, 60% { opacity: 0; } 64% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .s1, .s2, .s3, .s4 { animation: none; } }
+  </style>
+  <defs><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#60739f"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2337ff"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d23f3f"/></marker><marker id="n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f8a4c"/></marker></defs>
+  <text x="400" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#222939">만료가 가까울수록 미리 갱신할 확률이 오른다</text>
+  <path d="M110,270 L740,270 M110,270 L110,70" fill="none" stroke="#60739f" stroke-width="1.5"/>
+  <text x="102" y="275" text-anchor="end" font-size="12" font-weight="400" fill="#60739f">0%</text>
+  <text x="102" y="84" text-anchor="end" font-size="12" font-weight="400" fill="#60739f">100%</text>
+  <text x="110" y="60" text-anchor="start" font-size="12" font-weight="400" fill="#60739f">요청 하나가 갱신할 확률</text>
+  <text x="240" y="290" text-anchor="middle" font-size="12" font-weight="400" fill="#60739f">4초 전</text>
+  <text x="350" y="290" text-anchor="middle" font-size="12" font-weight="400" fill="#60739f">3초 전</text>
+  <text x="460" y="290" text-anchor="middle" font-size="12" font-weight="400" fill="#60739f">2초 전</text>
+  <text x="570" y="290" text-anchor="middle" font-size="12" font-weight="400" fill="#60739f">1초 전</text>
+  <text x="680" y="290" text-anchor="middle" font-size="12" font-weight="700" fill="#d23f3f">만료</text>
+  <path d="M680,270 L680,70" stroke="#d23f3f" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <g class="s1"><path d="M130.0,270.0 L135.5,270.0 L141.0,270.0 L146.5,270.0 L152.0,270.0 L157.5,270.0 L163.0,270.0 L168.5,270.0 L174.0,270.0 L179.5,270.0 L185.0,270.0 L190.5,270.0 L196.0,270.0 L201.5,270.0 L207.0,270.0 L212.5,270.0 L218.0,270.0 L223.5,270.0 L229.0,269.9 L234.5,269.9 L240.0,269.9 L245.5,269.9 L251.0,269.9 L256.5,269.9 L262.0,269.9 L267.5,269.9 L273.0,269.9 L278.5,269.9 L284.0,269.9 L289.5,269.8 L295.0,269.8 L300.5,269.8 L306.0,269.8 L311.5,269.8 L317.0,269.7 L322.5,269.7 L328.0,269.7 L333.5,269.7 L339.0,269.6 L344.5,269.6 L350.0,269.5 L355.5,269.5 L361.0,269.4 L366.5,269.4 L372.0,269.3 L377.5,269.2 L383.0,269.1 L388.5,269.1 L394.0,269.0 L399.5,268.8 L405.0,268.7 L410.5,268.6 L416.0,268.4 L421.5,268.3 L427.0,268.1 L432.5,267.9 L438.0,267.7 L443.5,267.4 L449.0,267.2 L454.5,266.9 L460.0,266.5 L465.5,266.2 L471.0,265.7 L476.5,265.3 L482.0,264.8 L487.5,264.3 L493.0,263.7 L498.5,263.0 L504.0,262.3 L509.5,261.4 L515.0,260.5 L520.5,259.5 L526.0,258.4 L531.5,257.2 L537.0,255.9 L542.5,254.4 L548.0,252.8 L553.5,251.0 L559.0,248.9 L564.5,246.7 L570.0,244.3 L575.5,241.6 L581.0,238.6 L586.5,235.3 L592.0,231.6 L597.5,227.6 L603.0,223.1 L608.5,218.2 L614.0,212.8 L619.5,206.8 L625.0,200.1 L630.5,192.8 L636.0,184.6 L641.5,175.6 L647.0,165.7 L652.5,154.8 L658.0,142.6 L663.5,129.2 L669.0,114.4 L674.5,98.1 L680.0,80.0" fill="none" stroke="#2337ff" stroke-width="3"/><text x="560" y="130" text-anchor="end" font-size="13" font-weight="700" fill="#2337ff">재계산 500ms, beta 1</text></g>
+  <g class="s2"><circle cx="150" cy="270" r="5" fill="#60739f"/><circle cx="180" cy="270" r="5" fill="#60739f"/><circle cx="210" cy="270" r="5" fill="#60739f"/><circle cx="240" cy="270" r="5" fill="#60739f"/><circle cx="270" cy="270" r="5" fill="#60739f"/><text x="210" y="250" text-anchor="middle" font-size="13" font-weight="400" fill="#60739f">① 요청은 캐시 값을 받는다</text></g>
+  <g class="s3"><circle cx="306" cy="270" r="8" fill="#2337ff"/><path d="M306,262 L306,215" stroke="#2337ff" stroke-width="2"/><rect x="206" y="180" width="200" height="34" rx="6" fill="#f5f7ff" stroke="#2337ff" stroke-width="1.5"/><text x="306.0" y="202.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2337ff">② 한 요청이 먼저 갱신</text></g>
+  <g class="s4"><path d="M306,320 L740,320" fill="none" stroke="#1f8a4c" stroke-width="2" marker-end="url(#n)"/><text x="523" y="345" text-anchor="middle" font-size="13" font-weight="700" fill="#1f8a4c">③ 새 값으로 바뀌어 원래 만료 시각을 그냥 지나간다</text></g>
+</svg>
