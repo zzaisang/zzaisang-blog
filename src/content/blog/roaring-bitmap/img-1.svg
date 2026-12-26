@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" font-family="'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+  <style>
+    /* 10초 타임라인에서 ①~④가 차례로 나타나고, 잠시 머문 뒤 반복 */
+    .s1, .s2, .s3, .s4 { animation: 10s ease-out infinite; }
+    .s1 { animation-name: s1; } .s2 { animation-name: s2; } .s3 { animation-name: s3; } .s4 { animation-name: s4; }
+    @keyframes s1 { 0% { opacity: 0; } 4% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @keyframes s2 { 0%, 20% { opacity: 0; } 24% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @keyframes s3 { 0%, 40% { opacity: 0; } 44% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @keyframes s4 { 0%, 60% { opacity: 0; } 64% { opacity: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .s1, .s2, .s3, .s4 { animation: none; } }
+  </style>
+  <defs>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2337ff"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c77700"/></marker>
+  </defs>
+  <rect width="800" height="500" fill="#fff"/>
+  <text x="400" y="34" text-anchor="middle" font-size="16" fill="#222939" font-weight="700">ID 70,000이 들어갈 자리와 컨테이너가 바뀌는 순간</text>
+  <rect class="s1" x="60" y="58" width="330" height="44" rx="6" fill="#f5f7ff" stroke="#2337ff" stroke-width="1.5"/>
+  <rect class="s1" x="410" y="58" width="330" height="44" rx="6" fill="#f4f6fa" stroke="#60739f" stroke-width="1.5"/>
+  <text class="s1" x="225" y="86" text-anchor="middle" font-size="17" fill="#2337ff">0000 0000 0000 0001</text>
+  <text class="s1" x="575" y="86" text-anchor="middle" font-size="17" fill="#222939">0001 0001 0111 0000</text>
+  <text class="s1" x="225" y="122" text-anchor="middle" font-size="13" fill="#2337ff">① 상위 16비트 = 1 (컨테이너 번호)</text>
+  <text class="s1" x="575" y="122" text-anchor="middle" font-size="13" fill="#60739f">① 하위 16비트 = 4,464 (안에서의 위치)</text>
+  <rect x="60" y="176" width="200" height="40" rx="6" fill="#f4f6fa" stroke="#c9d1e0" stroke-width="1.5"/>
+  <text x="160" y="201" text-anchor="middle" font-size="13" fill="#60739f">0번 컨테이너</text>
+  <rect x="300" y="176" width="200" height="40" rx="6" fill="#f4f6fa" stroke="#c9d1e0" stroke-width="1.5"/>
+  <text x="400" y="201" text-anchor="middle" font-size="13" fill="#222939">1번 컨테이너</text>
+  <rect x="540" y="176" width="200" height="40" rx="6" fill="#f4f6fa" stroke="#c9d1e0" stroke-width="1.5"/>
+  <text x="640" y="201" text-anchor="middle" font-size="13" fill="#60739f">2번 컨테이너</text>
+  <rect class="s2" x="300" y="176" width="200" height="40" rx="6" fill="none" stroke="#2337ff" stroke-width="3"/>
+  <path class="s2" d="M225,132 L225,152 L400,152 L400,173" fill="none" stroke="#2337ff" stroke-width="2.5" marker-end="url(#b)"/>
+  <text class="s2" x="400" y="238" text-anchor="middle" font-size="13" fill="#2337ff">② 1번 컨테이너에 4,464를 넣는다</text>
+  <line x1="40" y1="260" x2="760" y2="260" stroke="#e5e9f0"/>
+  <text x="400" y="286" text-anchor="middle" font-size="14" fill="#222939" font-weight="700">한 컨테이너에 값이 계속 쌓이면</text>
+  <rect class="s3" x="50" y="310" width="300" height="120" rx="6" fill="#f4f6fa" stroke="#60739f" stroke-width="1.5"/>
+  <text class="s3" x="200" y="334" text-anchor="middle" font-size="13" fill="#222939" font-weight="700">배열 컨테이너</text>
+  <rect class="s3" x="65" y="348" width="45" height="30" fill="#fff" stroke="#60739f"/>
+  <text class="s3" x="87.5" y="368" text-anchor="middle" font-size="11" fill="#222939">3</text>
+  <rect class="s3" x="110" y="348" width="45" height="30" fill="#fff" stroke="#60739f"/>
+  <text class="s3" x="132.5" y="368" text-anchor="middle" font-size="11" fill="#222939">18</text>
+  <rect class="s3" x="155" y="348" width="45" height="30" fill="#fff" stroke="#60739f"/>
+  <text class="s3" x="177.5" y="368" text-anchor="middle" font-size="11" fill="#222939">…</text>
+  <rect class="s3" x="200" y="348" width="45" height="30" fill="#fff" stroke="#60739f"/>
+  <text class="s3" x="222.5" y="368" text-anchor="middle" font-size="11" fill="#222939">4,464</text>
+  <rect class="s3" x="245" y="348" width="45" height="30" fill="#fff" stroke="#60739f"/>
+  <text class="s3" x="267.5" y="368" text-anchor="middle" font-size="11" fill="#222939">…</text>
+  <rect class="s3" x="290" y="348" width="45" height="30" fill="#fff" stroke="#60739f"/>
+  <text class="s3" x="312.5" y="368" text-anchor="middle" font-size="11" fill="#222939">65,201</text>
+  <text class="s3" x="200" y="406" text-anchor="middle" font-size="13" fill="#222939">4,096개 × 2바이트 = 8,192바이트</text>
+  <text class="s3" x="200" y="456" text-anchor="middle" font-size="13" fill="#60739f">③ 4,096개까지는 배열로 저장</text>
+  <rect class="s4" x="450" y="310" width="300" height="120" rx="6" fill="#fff8ec" stroke="#c77700" stroke-width="2.5"/>
+  <text class="s4" x="600" y="334" text-anchor="middle" font-size="13" fill="#8a5300" font-weight="700">비트맵 컨테이너</text>
+  <rect class="s4" x="468" y="348" width="22" height="30" fill="#fff" stroke="#c77700"/>
+  <text class="s4" x="479" y="368" text-anchor="middle" font-size="13" fill="#8a5300">0</text>
+  <rect class="s4" x="490" y="348" width="22" height="30" fill="#fff" stroke="#c77700"/>
+  <text class="s4" x="501" y="368" text-anchor="middle" font-size="13" fill="#8a5300">0</text>
+  <rect class="s4" x="512" y="348" width="22" height="30" fill="#fff" stroke="#c77700"/>
+  <text class="s4" x="523" y="368" text-anchor="middle" font-size="13" fill="#8a5300">0</text>
+  <rect class="s4" x="534" y="348" width="22" height="30" fill="#c77700" stroke="#c77700"/>
+  <text class="s4" x="545" y="368" text-anchor="middle" font-size="13" fill="#fff">1</text>
+  <rect class="s4" x="556" y="348" width="22" height="30" fill="#fff" stroke="#c77700"/>
+  <text class="s4" x="567" y="368" text-anchor="middle" font-size="13" fill="#8a5300">0</text>
+  <rect class="s4" x="578" y="348" width="22" height="30" fill="#fff" stroke="#c77700"/>
+  <text class="s4" x="589" y="368" text-anchor="middle" font-size="13" fill="#8a5300">0</text>
+  <rect class="s4" x="600" y="348" width="22" height="30" fill="#fff" stroke="#c77700"/>
+  <text class="s4" x="611" y="368" text-anchor="middle" font-size="13" fill="#8a5300">0</text>
+  <rect class="s4" x="622" y="348" width="22" height="30" fill="#fff" stroke="#c77700"/>
+  <text class="s4" x="633" y="368" text-anchor="middle" font-size="13" fill="#8a5300">0</text>
+  <rect class="s4" x="644" y="348" width="22" height="30" fill="#c77700" stroke="#c77700"/>
+  <text class="s4" x="655" y="368" text-anchor="middle" font-size="13" fill="#fff">1</text>
+  <rect class="s4" x="666" y="348" width="22" height="30" fill="#fff" stroke="#c77700"/>
+  <text class="s4" x="677" y="368" text-anchor="middle" font-size="13" fill="#8a5300">0</text>
+  <rect class="s4" x="688" y="348" width="22" height="30" fill="#fff" stroke="#c77700"/>
+  <text class="s4" x="699" y="368" text-anchor="middle" font-size="13" fill="#8a5300">…</text>
+  <rect class="s4" x="710" y="348" width="22" height="30" fill="#c77700" stroke="#c77700"/>
+  <text class="s4" x="721" y="368" text-anchor="middle" font-size="13" fill="#fff">1</text>
+  <text class="s4" x="600" y="406" text-anchor="middle" font-size="13" fill="#8a5300">65,536비트 = 8,192바이트 고정</text>
+  <line class="s4" x1="356" y1="363" x2="443" y2="363" stroke="#c77700" stroke-width="3" marker-end="url(#o)"/>
+  <text class="s4" x="400" y="350" text-anchor="middle" font-size="13" fill="#8a5300" font-weight="700">+1개</text>
+  <text class="s4" x="600" y="456" text-anchor="middle" font-size="13" fill="#8a5300">④ 4,097번째 값이 들어오면 비트맵으로 바뀐다</text>
+</svg>
